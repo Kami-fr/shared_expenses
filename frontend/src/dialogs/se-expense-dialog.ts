@@ -606,6 +606,28 @@ export class SeExpenseDialog extends LitElement {
   }
 
   /**
+   * A new expense opens with the cursor in its title, at a computer.
+   *
+   * Only where there is a mouse to hand: on a phone the focus would throw
+   * the keyboard up over half the dialog before anybody asked to type, and
+   * hide the payer and the split it opens on. An expense being corrected,
+   * or a recurring one being changed or checked, opens with its title
+   * written already, and nobody starts there.
+   */
+  protected firstUpdated(): void {
+    const blank = !this.expense && !this.template && !this.occurrence;
+
+    if (blank && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) {
+      void this.focusTitle();
+    }
+  }
+
+  private async focusTitle(): Promise<void> {
+    await this.updateComplete;
+    await this.renderRoot.querySelector("se-title-field")?.focus();
+  }
+
+  /**
    * Reproduce the stored shares as a rule.
    *
    * Only for expenses saved before the rule was kept: spelling every amount out

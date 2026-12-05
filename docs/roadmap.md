@@ -946,6 +946,8 @@ something false about people.
       changed are written, through `rename_expenses`, all or none; the note
       goes in front of a description already written, and the names left as
       they were are taken as answered.
+- [x] A new expense opens with the caret in its title at a computer; not on
+      a phone, where it would throw the keyboard up unasked.
 
 ## Later
 

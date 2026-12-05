@@ -18,7 +18,7 @@ na(document);
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Et = globalThis, tr = Et.ShadowRoot && (Et.ShadyCSS === void 0 || Et.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, rr = Symbol(), xr = /* @__PURE__ */ new WeakMap();
+const St = globalThis, tr = St.ShadowRoot && (St.ShadyCSS === void 0 || St.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, rr = Symbol(), xr = /* @__PURE__ */ new WeakMap();
 let oa = class {
   constructor(t, r, a) {
     if (this._$cssResult$ = !0, a !== rr) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -47,7 +47,7 @@ const Pa = (e) => new oa(typeof e == "string" ? e : e + "", void 0, rr), x = (e,
 }, Ra = (e, t) => {
   if (tr) e.adoptedStyleSheets = t.map((r) => r instanceof CSSStyleSheet ? r : r.styleSheet);
   else for (const r of t) {
-    const a = document.createElement("style"), i = Et.litNonce;
+    const a = document.createElement("style"), i = St.litNonce;
     i !== void 0 && a.setAttribute("nonce", i), a.textContent = r.cssText, e.appendChild(a);
   }
 }, $r = tr ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
@@ -277,12 +277,12 @@ Ze.elementStyles = [], Ze.shadowRootOptions = { mode: "open" }, Ze[ot("elementPr
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ir = globalThis, Ar = (e) => e, Dt = ir.trustedTypes, Er = Dt ? Dt.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, la = "$lit$", Pe = `lit$${Math.random().toFixed(9).slice(2)}$`, ca = "?" + Pe, La = `<${ca}>`, Ge = document, ht = () => Ge.createComment(""), mt = (e) => e === null || typeof e != "object" && typeof e != "function", sr = Array.isArray, Ha = (e) => sr(e) || typeof e?.[Symbol.iterator] == "function", Lt = `[ 	
-\f\r]`, it = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Sr = /-->/g, Cr = />/g, Ne = RegExp(`>|${Lt}(?:([^\\s"'>=/]+)(${Lt}*=${Lt}*(?:[^ 	
+const ir = globalThis, Ar = (e) => e, Dt = ir.trustedTypes, Sr = Dt ? Dt.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, la = "$lit$", Pe = `lit$${Math.random().toFixed(9).slice(2)}$`, ca = "?" + Pe, La = `<${ca}>`, Ge = document, ht = () => Ge.createComment(""), mt = (e) => e === null || typeof e != "object" && typeof e != "function", sr = Array.isArray, Ha = (e) => sr(e) || typeof e?.[Symbol.iterator] == "function", Lt = `[ 	
+\f\r]`, it = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Er = /-->/g, Cr = />/g, Ne = RegExp(`>|${Lt}(?:([^\\s"'>=/]+)(${Lt}*=${Lt}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), jr = /'/g, Dr = /"/g, da = /^(?:script|style|textarea|title)$/i, ua = (e) => (t, ...r) => ({ _$litType$: e, strings: t, values: r }), o = ua(1), Tt = ua(2), be = Symbol.for("lit-noChange"), c = Symbol.for("lit-nothing"), Tr = /* @__PURE__ */ new WeakMap(), Ue = Ge.createTreeWalker(Ge, 129);
 function pa(e, t) {
   if (!sr(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return Er !== void 0 ? Er.createHTML(t) : t;
+  return Sr !== void 0 ? Sr.createHTML(t) : t;
 }
 const Ka = (e, t) => {
   const r = e.length - 1, a = [];
@@ -290,7 +290,7 @@ const Ka = (e, t) => {
   for (let d = 0; d < r; d++) {
     const p = e[d];
     let h, m, g = -1, k = 0;
-    for (; k < p.length && (n.lastIndex = k, m = n.exec(p), m !== null); ) k = n.lastIndex, n === it ? m[1] === "!--" ? n = Sr : m[1] !== void 0 ? n = Cr : m[2] !== void 0 ? (da.test(m[2]) && (i = RegExp("</" + m[2], "g")), n = Ne) : m[3] !== void 0 && (n = Ne) : n === Ne ? m[0] === ">" ? (n = i ?? it, g = -1) : m[1] === void 0 ? g = -2 : (g = n.lastIndex - m[2].length, h = m[1], n = m[3] === void 0 ? Ne : m[3] === '"' ? Dr : jr) : n === Dr || n === jr ? n = Ne : n === Sr || n === Cr ? n = it : (n = Ne, i = void 0);
+    for (; k < p.length && (n.lastIndex = k, m = n.exec(p), m !== null); ) k = n.lastIndex, n === it ? m[1] === "!--" ? n = Er : m[1] !== void 0 ? n = Cr : m[2] !== void 0 ? (da.test(m[2]) && (i = RegExp("</" + m[2], "g")), n = Ne) : m[3] !== void 0 && (n = Ne) : n === Ne ? m[0] === ">" ? (n = i ?? it, g = -1) : m[1] === void 0 ? g = -2 : (g = n.lastIndex - m[2].length, h = m[1], n = m[3] === void 0 ? Ne : m[3] === '"' ? Dr : jr) : n === Dr || n === jr ? n = Ne : n === Er || n === Cr ? n = it : (n = Ne, i = void 0);
     const v = n === Ne && e[d + 1].startsWith("/>") ? " " : "";
     s += n === it ? p + La : g >= 0 ? (a.push(h), p.slice(0, g) + la + p.slice(g) + Pe + v) : p + Pe + (g === -2 ? d : v);
   }
@@ -999,13 +999,13 @@ function pi(e, t, r) {
   }
   return lr(e, t, r);
 }
-function St(e, t) {
+function Et(e, t) {
   return new Intl.DateTimeFormat(t, { hour: "2-digit", minute: "2-digit" }).format(
     new Date(e)
   );
 }
 function hi(e, t, r) {
-  return St(e, r) === St(t, r) ? St(t, r) : new Intl.DateTimeFormat(r, { hour: "2-digit", minute: "2-digit" }).formatRange(
+  return Et(e, r) === Et(t, r) ? Et(t, r) : new Intl.DateTimeFormat(r, { hour: "2-digit", minute: "2-digit" }).formatRange(
     new Date(e),
     new Date(t)
   );
@@ -2786,7 +2786,7 @@ const Pt = {
   check_set_category: "Unter {category} ablegen",
   check_hint: "Nichts ändert sich ohne deine Zustimmung, und jede Korrektur bleibt im Verlauf. „Stimmt so“ entfernt den Hinweis für immer.",
   check_nothing: "Nichts zu prüfen: kein Fehler gefunden."
-}, Ei = {
+}, Si = {
   app_title: "Gedeelde uitgaven",
   groups: "Groepen",
   no_groups: "Nog geen groep. Maak er een om te beginnen.",
@@ -3221,7 +3221,7 @@ const Pt = {
   check_set_category: "In {category} zetten",
   check_hint: "Niets verandert zonder jouw akkoord, en elke correctie blijft in de geschiedenis. „Klopt” haalt de melding voorgoed weg.",
   check_nothing: "Niets te controleren: geen fout gevonden."
-}, Si = {
+}, Ei = {
   app_title: "Gastos compartidos",
   groups: "Grupos",
   no_groups: "Aún no hay ningún grupo. Crea uno para empezar.",
@@ -4965,8 +4965,8 @@ const Pt = {
   en: Pt,
   fr: zi,
   de: Ai,
-  nl: Ei,
-  es: Si,
+  nl: Si,
+  es: Ei,
   it: Ci,
   pl: ji,
   // Registered under "pt": the localizer strips the region, so pt-BR and
@@ -5716,7 +5716,7 @@ var Ni = Object.defineProperty, qi = Object.getOwnPropertyDescriptor, He = (e, t
     (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
   return a && i && Ni(t, r, i), i;
 };
-let Ee = class extends w {
+let Se = class extends w {
   constructor() {
     super(...arguments), this.fallback = "?", this.color = "#5c6b8a", this.size = 40, this.plain = !1, this.glyph = 0.55;
   }
@@ -5749,7 +5749,7 @@ let Ee = class extends w {
     return customElements.get("ha-icon") !== void 0;
   }
 };
-Ee.styles = x`
+Se.styles = x`
     :host {
       display: block;
       flex: 0 0 auto;
@@ -5780,25 +5780,25 @@ Ee.styles = x`
   `;
 He([
   l({ type: String })
-], Ee.prototype, "icon", 2);
+], Se.prototype, "icon", 2);
 He([
   l({ type: String })
-], Ee.prototype, "fallback", 2);
+], Se.prototype, "fallback", 2);
 He([
   l({ type: String })
-], Ee.prototype, "color", 2);
+], Se.prototype, "color", 2);
 He([
   l({ type: Number })
-], Ee.prototype, "size", 2);
+], Se.prototype, "size", 2);
 He([
   l({ type: Boolean })
-], Ee.prototype, "plain", 2);
+], Se.prototype, "plain", 2);
 He([
   l({ type: Number })
-], Ee.prototype, "glyph", 2);
-Ee = He([
+], Se.prototype, "glyph", 2);
+Se = He([
   $("se-icon")
-], Ee);
+], Se);
 function F(e, t, r, a = "", i = t) {
   const s = a ? `avatar ${a}` : "avatar";
   if (e?.picture)
@@ -7763,46 +7763,46 @@ function ls(e, t) {
 const Kt = 1e4;
 function cs(e, t, r, a) {
   const i = e ?? {}, s = i.fixed ?? {}, n = i.percent ?? {};
-  for (const [E, O] of Object.entries(s))
-    if (!a.includes(E) || O < 0)
+  for (const [S, O] of Object.entries(s))
+    if (!a.includes(S) || O < 0)
       return null;
-  for (const [E, O] of Object.entries(n))
-    if (!a.includes(E) || O < 0)
+  for (const [S, O] of Object.entries(n))
+    if (!a.includes(S) || O < 0)
       return null;
   const d = i.members == null ? [r] : [...new Set(i.members)];
-  if (d.length === 0 || d.some((E) => !a.includes(E)))
+  if (d.length === 0 || d.some((S) => !a.includes(S)))
     return null;
   const p = {}, h = {};
-  for (const [E, O] of Object.entries(s))
-    d.includes(E) && (p[E] = O);
-  for (const [E, O] of Object.entries(n))
-    d.includes(E) && (h[E] = O);
-  if (Object.keys(p).some((E) => E in h))
+  for (const [S, O] of Object.entries(s))
+    d.includes(S) && (p[S] = O);
+  for (const [S, O] of Object.entries(n))
+    d.includes(S) && (h[S] = O);
+  if (Object.keys(p).some((S) => S in h))
     return null;
-  const m = Object.values(h).reduce((E, O) => E + O, 0);
+  const m = Object.values(h).reduce((S, O) => S + O, 0);
   if (m > Kt)
     return null;
   const g = {};
-  for (const [E, O] of Object.entries(h))
-    g[E] = Math.floor(t * O / Kt);
-  const v = Object.values(p).reduce((E, O) => E + O, 0) + Object.values(g).reduce((E, O) => E + O, 0);
+  for (const [S, O] of Object.entries(h))
+    g[S] = Math.floor(t * O / Kt);
+  const v = Object.values(p).reduce((S, O) => S + O, 0) + Object.values(g).reduce((S, O) => S + O, 0);
   if (v > t)
     return null;
   const A = { ...p, ...g }, Y = d.filter(
-    (E) => !(E in p) && !(E in h)
+    (S) => !(S in p) && !(S in h)
   ), at = t - v;
   if (Y.length > 0) {
-    for (const [E, O] of Object.entries(Qt(at, Y)))
-      A[E] = (A[E] ?? 0) + O;
+    for (const [S, O] of Object.entries(Qt(at, Y)))
+      A[S] = (A[S] ?? 0) + O;
     return A;
   }
   if (at === 0)
     return A;
   if (m === Kt && Object.keys(h).length > 0) {
-    for (const [E, O] of Object.entries(
+    for (const [S, O] of Object.entries(
       Qt(at, Object.keys(g))
     ))
-      A[E] = (A[E] ?? 0) + O;
+      A[S] = (A[S] ?? 0) + O;
     return A;
   }
   return null;
@@ -9153,18 +9153,18 @@ N = Z([
   $("se-categories-dialog")
 ], N);
 const ks = 2;
-function Se(e) {
+function Ee(e) {
   return e.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 }
 function zs(e, t, r = 3) {
-  const a = Se(t);
+  const a = Ee(t);
   if (a.length < ks)
     return [];
   const i = /* @__PURE__ */ new Map();
   for (const s of e) {
     if (s.amount < 0)
       continue;
-    const n = Se(s.title), d = i.get(n) ?? { spellings: /* @__PURE__ */ new Map(), count: 0, latest: s }, p = s.title.trim().replace(/\s+/g, " ");
+    const n = Ee(s.title), d = i.get(n) ?? { spellings: /* @__PURE__ */ new Map(), count: 0, latest: s }, p = s.title.trim().replace(/\s+/g, " ");
     d.spellings.set(p, (d.spellings.get(p) ?? 0) + 1), d.count += 1, s.expense_date > d.latest.expense_date && (d.latest = s), i.set(n, d);
   }
   return i.has(a) ? [] : [...i.entries()].filter(([s]) => s.includes(a)).sort(
@@ -9176,13 +9176,13 @@ function zs(e, t, r = 3) {
   }));
 }
 function As(e, t) {
-  const r = [...e].map((s) => Se(s) || s).join(""), a = Se(t), i = r.toLowerCase().indexOf(a);
+  const r = [...e].map((s) => Ee(s) || s).join(""), a = Ee(t), i = r.toLowerCase().indexOf(a);
   return i < 0 || r.length !== e.length ? [e, "", ""] : [e.slice(0, i), e.slice(i, i + a.length), e.slice(i + a.length)];
 }
-var Es = Object.defineProperty, Ss = Object.getOwnPropertyDescriptor, ye = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Ss(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+var Ss = Object.defineProperty, Es = Object.getOwnPropertyDescriptor, ye = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Es(t, r) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
-  return a && i && Es(t, r, i), i;
+  return a && i && Ss(t, r, i), i;
 };
 let se = class extends w {
   constructor() {
@@ -9367,7 +9367,7 @@ function Gt(e, t) {
 function Aa(e) {
   const t = /* @__PURE__ */ new Map();
   for (const r of e) {
-    const a = Se(r.title);
+    const a = Ee(r.title);
     t.set(a, [...t.get(a) ?? [], r]);
   }
   return t;
@@ -9441,7 +9441,7 @@ function Ns(e) {
     const p = d.title.trim().replace(/\s+/g, " "), h = t.get(p) ?? { title: p, ids: [] };
     h.ids.push(d.id), t.set(p, h);
   }
-  const r = [...t.values()], a = r.map((d) => Se(d.title)), i = r.map((d, p) => p), s = (d) => i[d] === d ? d : i[d] = s(i[d]);
+  const r = [...t.values()], a = r.map((d) => Ee(d.title)), i = r.map((d, p) => p), s = (d) => i[d] === d ? d : i[d] = s(i[d]);
   for (let d = 0; d < r.length; d++)
     for (let p = d + 1; p < r.length; p++)
       (a[d] === a[p] || Ms(a[d], a[p])) && (i[s(d)] = s(p));
@@ -9459,7 +9459,7 @@ function Ns(e) {
   }).sort((d, p) => Qr(p) - Qr(d));
 }
 function qs(e, t) {
-  const r = Se(e).split(" ").filter(Boolean), a = t.trim().split(/\s+/), i = a.map(Se);
+  const r = Ee(e).split(" ").filter(Boolean), a = t.trim().split(/\s+/), i = a.map(Ee);
   if (r.length === 0 || r.length >= a.length)
     return "";
   const s = (p) => r.every((h, m) => i[p + m] === h);
@@ -9475,7 +9475,7 @@ function Us(e) {
   const t = /* @__PURE__ */ new Map();
   for (const a of e) {
     const i = [
-      Se(a.title),
+      Ee(a.title),
       a.amount,
       a.currency,
       _t(a.expense_date),
@@ -10579,10 +10579,10 @@ function Je(e, t, r = /* @__PURE__ */ new Date()) {
     timeZone: "UTC"
   }).format(a);
 }
-function Ea(e, t, r, a) {
+function Sa(e, t, r, a) {
   return e.paid_by_member_id === r ? a("recurring_you_pay") : a("recurring_pays").replace("{name}", t);
 }
-function Sa(e) {
+function Ea(e) {
   return e.latest_amount !== null && e.latest_amount !== e.amount;
 }
 function Zs(e, t, r) {
@@ -10872,7 +10872,7 @@ let U = class extends w {
           .fallback=${s.fallback}
           .size=${16}
         ></se-icon>
-        <span class="clock">${r ?? St(e.at, this.language)}</span>
+        <span class="clock">${r ?? Et(e.at, this.language)}</span>
       </div>
     `;
   }
@@ -12050,6 +12050,21 @@ let _ = class extends w {
       t ? e.latest_amount ?? e.amount : e.amount,
       this.language
     ), this.paidBy = e.paid_by_member_id, this.categoryId = e.category_id ?? "", this.date = e.next_due ?? e.anchor, this.rule = e.split_rule, this.ownSplit = e.split_rule !== null, this.currency = e.currency, this.rate = e.currency === this.group.currency ? oe : null, this.every = e.every, this.unit = e.unit, this.endsOn = e.ends_on ?? "", this.endsOnADate = e.ends_on !== null, this.paused = e.paused;
+  }
+  /**
+   * A new expense opens with the cursor in its title, at a computer.
+   *
+   * Only where there is a mouse to hand: on a phone the focus would throw
+   * the keyboard up over half the dialog before anybody asked to type, and
+   * hide the payer and the split it opens on. An expense being corrected,
+   * or a recurring one being changed or checked, opens with its title
+   * written already, and nobody starts there.
+   */
+  firstUpdated() {
+    !this.expense && !this.template && !this.occurrence && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches && this.focusTitle();
+  }
+  async focusTitle() {
+    await this.updateComplete, await this.renderRoot.querySelector("se-title-field")?.focus();
   }
   /**
    * Reproduce the stored shares as a rule.
@@ -14160,7 +14175,7 @@ var xn = Object.defineProperty, $n = Object.getOwnPropertyDescriptor, D = (e, t,
     (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
   return a && i && xn(t, r, i), i;
 };
-let S = class extends w {
+let E = class extends w {
   constructor() {
     super(...arguments), this.members = [], this.expenses = [], this.categories = [], this.openable = [], this.initialKind = "reimbursement", this.language = "en", this.fromMember = "", this.toMember = "", this.amountInput = "", this.description = "", this.showDescription = !1, this.date = _a(), this.busy = !1, this.confirmingDelete = !1, this.kind = "reimbursement", this.currency = "", this.rate = null, this.expenseId = "", this.touched = !1, this.pickCurrency = (e) => {
       this.currency = e.target.value, this.rate = this.currency === this.group.currency ? oe : null, this.touched = !0;
@@ -14484,7 +14499,7 @@ let S = class extends w {
     );
   }
 };
-S.styles = [
+E.styles = [
   j,
   x`
       /* The way to the expense, under the field that names it, as the expense
@@ -14496,85 +14511,85 @@ S.styles = [
 ];
 D([
   l({ attribute: !1 })
-], S.prototype, "api", 2);
+], E.prototype, "api", 2);
 D([
   l({ attribute: !1 })
-], S.prototype, "localize", 2);
+], E.prototype, "localize", 2);
 D([
   l({ attribute: !1 })
-], S.prototype, "group", 2);
+], E.prototype, "group", 2);
 D([
   l({ attribute: !1 })
-], S.prototype, "members", 2);
+], E.prototype, "members", 2);
 D([
   l({ attribute: !1 })
-], S.prototype, "payment", 2);
+], E.prototype, "payment", 2);
 D([
   l({ attribute: !1 })
-], S.prototype, "expenses", 2);
+], E.prototype, "expenses", 2);
 D([
   l({ attribute: !1 })
-], S.prototype, "categories", 2);
+], E.prototype, "categories", 2);
 D([
   l({ attribute: !1 })
-], S.prototype, "openable", 2);
+], E.prototype, "openable", 2);
 D([
   l({ attribute: !1 })
-], S.prototype, "settlement", 2);
+], E.prototype, "settlement", 2);
 D([
   l({ type: String })
-], S.prototype, "initialKind", 2);
+], E.prototype, "initialKind", 2);
 D([
   l({ type: String })
-], S.prototype, "language", 2);
+], E.prototype, "language", 2);
 D([
   u()
-], S.prototype, "fromMember", 2);
+], E.prototype, "fromMember", 2);
 D([
   u()
-], S.prototype, "toMember", 2);
+], E.prototype, "toMember", 2);
 D([
   u()
-], S.prototype, "amountInput", 2);
+], E.prototype, "amountInput", 2);
 D([
   u()
-], S.prototype, "description", 2);
+], E.prototype, "description", 2);
 D([
   u()
-], S.prototype, "showDescription", 2);
+], E.prototype, "showDescription", 2);
 D([
   u()
-], S.prototype, "date", 2);
+], E.prototype, "date", 2);
 D([
   u()
-], S.prototype, "busy", 2);
+], E.prototype, "busy", 2);
 D([
   u()
-], S.prototype, "error", 2);
+], E.prototype, "error", 2);
 D([
   u()
-], S.prototype, "confirmingDelete", 2);
+], E.prototype, "confirmingDelete", 2);
 D([
   u()
-], S.prototype, "kind", 2);
+], E.prototype, "kind", 2);
 D([
   u()
-], S.prototype, "currency", 2);
+], E.prototype, "currency", 2);
 D([
   u()
-], S.prototype, "rate", 2);
+], E.prototype, "rate", 2);
 D([
   u()
-], S.prototype, "expenseId", 2);
+], E.prototype, "expenseId", 2);
 D([
   u()
-], S.prototype, "touched", 2);
+], E.prototype, "touched", 2);
 D([
   u()
-], S.prototype, "leavingTo", 2);
-S = D([
+], E.prototype, "leavingTo", 2);
+E = D([
   $("se-payment-dialog")
-], S);
+], E);
 var kn = Object.defineProperty, zn = Object.getOwnPropertyDescriptor, Me = (e, t, r, a) => {
   for (var i = a > 1 ? void 0 : a ? zn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
@@ -14617,7 +14632,7 @@ let ve = class extends w {
     );
   }
   renderEntry(e) {
-    const t = this.localize, r = this.members.find((s) => s.id === e.paid_by_member_id), a = Sa(e) ? `≈ ${z(e.latest_amount, e.currency, this.language)}` : z(e.amount, e.currency, this.language), i = o`
+    const t = this.localize, r = this.members.find((s) => s.id === e.paid_by_member_id), a = Ea(e) ? `≈ ${z(e.latest_amount, e.currency, this.language)}` : z(e.amount, e.currency, this.language), i = o`
       <div class="info">
         <div class="line">
           <span class="name">${e.title}</span>
@@ -14625,7 +14640,7 @@ let ve = class extends w {
         </div>
         <div class="muted status">
           ${ut(e.every, e.unit, t)} ·
-          ${Ea(e, r?.name ?? "?", this.meId, t)}
+          ${Sa(e, r?.name ?? "?", this.meId, t)}
         </div>
         ${this.renderState(e)}
       </div>
@@ -14766,12 +14781,12 @@ Me([
 ve = Me([
   $("se-recurring-dialog")
 ], ve);
-var An = Object.defineProperty, En = Object.getOwnPropertyDescriptor, K = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? En(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+var An = Object.defineProperty, Sn = Object.getOwnPropertyDescriptor, K = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Sn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
     (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
   return a && i && An(t, r, i), i;
 };
-const Sn = "#8a9099", Cn = "mdi:tag-off-outline";
+const En = "#8a9099", Cn = "mdi:tag-off-outline";
 let M = class extends w {
   constructor() {
     super(...arguments), this.members = [], this.categories = [], this.expenses = [], this.openable = [], this.meId = null, this.currency = "EUR", this.language = "en", this.pie = Pn();
@@ -15210,7 +15225,7 @@ let M = class extends w {
    */
   categoryColour(e) {
     const t = this.category(e);
-    return t ? $t(t, this.categories) : Sn;
+    return t ? $t(t, this.categories) : En;
   }
   categoryName(e) {
     return this.category(e)?.name ?? this.localize("no_category");
@@ -16624,9 +16639,9 @@ let y = class extends w {
     `;
   }
   renderDueItem(e) {
-    const t = this.localize, r = this.memberById(e.paid_by_member_id), a = Sa(e), i = this.answering === e.id, s = [
+    const t = this.localize, r = this.memberById(e.paid_by_member_id), a = Ea(e), i = this.answering === e.id, s = [
       Je(e.next_due, this.language),
-      Ea(e, r?.name ?? "?", this.meId(), t),
+      Sa(e, r?.name ?? "?", this.meId(), t),
       ...e.waiting > 1 ? [t("recurring_waiting").replace("{n}", String(e.waiting))] : []
     ];
     return o`

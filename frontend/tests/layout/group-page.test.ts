@@ -440,6 +440,49 @@ describe("placement", () => {
     expect(page("se-expense-dialog", "se-title-field").shadowRoot!.querySelector(".names")).toBeNull();
   });
 
+  /** The input the caret is in, followed down through the shadow roots. */
+  const focused = (): Element | null => {
+    let active = document.activeElement;
+
+    while (active?.shadowRoot?.activeElement) {
+      active = active.shadowRoot.activeElement;
+    }
+
+    return active;
+  };
+
+  /** Open a new expense on a screen that answers `pointer` for the mouse. */
+  const newExpenseWith = async (mouse: boolean) => {
+    const real = window.matchMedia;
+
+    window.matchMedia = ((query: string) => ({
+      ...real.call(window, query),
+      matches: query.includes("pointer: fine") ? mouse : real.call(window, query).matches,
+    })) as typeof window.matchMedia;
+
+    try {
+      await mount("apartment", "en");
+      await plus();
+      await click(page(".choice.main"));
+    } finally {
+      window.matchMedia = real;
+    }
+
+    return page("se-expense-dialog", "se-title-field", "se-field", "input");
+  };
+
+  it("a new expense opens with the caret in its title, at a computer", async () => {
+    const title = await newExpenseWith(true);
+
+    expect(focused()).toBe(title);
+  });
+
+  it("on a phone a new expense opens with no caret, and no keyboard over it", async () => {
+    const title = await newExpenseWith(false);
+
+    expect(focused()).not.toBe(title);
+  });
+
   it("the menu says how many questions the check has", async () => {
     await mount("apartment", "en");
     await more();
