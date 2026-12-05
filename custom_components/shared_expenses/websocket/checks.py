@@ -124,8 +124,60 @@ async def websocket_correct_expenses(
     )
 
 
+RENAME = vol.Schema(
+    {
+        vol.Required("expense_ids"): vol.All([cv.string], vol.Length(min=1, max=1000)),
+        vol.Required("title"): cv.string,
+        vol.Optional("description"): vol.Any(None, cv.string),
+    }
+)
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "shared_expenses/rename_expenses",
+        vol.Required("group_id"): cv.string,
+        vol.Required("renames"): vol.All([RENAME], vol.Length(min=1, max=100)),
+    }
+)
+@websocket_api.async_response
+@api_command(Scope.GROUP)
+async def websocket_rename_expenses(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    manager: SharedExpensesManager,
+) -> None:
+    """Give each spelling of a shop its name and a note, all or none.
+
+    The same leave as a correction: each expense is the caller's to change,
+    and one refusal refuses the lot before anything is written.
+    """
+
+    user_id = connection.user.id
+
+    for rename in msg["renames"]:
+        for expense_id in rename["expense_ids"]:
+            expense = await manager.get_expense(expense_id)
+
+            if expense.group_id == msg["group_id"]:
+                await manager.ensure_may_edit_expense(expense, user_id)
+
+    renamed = await manager.rename_expenses(
+        msg["group_id"],
+        [
+            (rename["expense_ids"], rename["title"], rename.get("description"))
+            for rename in msg["renames"]
+        ],
+        actor_user_id=user_id,
+    )
+
+    connection.send_result(msg["id"], [expense_to_dict(expense) for expense in renamed])
+
+
 COMMANDS = (
     websocket_list_check_dismissals,
     websocket_dismiss_check,
     websocket_correct_expenses,
+    websocket_rename_expenses,
 )

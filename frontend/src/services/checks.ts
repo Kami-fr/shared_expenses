@@ -318,6 +318,35 @@ export function findNames(purchases: Expense[]): NamesCheck[] {
     .sort((a, b) => count(b) - count(a));
 }
 
+/**
+ * What a spelling says beyond the name kept, as a description would carry it:
+ * "Truffaut sapin" kept as "Truffaut" says "Sapin". Whole words before or
+ * after the kept name, read the way `sameShop` reads them, with their first
+ * letter raised; nothing when the kept name is not one end of the spelling.
+ */
+export function leftover(kept: string, spelling: string): string {
+  const keptWords = foldTitle(kept).split(" ").filter(Boolean);
+  const words = spelling.trim().split(/\s+/);
+  const folded = words.map(foldTitle);
+
+  if (keptWords.length === 0 || keptWords.length >= words.length) {
+    return "";
+  }
+
+  const same = (from: number) => keptWords.every((word, index) => folded[from + index] === word);
+  let rest: string[] = [];
+
+  if (same(0)) {
+    rest = words.slice(keptWords.length);
+  } else if (same(words.length - keptWords.length)) {
+    rest = words.slice(0, words.length - keptWords.length);
+  }
+
+  const text = rest.join(" ");
+
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1);
+}
+
 function count(check: NamesCheck): number {
   return check.spellings.reduce((sum, spelling) => sum + spelling.ids.length, 0);
 }

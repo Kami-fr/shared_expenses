@@ -16,6 +16,7 @@ import {
   findChecks,
   findDuplicates,
   findNames,
+  leftover,
 } from "../src/services/checks";
 import type { Expense } from "../src/types";
 
@@ -197,5 +198,23 @@ describe("findChecks", () => {
     const changed = { ...slip, amount: 9_900 };
 
     expect(findChecks([...weekly("Boulangerie", 1090), changed], answered).amounts).toHaveLength(1);
+  });
+});
+
+describe("leftover", () => {
+  it("keeps what a spelling says beyond the shop, its first letter raised", () => {
+    expect(leftover("Truffaut", "Truffaut sapin")).toBe("Sapin");
+    expect(leftover("503", "kfet 503")).toBe("Kfet");
+    expect(leftover("Leclerc", "LECLERC drive  Nord")).toBe("Drive Nord");
+    expect(leftover("Électricité", "electricite janvier")).toBe("Janvier");
+  });
+
+  it("finds nothing when the kept name is not one end of the spelling", () => {
+    expect(leftover("Truffaut", "truffaut")).toBe("");
+    expect(leftover("Truffaut", "Truffaut")).toBe("");
+    expect(leftover("Leclerc", "Lecelrc")).toBe("");
+    expect(leftover("Leclerc", "le clerc")).toBe("");
+    expect(leftover("Truffaut sapin", "Truffaut")).toBe("");
+    expect(leftover("bar", "le bar du coin")).toBe("");
   });
 });

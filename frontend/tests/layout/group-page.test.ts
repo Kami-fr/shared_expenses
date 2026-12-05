@@ -55,7 +55,7 @@ const period = async (nth: number) => {
 
 /** Type into a new expense's title as a finger would: the caret in it first. */
 const typeTitle = async (text: string) => {
-  const input = page("se-expense-dialog", "se-field", "input") as HTMLInputElement;
+  const input = page("se-expense-dialog", "se-title-field", "se-field", "input") as HTMLInputElement;
 
   input.focus();
   input.value = text;
@@ -93,6 +93,7 @@ const slips = async () => {
     ),
     make("slip-case", "leclerc ", 1250, "2026-09-30"),
     make("slip-letter", "Leclrc", 990, "2026-10-07"),
+    make("slip-drive", "Leclerc drive", 3120, "2026-10-09"),
     make("slip-point", "Leclerc", 10_900, "2026-10-14"),
     make("slip-nowhere", "Leclerc", 1100, "2026-10-20", { category_id: null }),
     make("slip-once", "Netflix", 1349, "2026-10-06"),
@@ -415,7 +416,7 @@ describe("placement", () => {
     await click(page(".choice.main"));
     await typeTitle("gr");
 
-    const names = [...page("se-expense-dialog").shadowRoot!.querySelectorAll("button.name")];
+    const names = [...page("se-expense-dialog", "se-title-field").shadowRoot!.querySelectorAll("button.name")];
 
     // "Groceries + BBQ" starts with it, "Weekly groceries" holds it.
     expect(names).toHaveLength(2);
@@ -436,7 +437,7 @@ describe("placement", () => {
       dialog.categories.find((category) => category.name === "Groceries")!.id,
     );
     expect(dialog.amountInput).toBe("");
-    expect(page("se-expense-dialog").shadowRoot!.querySelector(".names")).toBeNull();
+    expect(page("se-expense-dialog", "se-title-field").shadowRoot!.querySelector(".names")).toBeNull();
   });
 
   it("the menu says how many questions the check has", async () => {
@@ -480,6 +481,69 @@ describe("placement", () => {
     expect(usual.textContent!.replace(/\s/gu, " ")).toBe(
       "Ses 6 autres achats : 10,90–11,00 $US. Une virgule oubliée ?",
     );
+  });
+
+  it("each spelling of a shop gets a title and a description, and only those changed are written", async () => {
+    await mount("apartment", "en");
+    await slips();
+    await more();
+    await click(button(localizer("en")("check_expenses")));
+
+    const dialog = page("se-check-dialog");
+    const calls: { renames: unknown[]; dismissed: string[] } = { renames: [], dismissed: [] };
+
+    (dialog as unknown as { api: unknown }).api = {
+      renameExpenses: async (_group: string, renames: unknown[]) => {
+        calls.renames.push(...renames);
+        return [];
+      },
+      dismissCheck: async (_group: string, _kind: string, key: string) => {
+        calls.dismissed.push(key);
+        return null;
+      },
+    };
+
+    const root = dialog.shadowRoot!;
+    const rows = [...root.querySelectorAll(".spelled")];
+    const input = (row: Element, field: "se-title-field" | "se-field") => {
+      let host = row.querySelector(field)!;
+
+      if (field === "se-title-field") {
+        host = host.shadowRoot!.querySelector("se-field")!;
+      }
+
+      return host.shadowRoot!.querySelector("input") as HTMLInputElement;
+    };
+    const written = rows.map((row) => row.querySelector(".fact b")!.textContent);
+
+    // The commonest first, then the newest; what each said beyond it set aside.
+    expect(written).toEqual(["Leclerc", "Leclerc drive", "Leclrc", "leclerc"]);
+    expect(rows.map((row) => [input(row, "se-title-field").value, input(row, "se-field").value])).toEqual([
+      ["Leclerc", ""],
+      ["Leclerc", "Drive"],
+      ["Leclerc", ""],
+      ["Leclerc", ""],
+    ]);
+
+    // "Leclrc" is somebody's name after all: left as it was written.
+    const typo = input(rows[2], "se-title-field");
+
+    typo.value = "Leclrc";
+    typo.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    await settle();
+
+    const correct = root.querySelector(".question:not(.tiled) .answers se-button:not([variant])") as HTMLElement;
+
+    expect(correct.textContent!.trim()).toBe("Correct 2");
+
+    await click(correct.shadowRoot!.querySelector("button")!);
+
+    expect(calls.renames).toEqual([
+      { expense_ids: ["slip-drive"], title: "Leclerc", description: "Drive" },
+      { expense_ids: ["slip-case"], title: "Leclerc", description: null },
+    ]);
+    // The names left are what was meant: not asked about again.
+    expect(calls.dismissed).toEqual(["Leclerc\nLeclrc"]);
   });
 
   it("a check card carries its expense as the list draws it, and opens it", async () => {

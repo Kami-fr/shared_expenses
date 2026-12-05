@@ -422,6 +422,17 @@ export class SharedExpensesApi {
     });
   }
 
+  /**
+   * Give each spelling of a shop its title, and a note put in front of each
+   * expense's description, all or none.
+   */
+  public renameExpenses(
+    groupId: string,
+    renames: { expense_ids: string[]; title: string; description: string | null }[],
+  ): Promise<Expense[]> {
+    return this.call("rename_expenses", { group_id: groupId, renames });
+  }
+
   public listExpenseShares(groupId: string): Promise<ExpenseShare[]> {
     return this.call("list_expense_shares", { group_id: groupId });
   }

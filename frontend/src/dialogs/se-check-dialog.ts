@@ -3,6 +3,8 @@ import { customElement, property, state } from "lit/decorators.js";
 
 import "../components/se-button";
 import "../components/se-dialog";
+import "../components/se-field";
+import "../components/se-title-field";
 import { expenseTileStyles, renderExpenseTile } from "../components/expense-tile";
 import type { SharedExpensesApi } from "../services/api";
 import {
@@ -12,6 +14,8 @@ import {
   type Checks,
   type DuplicateCheck,
   type NamesCheck,
+  type Spelling,
+  leftover,
 } from "../services/checks";
 import { formatDayDate, formatMoney, formatMoneyRange } from "../services/format";
 import { errorMessage, type Key, type Localizer } from "../services/localize";
@@ -45,6 +49,9 @@ export class SeCheckDialog extends LitElement {
 
   @property({ attribute: false }) public categories: Category[] = [];
 
+  /** The group's expenses: what the title field offers names from. */
+  @property({ attribute: false }) public expenses: Expense[] = [];
+
   /** Members including those who left: one may still be down as paying. */
   @property({ attribute: false }) public members: Member[] = [];
 
@@ -53,8 +60,8 @@ export class SeCheckDialog extends LitElement {
 
   @property({ type: String }) public language = "en";
 
-  /** The name picked to keep, per question, when not the commonest. */
-  @state() private keep = new Map<string, string>();
+  /** What a spelling is to become, once somebody has touched its fields. */
+  @state() private drafts = new Map<string, Draft>();
 
   /** The question being answered, so it is not answered twice. */
   @state() private busy?: string;
@@ -154,42 +161,25 @@ export class SeCheckDialog extends LitElement {
         margin-top: 8px;
       }
 
-      .spellings {
+      /*
+       * One spelling of the shop a row, edge to edge between hairlines as the
+       * tiles are, with New expense's own title field and a description.
+       */
+      .spelled {
         display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+        flex-direction: column;
+        gap: 10px;
+        margin: 0 -14px;
+        padding: 10px 14px 12px;
+        border-top: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+      }
+
+      .fact + .spelled {
         margin-top: 6px;
       }
 
-      /* A name to keep: a chip with a body, tinted on the one kept. */
-      .spelling {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        min-height: 32px;
-        padding: 0 12px;
-        border: none;
-        border-radius: 16px;
-        background: var(--divider-color, rgba(0, 0, 0, 0.08));
-        color: var(--primary-text-color);
-        font-family: inherit;
-        font-size: 13px;
-        cursor: pointer;
-      }
-
-      .spelling small {
-        font-size: 12px;
-        color: var(--secondary-text-color);
-      }
-
-      .spelling[aria-pressed="true"] {
-        background: color-mix(in srgb, var(--primary-color, #03a9f4) 22%, transparent);
-        color: var(--primary-color, #03a9f4);
-        font-weight: 500;
-      }
-
-      .spelling[aria-pressed="true"] small {
-        color: inherit;
+      .spelled:not(:has(+ .spelled)) {
+        border-bottom: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
       }
 
       .hint {
@@ -286,16 +276,22 @@ export class SeCheckDialog extends LitElement {
     `;
   }
 
+  /**
+   * A shop written several ways: each spelling with the title it should
+   * carry, offered from the names already in use, and what it said beyond
+   * the shop for its description — "Truffaut sapin" becomes "Truffaut",
+   * and "Sapin" its description. Only the rows changed are written.
+   */
   private renderNames(check: NamesCheck) {
     const translate = this.localize;
-    const kept = this.keep.get(check.key) ?? check.spellings[0].title;
-    const renamed = check.spellings
-      .filter((spelling) => spelling.title !== kept)
-      .flatMap((spelling) => spelling.ids);
+    const kept = check.spellings[0].title;
+    const changed = this.changed(check);
+    const ids = changed.flatMap(({ spelling }) => spelling.ids);
     const all = check.spellings.reduce((sum, spelling) => sum + spelling.ids.length, 0);
-    // Renamed together or not at all: a shop left with two names is what this
-    // is meant to end, so the button is only there when every one is yours.
-    const yours = renamed.every((id) => this.editable.includes(id));
+    // Corrected together or not at all: a shop left half renamed is what
+    // this is meant to end, so the button is only there when every one is yours.
+    const yours = ids.every((id) => this.editable.includes(id));
+    const ready = ids.length > 0 && changed.every(({ draft }) => clean(draft.title) !== "");
 
     return html`
       <div class="question">
@@ -306,38 +302,120 @@ export class SeCheckDialog extends LitElement {
         <div class="fact">
           ${translate("check_names_hint").replace("{n}", String(check.spellings.length))}
         </div>
-        <div class="spellings">
-          ${check.spellings.map(
-            (spelling) => html`
-              <button
-                type="button"
-                class="spelling"
-                aria-pressed=${spelling.title === kept ? "true" : "false"}
-                @click=${() => (this.keep = new Map(this.keep).set(check.key, spelling.title))}
-              >
-                ${spelling.title} <small>${spelling.ids.length}</small>
-              </button>
-            `,
-          )}
-        </div>
+        ${check.spellings.map((spelling) => {
+          const draft = this.draft(check, spelling);
+
+          return html`
+            <div class="spelled">
+              <div class="line">
+                <span class="fact">
+                  ${this.rich(
+                    this.fill("check_written", { title: `<b>${this.escape(spelling.title)}</b>` }),
+                  )}
+                </span>
+                <span class="fact">
+                  ${spelling.ids.length === 1
+                    ? translate("check_names_count_one")
+                    : translate("check_names_count").replace("{n}", String(spelling.ids.length))}
+                </span>
+              </div>
+              <se-title-field
+                .localize=${this.localize}
+                .label=${translate("expense_title")}
+                .value=${draft.title}
+                required
+                .expenses=${this.expenses}
+                .categories=${this.categories}
+                @value-changed=${(event: CustomEvent) =>
+                  this.redraft(check, spelling, { title: event.detail.value })}
+              ></se-title-field>
+              <se-field
+                .label=${translate("description")}
+                .value=${draft.description}
+                placeholder=${translate("description_placeholder")}
+                @value-changed=${(event: CustomEvent) =>
+                  this.redraft(check, spelling, { description: event.detail.value })}
+              ></se-field>
+            </div>
+          `;
+        })}
         <div class="answers">
           ${this.right(check, "check_leave")}
           ${yours
             ? html`<se-button
-                ?disabled=${this.busy !== undefined}
-                @click=${() =>
-                  this.answer(check, () =>
-                    this.api.correctExpenses(this.group.id, renamed, { title: kept }),
-                  )}
+                ?disabled=${this.busy !== undefined || !ready}
+                @click=${() => this.correctNames(check)}
               >
-                ${renamed.length === 1
-                  ? translate("check_rename_one")
-                  : translate("check_rename").replace("{n}", String(renamed.length))}
+                ${ids.length === 1 || ids.length === 0
+                  ? translate("check_correct_one")
+                  : translate("check_correct").replace("{n}", String(ids.length))}
               </se-button>`
             : nothing}
         </div>
       </div>
     `;
+  }
+
+  /**
+   * What a spelling is to become: what somebody typed, or else the commonest
+   * spelling with what this one said beyond it as its description.
+   */
+  private draft(check: NamesCheck, spelling: Spelling): Draft {
+    const kept = check.spellings[0].title;
+
+    return (
+      this.drafts.get(draftKey(check, spelling)) ?? {
+        title: kept,
+        description: leftover(kept, spelling.title),
+      }
+    );
+  }
+
+  private redraft(check: NamesCheck, spelling: Spelling, change: Partial<Draft>) {
+    const key = draftKey(check, spelling);
+
+    this.drafts = new Map(this.drafts).set(key, { ...this.draft(check, spelling), ...change });
+  }
+
+  /** The spellings whose title or description is to change. */
+  private changed(check: NamesCheck): { spelling: Spelling; draft: Draft }[] {
+    return check.spellings
+      .map((spelling) => ({ spelling, draft: this.draft(check, spelling) }))
+      .filter(
+        ({ spelling, draft }) =>
+          clean(draft.title) !== spelling.title || clean(draft.description) !== "",
+      );
+  }
+
+  /**
+   * Write the rows changed, then take the names left as answered: whoever
+   * left a spelling as it was meant it, and asking again at once would nag.
+   */
+  private correctNames(check: NamesCheck) {
+    const changed = this.changed(check);
+
+    this.answer(check, async () => {
+      await this.api.renameExpenses(
+        this.group.id,
+        changed.map(({ spelling, draft }) => ({
+          expense_ids: spelling.ids,
+          title: clean(draft.title),
+          description: clean(draft.description) || null,
+        })),
+      );
+
+      const left = new Set(
+        check.spellings.map((spelling) => {
+          const draft = changed.find((one) => one.spelling === spelling)?.draft;
+
+          return draft ? clean(draft.title) : spelling.title;
+        }),
+      );
+
+      if (left.size > 1) {
+        await this.api.dismissCheck(this.group.id, "names", [...left].sort().join("\n"));
+      }
+    });
   }
 
   private renderDuplicate(check: DuplicateCheck) {
@@ -517,6 +595,20 @@ export class SeCheckDialog extends LitElement {
   private close = () => {
     this.dispatchEvent(new CustomEvent("dialog-cancelled", { bubbles: true, composed: true }));
   };
+}
+
+interface Draft {
+  title: string;
+  description: string;
+}
+
+function draftKey(check: NamesCheck, spelling: Spelling): string {
+  return `${check.key}\u0000${spelling.title}`;
+}
+
+/** A title as the backend keeps it: single spaces, nothing at the ends. */
+function clean(text: string): string {
+  return text.trim().replace(/\s+/g, " ");
 }
 
 declare global {

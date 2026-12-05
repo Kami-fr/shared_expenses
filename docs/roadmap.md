@@ -938,6 +938,14 @@ something false about people.
       by the expense's own rule, and refused where it kept none.
 - [x] "That's right" is kept by the backend (schema v18, `check_dismissals`),
       so a question is asked once; a change to what it was about asks again.
+- [x] **A shop's spellings set right one by one.** The names card lists each
+      spelling with New expense's own title field — its suggestions, though
+      taking a name fills only the title here — and a description, prefilled
+      with the commonest spelling and with what this one said beyond it:
+      "Truffaut sapin" becomes "Truffaut", described "Sapin". Only the rows
+      changed are written, through `rename_expenses`, all or none; the note
+      goes in front of a description already written, and the names left as
+      they were are taken as answered.
 
 ## Later
 

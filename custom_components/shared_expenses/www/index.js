@@ -1,35 +1,35 @@
-const fr = {
+const wr = {
   coin: "M10.7,3.034A9.5,9.5 0 0 0 10.7,21.966ZM10.7,19.454A7,7 0 0 1 10.7,5.546ZM10.7,7.16A5.4,5.4 0 0 0 10.7,17.84ZM13.3,2.034A9.5,9.5 0 0 1 13.3,20.966ZM13.3,18.454A7,7 0 0 0 13.3,4.546ZM13.3,6.16A5.4,5.4 0 0 1 13.3,16.84Z"
-}, Ca = window.customIcons ??= {};
-Ca.shared_expenses = {
-  getIcon: async (e) => ({ path: fr[e] ?? "" }),
-  getIconList: async () => Object.keys(fr).map((e) => ({ name: e, keywords: ["shared expenses", "money"] }))
+}, Oa = window.customIcons ??= {};
+Oa.shared_expenses = {
+  getIcon: async (e) => ({ path: wr[e] ?? "" }),
+  getIconList: async () => Object.keys(wr).map((e) => ({ name: e, keywords: ["shared expenses", "money"] }))
 };
-async function ta(e) {
+async function na(e) {
   for (const t of e.querySelectorAll("*")) {
-    if (t.shadowRoot && ta(t.shadowRoot), t.localName !== "ha-icon") continue;
+    if (t.shadowRoot && na(t.shadowRoot), t.localName !== "ha-icon") continue;
     const r = t, a = r.icon;
     !a?.startsWith("shared_expenses:") || !t.shadowRoot?.querySelector("iron-icon") || (r.icon = "mdi:circle-outline", await r.updateComplete, r.icon = a);
   }
 }
-ta(document);
+na(document);
 /**
  * @license
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const kt = globalThis, Yt = kt.ShadowRoot && (kt.ShadyCSS === void 0 || kt.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Xt = Symbol(), yr = /* @__PURE__ */ new WeakMap();
-let ra = class {
+const Et = globalThis, tr = Et.ShadowRoot && (Et.ShadyCSS === void 0 || Et.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, rr = Symbol(), xr = /* @__PURE__ */ new WeakMap();
+let oa = class {
   constructor(t, r, a) {
-    if (this._$cssResult$ = !0, a !== Xt) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, a !== rr) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = t, this.t = r;
   }
   get styleSheet() {
     let t = this.o;
     const r = this.t;
-    if (Yt && t === void 0) {
+    if (tr && t === void 0) {
       const a = r !== void 0 && r.length === 1;
-      a && (t = yr.get(r)), t === void 0 && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), a && yr.set(r, t));
+      a && (t = xr.get(r)), t === void 0 && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), a && xr.set(r, t));
     }
     return t;
   }
@@ -37,33 +37,33 @@ let ra = class {
     return this.cssText;
   }
 };
-const ja = (e) => new ra(typeof e == "string" ? e : e + "", void 0, Xt), x = (e, ...t) => {
-  const r = e.length === 1 ? e[0] : t.reduce((a, i, n) => a + ((s) => {
-    if (s._$cssResult$ === !0) return s.cssText;
-    if (typeof s == "number") return s;
-    throw Error("Value passed to 'css' function must be a 'css' function result: " + s + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-  })(i) + e[n + 1], e[0]);
-  return new ra(r, e, Xt);
-}, Da = (e, t) => {
-  if (Yt) e.adoptedStyleSheets = t.map((r) => r instanceof CSSStyleSheet ? r : r.styleSheet);
+const Pa = (e) => new oa(typeof e == "string" ? e : e + "", void 0, rr), x = (e, ...t) => {
+  const r = e.length === 1 ? e[0] : t.reduce((a, i, s) => a + ((n) => {
+    if (n._$cssResult$ === !0) return n.cssText;
+    if (typeof n == "number") return n;
+    throw Error("Value passed to 'css' function must be a 'css' function result: " + n + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
+  })(i) + e[s + 1], e[0]);
+  return new oa(r, e, rr);
+}, Ra = (e, t) => {
+  if (tr) e.adoptedStyleSheets = t.map((r) => r instanceof CSSStyleSheet ? r : r.styleSheet);
   else for (const r of t) {
-    const a = document.createElement("style"), i = kt.litNonce;
+    const a = document.createElement("style"), i = Et.litNonce;
     i !== void 0 && a.setAttribute("nonce", i), a.textContent = r.cssText, e.appendChild(a);
   }
-}, br = Yt ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
+}, $r = tr ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
   let r = "";
   for (const a of t.cssRules) r += a.cssText;
-  return ja(r);
+  return Pa(r);
 })(e) : e;
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Ta, defineProperty: Oa, getOwnPropertyDescriptor: Pa, getOwnPropertyNames: Ra, getOwnPropertySymbols: Ia, getPrototypeOf: Ma } = Object, Pt = globalThis, vr = Pt.trustedTypes, Na = vr ? vr.emptyScript : "", qa = Pt.reactiveElementPolyfillSupport, it = (e, t) => e, Et = { toAttribute(e, t) {
+const { is: Ia, defineProperty: Ma, getOwnPropertyDescriptor: Na, getOwnPropertyNames: qa, getOwnPropertySymbols: Ua, getPrototypeOf: Ga } = Object, Mt = globalThis, kr = Mt.trustedTypes, Ba = kr ? kr.emptyScript : "", Wa = Mt.reactiveElementPolyfillSupport, ot = (e, t) => e, jt = { toAttribute(e, t) {
   switch (t) {
     case Boolean:
-      e = e ? Na : null;
+      e = e ? Ba : null;
       break;
     case Object:
     case Array:
@@ -88,44 +88,44 @@ const { is: Ta, defineProperty: Oa, getOwnPropertyDescriptor: Pa, getOwnProperty
       }
   }
   return r;
-} }, er = (e, t) => !Ta(e, t), wr = { attribute: !0, type: String, converter: Et, reflect: !1, useDefault: !1, hasChanged: er };
-Symbol.metadata ??= Symbol("metadata"), Pt.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-let Ke = class extends HTMLElement {
+} }, ar = (e, t) => !Ia(e, t), zr = { attribute: !0, type: String, converter: jt, reflect: !1, useDefault: !1, hasChanged: ar };
+Symbol.metadata ??= Symbol("metadata"), Mt.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+let Ze = class extends HTMLElement {
   static addInitializer(t) {
     this._$Ei(), (this.l ??= []).push(t);
   }
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(t, r = wr) {
+  static createProperty(t, r = zr) {
     if (r.state && (r.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(t) && ((r = Object.create(r)).wrapped = !0), this.elementProperties.set(t, r), !r.noAccessor) {
       const a = Symbol(), i = this.getPropertyDescriptor(t, a, r);
-      i !== void 0 && Oa(this.prototype, t, i);
+      i !== void 0 && Ma(this.prototype, t, i);
     }
   }
   static getPropertyDescriptor(t, r, a) {
-    const { get: i, set: n } = Pa(this.prototype, t) ?? { get() {
+    const { get: i, set: s } = Na(this.prototype, t) ?? { get() {
       return this[r];
-    }, set(s) {
-      this[r] = s;
+    }, set(n) {
+      this[r] = n;
     } };
-    return { get: i, set(s) {
-      const c = i?.call(this);
-      n?.call(this, s), this.requestUpdate(t, c, a);
+    return { get: i, set(n) {
+      const d = i?.call(this);
+      s?.call(this, n), this.requestUpdate(t, d, a);
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(t) {
-    return this.elementProperties.get(t) ?? wr;
+    return this.elementProperties.get(t) ?? zr;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(it("elementProperties"))) return;
-    const t = Ma(this);
+    if (this.hasOwnProperty(ot("elementProperties"))) return;
+    const t = Ga(this);
     t.finalize(), t.l !== void 0 && (this.l = [...t.l]), this.elementProperties = new Map(t.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(it("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(it("properties"))) {
-      const r = this.properties, a = [...Ra(r), ...Ia(r)];
+    if (this.hasOwnProperty(ot("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(ot("properties"))) {
+      const r = this.properties, a = [...qa(r), ...Ua(r)];
       for (const i of a) this.createProperty(i, r[i]);
     }
     const t = this[Symbol.metadata];
@@ -144,8 +144,8 @@ let Ke = class extends HTMLElement {
     const r = [];
     if (Array.isArray(t)) {
       const a = new Set(t.flat(1 / 0).reverse());
-      for (const i of a) r.unshift(br(i));
-    } else t !== void 0 && r.push(br(t));
+      for (const i of a) r.unshift($r(i));
+    } else t !== void 0 && r.push($r(t));
     return r;
   }
   static _$Eu(t, r) {
@@ -171,7 +171,7 @@ let Ke = class extends HTMLElement {
   }
   createRenderRoot() {
     const t = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return Da(t, this.constructor.elementStyles), t;
+    return Ra(t, this.constructor.elementStyles), t;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((t) => t.hostConnected?.());
@@ -187,29 +187,29 @@ let Ke = class extends HTMLElement {
   _$ET(t, r) {
     const a = this.constructor.elementProperties.get(t), i = this.constructor._$Eu(t, a);
     if (i !== void 0 && a.reflect === !0) {
-      const n = (a.converter?.toAttribute !== void 0 ? a.converter : Et).toAttribute(r, a.type);
-      this._$Em = t, n == null ? this.removeAttribute(i) : this.setAttribute(i, n), this._$Em = null;
+      const s = (a.converter?.toAttribute !== void 0 ? a.converter : jt).toAttribute(r, a.type);
+      this._$Em = t, s == null ? this.removeAttribute(i) : this.setAttribute(i, s), this._$Em = null;
     }
   }
   _$AK(t, r) {
     const a = this.constructor, i = a._$Eh.get(t);
     if (i !== void 0 && this._$Em !== i) {
-      const n = a.getPropertyOptions(i), s = typeof n.converter == "function" ? { fromAttribute: n.converter } : n.converter?.fromAttribute !== void 0 ? n.converter : Et;
+      const s = a.getPropertyOptions(i), n = typeof s.converter == "function" ? { fromAttribute: s.converter } : s.converter?.fromAttribute !== void 0 ? s.converter : jt;
       this._$Em = i;
-      const c = s.fromAttribute(r, n.type);
-      this[i] = c ?? this._$Ej?.get(i) ?? c, this._$Em = null;
+      const d = n.fromAttribute(r, s.type);
+      this[i] = d ?? this._$Ej?.get(i) ?? d, this._$Em = null;
     }
   }
-  requestUpdate(t, r, a, i = !1, n) {
+  requestUpdate(t, r, a, i = !1, s) {
     if (t !== void 0) {
-      const s = this.constructor;
-      if (i === !1 && (n = this[t]), a ??= s.getPropertyOptions(t), !((a.hasChanged ?? er)(n, r) || a.useDefault && a.reflect && n === this._$Ej?.get(t) && !this.hasAttribute(s._$Eu(t, a)))) return;
+      const n = this.constructor;
+      if (i === !1 && (s = this[t]), a ??= n.getPropertyOptions(t), !((a.hasChanged ?? ar)(s, r) || a.useDefault && a.reflect && s === this._$Ej?.get(t) && !this.hasAttribute(n._$Eu(t, a)))) return;
       this.C(t, r, a);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
   }
-  C(t, r, { useDefault: a, reflect: i, wrapped: n }, s) {
-    a && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(t) && (this._$Ej.set(t, s ?? r ?? this[t]), n !== !0 || s !== void 0) || (this._$AL.has(t) || (this.hasUpdated || a || (r = void 0), this._$AL.set(t, r)), i === !0 && this._$Em !== t && (this._$Eq ??= /* @__PURE__ */ new Set()).add(t));
+  C(t, r, { useDefault: a, reflect: i, wrapped: s }, n) {
+    a && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(t) && (this._$Ej.set(t, n ?? r ?? this[t]), s !== !0 || n !== void 0) || (this._$AL.has(t) || (this.hasUpdated || a || (r = void 0), this._$AL.set(t, r)), i === !0 && this._$Em !== t && (this._$Eq ??= /* @__PURE__ */ new Set()).add(t));
   }
   async _$EP() {
     this.isUpdatePending = !0;
@@ -228,13 +228,13 @@ let Ke = class extends HTMLElement {
     if (!this.isUpdatePending) return;
     if (!this.hasUpdated) {
       if (this.renderRoot ??= this.createRenderRoot(), this._$Ep) {
-        for (const [i, n] of this._$Ep) this[i] = n;
+        for (const [i, s] of this._$Ep) this[i] = s;
         this._$Ep = void 0;
       }
       const a = this.constructor.elementProperties;
-      if (a.size > 0) for (const [i, n] of a) {
-        const { wrapped: s } = n, c = this[i];
-        s !== !0 || this._$AL.has(i) || c === void 0 || this.C(i, void 0, n, c);
+      if (a.size > 0) for (const [i, s] of a) {
+        const { wrapped: n } = s, d = this[i];
+        n !== !0 || this._$AL.has(i) || d === void 0 || this.C(i, void 0, s, d);
       }
     }
     let t = !1;
@@ -271,75 +271,75 @@ let Ke = class extends HTMLElement {
   firstUpdated(t) {
   }
 };
-Ke.elementStyles = [], Ke.shadowRootOptions = { mode: "open" }, Ke[it("elementProperties")] = /* @__PURE__ */ new Map(), Ke[it("finalized")] = /* @__PURE__ */ new Map(), qa?.({ ReactiveElement: Ke }), (Pt.reactiveElementVersions ??= []).push("2.1.2");
+Ze.elementStyles = [], Ze.shadowRootOptions = { mode: "open" }, Ze[ot("elementProperties")] = /* @__PURE__ */ new Map(), Ze[ot("finalized")] = /* @__PURE__ */ new Map(), Wa?.({ ReactiveElement: Ze }), (Mt.reactiveElementVersions ??= []).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const tr = globalThis, xr = (e) => e, St = tr.trustedTypes, $r = St ? St.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, aa = "$lit$", De = `lit$${Math.random().toFixed(9).slice(2)}$`, ia = "?" + De, Ua = `<${ia}>`, Ne = document, ct = () => Ne.createComment(""), ut = (e) => e === null || typeof e != "object" && typeof e != "function", rr = Array.isArray, Ga = (e) => rr(e) || typeof e?.[Symbol.iterator] == "function", Gt = `[ 	
-\f\r]`, tt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, kr = /-->/g, zr = />/g, Re = RegExp(`>|${Gt}(?:([^\\s"'>=/]+)(${Gt}*=${Gt}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), Ar = /'/g, Er = /"/g, na = /^(?:script|style|textarea|title)$/i, sa = (e) => (t, ...r) => ({ _$litType$: e, strings: t, values: r }), o = sa(1), Ct = sa(2), fe = Symbol.for("lit-noChange"), d = Symbol.for("lit-nothing"), Sr = /* @__PURE__ */ new WeakMap(), Me = Ne.createTreeWalker(Ne, 129);
-function oa(e, t) {
-  if (!rr(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return $r !== void 0 ? $r.createHTML(t) : t;
+const ir = globalThis, Ar = (e) => e, Dt = ir.trustedTypes, Er = Dt ? Dt.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, la = "$lit$", Pe = `lit$${Math.random().toFixed(9).slice(2)}$`, ca = "?" + Pe, La = `<${ca}>`, Ge = document, ht = () => Ge.createComment(""), mt = (e) => e === null || typeof e != "object" && typeof e != "function", sr = Array.isArray, Ha = (e) => sr(e) || typeof e?.[Symbol.iterator] == "function", Lt = `[ 	
+\f\r]`, it = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Sr = /-->/g, Cr = />/g, Ne = RegExp(`>|${Lt}(?:([^\\s"'>=/]+)(${Lt}*=${Lt}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), jr = /'/g, Dr = /"/g, da = /^(?:script|style|textarea|title)$/i, ua = (e) => (t, ...r) => ({ _$litType$: e, strings: t, values: r }), o = ua(1), Tt = ua(2), be = Symbol.for("lit-noChange"), c = Symbol.for("lit-nothing"), Tr = /* @__PURE__ */ new WeakMap(), Ue = Ge.createTreeWalker(Ge, 129);
+function pa(e, t) {
+  if (!sr(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return Er !== void 0 ? Er.createHTML(t) : t;
 }
-const Ba = (e, t) => {
+const Ka = (e, t) => {
   const r = e.length - 1, a = [];
-  let i, n = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", s = tt;
-  for (let c = 0; c < r; c++) {
-    const p = e[c];
+  let i, s = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", n = it;
+  for (let d = 0; d < r; d++) {
+    const p = e[d];
     let h, m, g = -1, k = 0;
-    for (; k < p.length && (s.lastIndex = k, m = s.exec(p), m !== null); ) k = s.lastIndex, s === tt ? m[1] === "!--" ? s = kr : m[1] !== void 0 ? s = zr : m[2] !== void 0 ? (na.test(m[2]) && (i = RegExp("</" + m[2], "g")), s = Re) : m[3] !== void 0 && (s = Re) : s === Re ? m[0] === ">" ? (s = i ?? tt, g = -1) : m[1] === void 0 ? g = -2 : (g = s.lastIndex - m[2].length, h = m[1], s = m[3] === void 0 ? Re : m[3] === '"' ? Er : Ar) : s === Er || s === Ar ? s = Re : s === kr || s === zr ? s = tt : (s = Re, i = void 0);
-    const v = s === Re && e[c + 1].startsWith("/>") ? " " : "";
-    n += s === tt ? p + Ua : g >= 0 ? (a.push(h), p.slice(0, g) + aa + p.slice(g) + De + v) : p + De + (g === -2 ? c : v);
+    for (; k < p.length && (n.lastIndex = k, m = n.exec(p), m !== null); ) k = n.lastIndex, n === it ? m[1] === "!--" ? n = Sr : m[1] !== void 0 ? n = Cr : m[2] !== void 0 ? (da.test(m[2]) && (i = RegExp("</" + m[2], "g")), n = Ne) : m[3] !== void 0 && (n = Ne) : n === Ne ? m[0] === ">" ? (n = i ?? it, g = -1) : m[1] === void 0 ? g = -2 : (g = n.lastIndex - m[2].length, h = m[1], n = m[3] === void 0 ? Ne : m[3] === '"' ? Dr : jr) : n === Dr || n === jr ? n = Ne : n === Sr || n === Cr ? n = it : (n = Ne, i = void 0);
+    const v = n === Ne && e[d + 1].startsWith("/>") ? " " : "";
+    s += n === it ? p + La : g >= 0 ? (a.push(h), p.slice(0, g) + la + p.slice(g) + Pe + v) : p + Pe + (g === -2 ? d : v);
   }
-  return [oa(e, n + (e[r] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), a];
+  return [pa(e, s + (e[r] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), a];
 };
-class pt {
+class gt {
   constructor({ strings: t, _$litType$: r }, a) {
     let i;
     this.parts = [];
-    let n = 0, s = 0;
-    const c = t.length - 1, p = this.parts, [h, m] = Ba(t, r);
-    if (this.el = pt.createElement(h, a), Me.currentNode = this.el.content, r === 2 || r === 3) {
+    let s = 0, n = 0;
+    const d = t.length - 1, p = this.parts, [h, m] = Ka(t, r);
+    if (this.el = gt.createElement(h, a), Ue.currentNode = this.el.content, r === 2 || r === 3) {
       const g = this.el.content.firstChild;
       g.replaceWith(...g.childNodes);
     }
-    for (; (i = Me.nextNode()) !== null && p.length < c; ) {
+    for (; (i = Ue.nextNode()) !== null && p.length < d; ) {
       if (i.nodeType === 1) {
-        if (i.hasAttributes()) for (const g of i.getAttributeNames()) if (g.endsWith(aa)) {
-          const k = m[s++], v = i.getAttribute(g).split(De), A = /([.?@])?(.*)/.exec(k);
-          p.push({ type: 1, index: n, name: A[2], strings: v, ctor: A[1] === "." ? Wa : A[1] === "?" ? Ha : A[1] === "@" ? Ka : Rt }), i.removeAttribute(g);
-        } else g.startsWith(De) && (p.push({ type: 6, index: n }), i.removeAttribute(g));
-        if (na.test(i.tagName)) {
-          const g = i.textContent.split(De), k = g.length - 1;
+        if (i.hasAttributes()) for (const g of i.getAttributeNames()) if (g.endsWith(la)) {
+          const k = m[n++], v = i.getAttribute(g).split(Pe), A = /([.?@])?(.*)/.exec(k);
+          p.push({ type: 1, index: s, name: A[2], strings: v, ctor: A[1] === "." ? Va : A[1] === "?" ? Za : A[1] === "@" ? Ja : Nt }), i.removeAttribute(g);
+        } else g.startsWith(Pe) && (p.push({ type: 6, index: s }), i.removeAttribute(g));
+        if (da.test(i.tagName)) {
+          const g = i.textContent.split(Pe), k = g.length - 1;
           if (k > 0) {
-            i.textContent = St ? St.emptyScript : "";
-            for (let v = 0; v < k; v++) i.append(g[v], ct()), Me.nextNode(), p.push({ type: 2, index: ++n });
-            i.append(g[k], ct());
+            i.textContent = Dt ? Dt.emptyScript : "";
+            for (let v = 0; v < k; v++) i.append(g[v], ht()), Ue.nextNode(), p.push({ type: 2, index: ++s });
+            i.append(g[k], ht());
           }
         }
-      } else if (i.nodeType === 8) if (i.data === ia) p.push({ type: 2, index: n });
+      } else if (i.nodeType === 8) if (i.data === ca) p.push({ type: 2, index: s });
       else {
         let g = -1;
-        for (; (g = i.data.indexOf(De, g + 1)) !== -1; ) p.push({ type: 7, index: n }), g += De.length - 1;
+        for (; (g = i.data.indexOf(Pe, g + 1)) !== -1; ) p.push({ type: 7, index: s }), g += Pe.length - 1;
       }
-      n++;
+      s++;
     }
   }
   static createElement(t, r) {
-    const a = Ne.createElement("template");
+    const a = Ge.createElement("template");
     return a.innerHTML = t, a;
   }
 }
-function Ve(e, t, r = e, a) {
-  if (t === fe) return t;
+function Qe(e, t, r = e, a) {
+  if (t === be) return t;
   let i = a !== void 0 ? r._$Co?.[a] : r._$Cl;
-  const n = ut(t) ? void 0 : t._$litDirective$;
-  return i?.constructor !== n && (i?._$AO?.(!1), n === void 0 ? i = void 0 : (i = new n(e), i._$AT(e, r, a)), a !== void 0 ? (r._$Co ??= [])[a] = i : r._$Cl = i), i !== void 0 && (t = Ve(e, i._$AS(e, t.values), i, a)), t;
+  const s = mt(t) ? void 0 : t._$litDirective$;
+  return i?.constructor !== s && (i?._$AO?.(!1), s === void 0 ? i = void 0 : (i = new s(e), i._$AT(e, r, a)), a !== void 0 ? (r._$Co ??= [])[a] = i : r._$Cl = i), i !== void 0 && (t = Qe(e, i._$AS(e, t.values), i, a)), t;
 }
-class La {
+class Fa {
   constructor(t, r) {
     this._$AV = [], this._$AN = void 0, this._$AD = t, this._$AM = r;
   }
@@ -350,29 +350,29 @@ class La {
     return this._$AM._$AU;
   }
   u(t) {
-    const { el: { content: r }, parts: a } = this._$AD, i = (t?.creationScope ?? Ne).importNode(r, !0);
-    Me.currentNode = i;
-    let n = Me.nextNode(), s = 0, c = 0, p = a[0];
+    const { el: { content: r }, parts: a } = this._$AD, i = (t?.creationScope ?? Ge).importNode(r, !0);
+    Ue.currentNode = i;
+    let s = Ue.nextNode(), n = 0, d = 0, p = a[0];
     for (; p !== void 0; ) {
-      if (s === p.index) {
+      if (n === p.index) {
         let h;
-        p.type === 2 ? h = new yt(n, n.nextSibling, this, t) : p.type === 1 ? h = new p.ctor(n, p.name, p.strings, this, t) : p.type === 6 && (h = new Fa(n, this, t)), this._$AV.push(h), p = a[++c];
+        p.type === 2 ? h = new wt(s, s.nextSibling, this, t) : p.type === 1 ? h = new p.ctor(s, p.name, p.strings, this, t) : p.type === 6 && (h = new Qa(s, this, t)), this._$AV.push(h), p = a[++d];
       }
-      s !== p?.index && (n = Me.nextNode(), s++);
+      n !== p?.index && (s = Ue.nextNode(), n++);
     }
-    return Me.currentNode = Ne, i;
+    return Ue.currentNode = Ge, i;
   }
   p(t) {
     let r = 0;
     for (const a of this._$AV) a !== void 0 && (a.strings !== void 0 ? (a._$AI(t, a, r), r += a.strings.length - 2) : a._$AI(t[r])), r++;
   }
 }
-class yt {
+class wt {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
   constructor(t, r, a, i) {
-    this.type = 2, this._$AH = d, this._$AN = void 0, this._$AA = t, this._$AB = r, this._$AM = a, this.options = i, this._$Cv = i?.isConnected ?? !0;
+    this.type = 2, this._$AH = c, this._$AN = void 0, this._$AA = t, this._$AB = r, this._$AM = a, this.options = i, this._$Cv = i?.isConnected ?? !0;
   }
   get parentNode() {
     let t = this._$AA.parentNode;
@@ -386,7 +386,7 @@ class yt {
     return this._$AB;
   }
   _$AI(t, r = this) {
-    t = Ve(this, t, r), ut(t) ? t === d || t == null || t === "" ? (this._$AH !== d && this._$AR(), this._$AH = d) : t !== this._$AH && t !== fe && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Ga(t) ? this.k(t) : this._(t);
+    t = Qe(this, t, r), mt(t) ? t === c || t == null || t === "" ? (this._$AH !== c && this._$AR(), this._$AH = c) : t !== this._$AH && t !== be && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Ha(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -395,92 +395,92 @@ class yt {
     this._$AH !== t && (this._$AR(), this._$AH = this.O(t));
   }
   _(t) {
-    this._$AH !== d && ut(this._$AH) ? this._$AA.nextSibling.data = t : this.T(Ne.createTextNode(t)), this._$AH = t;
+    this._$AH !== c && mt(this._$AH) ? this._$AA.nextSibling.data = t : this.T(Ge.createTextNode(t)), this._$AH = t;
   }
   $(t) {
-    const { values: r, _$litType$: a } = t, i = typeof a == "number" ? this._$AC(t) : (a.el === void 0 && (a.el = pt.createElement(oa(a.h, a.h[0]), this.options)), a);
+    const { values: r, _$litType$: a } = t, i = typeof a == "number" ? this._$AC(t) : (a.el === void 0 && (a.el = gt.createElement(pa(a.h, a.h[0]), this.options)), a);
     if (this._$AH?._$AD === i) this._$AH.p(r);
     else {
-      const n = new La(i, this), s = n.u(this.options);
-      n.p(r), this.T(s), this._$AH = n;
+      const s = new Fa(i, this), n = s.u(this.options);
+      s.p(r), this.T(n), this._$AH = s;
     }
   }
   _$AC(t) {
-    let r = Sr.get(t.strings);
-    return r === void 0 && Sr.set(t.strings, r = new pt(t)), r;
+    let r = Tr.get(t.strings);
+    return r === void 0 && Tr.set(t.strings, r = new gt(t)), r;
   }
   k(t) {
-    rr(this._$AH) || (this._$AH = [], this._$AR());
+    sr(this._$AH) || (this._$AH = [], this._$AR());
     const r = this._$AH;
     let a, i = 0;
-    for (const n of t) i === r.length ? r.push(a = new yt(this.O(ct()), this.O(ct()), this, this.options)) : a = r[i], a._$AI(n), i++;
+    for (const s of t) i === r.length ? r.push(a = new wt(this.O(ht()), this.O(ht()), this, this.options)) : a = r[i], a._$AI(s), i++;
     i < r.length && (this._$AR(a && a._$AB.nextSibling, i), r.length = i);
   }
   _$AR(t = this._$AA.nextSibling, r) {
     for (this._$AP?.(!1, !0, r); t !== this._$AB; ) {
-      const a = xr(t).nextSibling;
-      xr(t).remove(), t = a;
+      const a = Ar(t).nextSibling;
+      Ar(t).remove(), t = a;
     }
   }
   setConnected(t) {
     this._$AM === void 0 && (this._$Cv = t, this._$AP?.(t));
   }
 }
-class Rt {
+class Nt {
   get tagName() {
     return this.element.tagName;
   }
   get _$AU() {
     return this._$AM._$AU;
   }
-  constructor(t, r, a, i, n) {
-    this.type = 1, this._$AH = d, this._$AN = void 0, this.element = t, this.name = r, this._$AM = i, this.options = n, a.length > 2 || a[0] !== "" || a[1] !== "" ? (this._$AH = Array(a.length - 1).fill(new String()), this.strings = a) : this._$AH = d;
+  constructor(t, r, a, i, s) {
+    this.type = 1, this._$AH = c, this._$AN = void 0, this.element = t, this.name = r, this._$AM = i, this.options = s, a.length > 2 || a[0] !== "" || a[1] !== "" ? (this._$AH = Array(a.length - 1).fill(new String()), this.strings = a) : this._$AH = c;
   }
   _$AI(t, r = this, a, i) {
-    const n = this.strings;
-    let s = !1;
-    if (n === void 0) t = Ve(this, t, r, 0), s = !ut(t) || t !== this._$AH && t !== fe, s && (this._$AH = t);
+    const s = this.strings;
+    let n = !1;
+    if (s === void 0) t = Qe(this, t, r, 0), n = !mt(t) || t !== this._$AH && t !== be, n && (this._$AH = t);
     else {
-      const c = t;
+      const d = t;
       let p, h;
-      for (t = n[0], p = 0; p < n.length - 1; p++) h = Ve(this, c[a + p], r, p), h === fe && (h = this._$AH[p]), s ||= !ut(h) || h !== this._$AH[p], h === d ? t = d : t !== d && (t += (h ?? "") + n[p + 1]), this._$AH[p] = h;
+      for (t = s[0], p = 0; p < s.length - 1; p++) h = Qe(this, d[a + p], r, p), h === be && (h = this._$AH[p]), n ||= !mt(h) || h !== this._$AH[p], h === c ? t = c : t !== c && (t += (h ?? "") + s[p + 1]), this._$AH[p] = h;
     }
-    s && !i && this.j(t);
+    n && !i && this.j(t);
   }
   j(t) {
-    t === d ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
+    t === c ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
 }
-class Wa extends Rt {
+class Va extends Nt {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(t) {
-    this.element[this.name] = t === d ? void 0 : t;
+    this.element[this.name] = t === c ? void 0 : t;
   }
 }
-class Ha extends Rt {
+class Za extends Nt {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(t) {
-    this.element.toggleAttribute(this.name, !!t && t !== d);
+    this.element.toggleAttribute(this.name, !!t && t !== c);
   }
 }
-class Ka extends Rt {
-  constructor(t, r, a, i, n) {
-    super(t, r, a, i, n), this.type = 5;
+class Ja extends Nt {
+  constructor(t, r, a, i, s) {
+    super(t, r, a, i, s), this.type = 5;
   }
   _$AI(t, r = this) {
-    if ((t = Ve(this, t, r, 0) ?? d) === fe) return;
-    const a = this._$AH, i = t === d && a !== d || t.capture !== a.capture || t.once !== a.once || t.passive !== a.passive, n = t !== d && (a === d || i);
-    i && this.element.removeEventListener(this.name, this, a), n && this.element.addEventListener(this.name, this, t), this._$AH = t;
+    if ((t = Qe(this, t, r, 0) ?? c) === be) return;
+    const a = this._$AH, i = t === c && a !== c || t.capture !== a.capture || t.once !== a.once || t.passive !== a.passive, s = t !== c && (a === c || i);
+    i && this.element.removeEventListener(this.name, this, a), s && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
   handleEvent(t) {
     typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, t) : this._$AH.handleEvent(t);
   }
 }
-class Fa {
+class Qa {
   constructor(t, r, a) {
     this.element = t, this.type = 6, this._$AN = void 0, this._$AM = r, this.options = a;
   }
@@ -488,17 +488,17 @@ class Fa {
     return this._$AM._$AU;
   }
   _$AI(t) {
-    Ve(this, t);
+    Qe(this, t);
   }
 }
-const Va = tr.litHtmlPolyfillSupport;
-Va?.(pt, yt), (tr.litHtmlVersions ??= []).push("3.3.3");
-const Za = (e, t, r) => {
+const Ya = ir.litHtmlPolyfillSupport;
+Ya?.(gt, wt), (ir.litHtmlVersions ??= []).push("3.3.3");
+const Xa = (e, t, r) => {
   const a = r?.renderBefore ?? t;
   let i = a._$litPart$;
   if (i === void 0) {
-    const n = r?.renderBefore ?? null;
-    a._$litPart$ = i = new yt(t.insertBefore(ct(), n), n, void 0, r ?? {});
+    const s = r?.renderBefore ?? null;
+    a._$litPart$ = i = new wt(t.insertBefore(ht(), s), s, void 0, r ?? {});
   }
   return i._$AI(e), i;
 };
@@ -507,8 +507,8 @@ const Za = (e, t, r) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ar = globalThis;
-let w = class extends Ke {
+const nr = globalThis;
+let w = class extends Ze {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -518,7 +518,7 @@ let w = class extends Ke {
   }
   update(t) {
     const r = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = Za(r, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = Xa(r, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -527,13 +527,13 @@ let w = class extends Ke {
     super.disconnectedCallback(), this._$Do?.setConnected(!1);
   }
   render() {
-    return fe;
+    return be;
   }
 };
-w._$litElement$ = !0, w.finalized = !0, ar.litElementHydrateSupport?.({ LitElement: w });
-const Ja = ar.litElementPolyfillSupport;
-Ja?.({ LitElement: w });
-(ar.litElementVersions ??= []).push("4.2.2");
+w._$litElement$ = !0, w.finalized = !0, nr.litElementHydrateSupport?.({ LitElement: w });
+const ei = nr.litElementPolyfillSupport;
+ei?.({ LitElement: w });
+(nr.litElementVersions ??= []).push("4.2.2");
 /**
  * @license
  * Copyright 2017 Google LLC
@@ -549,31 +549,31 @@ const $ = (e) => (t, r) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Qa = { attribute: !0, type: String, converter: Et, reflect: !1, hasChanged: er }, Ya = (e = Qa, t, r) => {
+const ti = { attribute: !0, type: String, converter: jt, reflect: !1, hasChanged: ar }, ri = (e = ti, t, r) => {
   const { kind: a, metadata: i } = r;
-  let n = globalThis.litPropertyMetadata.get(i);
-  if (n === void 0 && globalThis.litPropertyMetadata.set(i, n = /* @__PURE__ */ new Map()), a === "setter" && ((e = Object.create(e)).wrapped = !0), n.set(r.name, e), a === "accessor") {
-    const { name: s } = r;
-    return { set(c) {
+  let s = globalThis.litPropertyMetadata.get(i);
+  if (s === void 0 && globalThis.litPropertyMetadata.set(i, s = /* @__PURE__ */ new Map()), a === "setter" && ((e = Object.create(e)).wrapped = !0), s.set(r.name, e), a === "accessor") {
+    const { name: n } = r;
+    return { set(d) {
       const p = t.get.call(this);
-      t.set.call(this, c), this.requestUpdate(s, p, e, !0, c);
-    }, init(c) {
-      return c !== void 0 && this.C(s, void 0, e, c), c;
+      t.set.call(this, d), this.requestUpdate(n, p, e, !0, d);
+    }, init(d) {
+      return d !== void 0 && this.C(n, void 0, e, d), d;
     } };
   }
   if (a === "setter") {
-    const { name: s } = r;
-    return function(c) {
-      const p = this[s];
-      t.call(this, c), this.requestUpdate(s, p, e, !0, c);
+    const { name: n } = r;
+    return function(d) {
+      const p = this[n];
+      t.call(this, d), this.requestUpdate(n, p, e, !0, d);
     };
   }
   throw Error("Unsupported decorator location: " + a);
 };
 function l(e) {
-  return (t, r) => typeof r == "object" ? Ya(e, t, r) : ((a, i, n) => {
-    const s = i.hasOwnProperty(n);
-    return i.constructor.createProperty(n, a), s ? Object.getOwnPropertyDescriptor(i, n) : void 0;
+  return (t, r) => typeof r == "object" ? ri(e, t, r) : ((a, i, s) => {
+    const n = i.hasOwnProperty(s);
+    return i.constructor.createProperty(s, a), n ? Object.getOwnPropertyDescriptor(i, s) : void 0;
   })(e, t, r);
 }
 /**
@@ -589,33 +589,33 @@ function u(e) {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Xa = (e, t, r) => (r.configurable = !0, r.enumerable = !0, Reflect.decorate && typeof t != "object" && Object.defineProperty(e, t, r), r);
+const ai = (e, t, r) => (r.configurable = !0, r.enumerable = !0, Reflect.decorate && typeof t != "object" && Object.defineProperty(e, t, r), r);
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-function la(e, t) {
+function or(e, t) {
   return (r, a, i) => {
-    const n = (s) => s.renderRoot?.querySelector(e) ?? null;
-    return Xa(r, a, { get() {
-      return n(this);
+    const s = (n) => n.renderRoot?.querySelector(e) ?? null;
+    return ai(r, a, { get() {
+      return s(this);
     } });
   };
 }
-var ei = Object.defineProperty, ti = Object.getOwnPropertyDescriptor, It = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? ti(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && ei(t, r, i), i;
+var ii = Object.defineProperty, si = Object.getOwnPropertyDescriptor, qt = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? si(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && ii(t, r, i), i;
 };
-let Ze = class extends w {
+let Ye = class extends w {
   constructor() {
     super(...arguments), this.variant = "filled", this.disabled = !1;
   }
   render() {
     return o`
       <button class=${this.variant} ?disabled=${this.disabled} @click=${this.handleClick}>
-        ${this.icon ? o`<span aria-hidden="true">${this.icon}</span>` : d}
+        ${this.icon ? o`<span aria-hidden="true">${this.icon}</span>` : c}
         <slot></slot>
       </button>
     `;
@@ -624,7 +624,7 @@ let Ze = class extends w {
     this.disabled && e.stopPropagation();
   }
 };
-Ze.styles = x`
+Ye.styles = x`
     :host {
       display: inline-flex;
     }
@@ -669,25 +669,25 @@ Ze.styles = x`
       color: var(--error-color, #db4437);
     }
   `;
-It([
+qt([
   l({ type: String })
-], Ze.prototype, "variant", 2);
-It([
+], Ye.prototype, "variant", 2);
+qt([
   l({ type: Boolean })
-], Ze.prototype, "disabled", 2);
-It([
+], Ye.prototype, "disabled", 2);
+qt([
   l({ type: String })
-], Ze.prototype, "icon", 2);
-Ze = It([
+], Ye.prototype, "icon", 2);
+Ye = qt([
   $("se-button")
-], Ze);
+], Ye);
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const He = { ATTRIBUTE: 1, PROPERTY: 3, BOOLEAN_ATTRIBUTE: 4 }, da = (e) => (...t) => ({ _$litDirective$: e, values: t });
-let ca = class {
+const Fe = { ATTRIBUTE: 1, PROPERTY: 3, BOOLEAN_ATTRIBUTE: 4 }, ha = (e) => (...t) => ({ _$litDirective$: e, values: t });
+let ma = class {
   constructor(t) {
   }
   get _$AU() {
@@ -708,38 +708,38 @@ let ca = class {
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ri = (e) => e.strings === void 0, ai = {}, ua = (e, t = ai) => e._$AH = t;
+const ni = (e) => e.strings === void 0, oi = {}, ga = (e, t = oi) => e._$AH = t;
 /**
  * @license
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Ht = da(class extends ca {
+const Vt = ha(class extends ma {
   constructor(e) {
-    if (super(e), e.type !== He.PROPERTY && e.type !== He.ATTRIBUTE && e.type !== He.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
-    if (!ri(e)) throw Error("`live` bindings can only contain a single expression");
+    if (super(e), e.type !== Fe.PROPERTY && e.type !== Fe.ATTRIBUTE && e.type !== Fe.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
+    if (!ni(e)) throw Error("`live` bindings can only contain a single expression");
   }
   render(e) {
     return e;
   }
   update(e, [t]) {
-    if (t === fe || t === d) return t;
+    if (t === be || t === c) return t;
     const r = e.element, a = e.name;
-    if (e.type === He.PROPERTY) {
-      if (t === r[a]) return fe;
-    } else if (e.type === He.BOOLEAN_ATTRIBUTE) {
-      if (!!t === r.hasAttribute(a)) return fe;
-    } else if (e.type === He.ATTRIBUTE && r.getAttribute(a) === t + "") return fe;
-    return ua(e), t;
+    if (e.type === Fe.PROPERTY) {
+      if (t === r[a]) return be;
+    } else if (e.type === Fe.BOOLEAN_ATTRIBUTE) {
+      if (!!t === r.hasAttribute(a)) return be;
+    } else if (e.type === Fe.ATTRIBUTE && r.getAttribute(a) === t + "") return be;
+    return ga(e), t;
   }
 });
-var ii = Object.defineProperty, ni = Object.getOwnPropertyDescriptor, Mt = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? ni(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && ii(t, r, i), i;
+var li = Object.defineProperty, ci = Object.getOwnPropertyDescriptor, Ut = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? ci(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && li(t, r, i), i;
 };
-const si = 300;
-let Je = class extends w {
+const di = 300;
+let Xe = class extends w {
   constructor() {
     super(...arguments), this.heading = "", this.open = !1, this.pressedOnScrim = !1, this.keepInView = (e) => {
       const t = e.composedPath()[0]?.tagName;
@@ -748,7 +748,7 @@ let Je = class extends w {
       const r = e.target;
       r?.scrollIntoView && window.setTimeout(() => {
         r.scrollIntoView({ block: "center", behavior: "smooth" });
-      }, si);
+      }, di);
     }, this.close = () => {
       this.open = !1, this.dispatchEvent(new CustomEvent("dialog-closed", { bubbles: !0, composed: !0 }));
     }, this.handleKeydown = (e) => {
@@ -789,7 +789,7 @@ let Je = class extends w {
     e.stopPropagation();
   }
 };
-Je.styles = x`
+Xe.styles = x`
     :host {
       display: none;
     }
@@ -924,35 +924,35 @@ Je.styles = x`
       }
     }
   `;
-Mt([
+Ut([
   l({ attribute: !1 })
-], Je.prototype, "localize", 2);
-Mt([
+], Xe.prototype, "localize", 2);
+Ut([
   l({ type: String })
-], Je.prototype, "heading", 2);
-Mt([
+], Xe.prototype, "heading", 2);
+Ut([
   l({ type: Boolean, reflect: !0 })
-], Je.prototype, "open", 2);
-Je = Mt([
+], Xe.prototype, "open", 2);
+Xe = Ut([
   $("se-dialog")
-], Je);
+], Xe);
 function z(e, t, r) {
   return new Intl.NumberFormat(r, {
     style: "currency",
     currency: t
   }).format(e / 100);
 }
-function oi(e, t, r, a) {
+function ui(e, t, r, a) {
   if (e === t)
     return z(e, r, a);
   const i = new Intl.NumberFormat(a, { style: "currency", currency: r });
   return i.formatRange ? i.formatRange(e / 100, t / 100) : `${i.format(e / 100)} – ${i.format(t / 100)}`;
 }
-function Cr(e, t, r) {
+function Or(e, t, r) {
   const a = z(Math.abs(e), t, r);
   return e > 0 ? `+${a}` : e < 0 ? `-${a}` : a;
 }
-function jr(e, t, r) {
+function Pr(e, t, r) {
   const a = z(e, t, r), i = (e / 100).toFixed(2);
   return [
     a,
@@ -962,14 +962,14 @@ function jr(e, t, r) {
     i.replace(".", ",")
   ];
 }
-function Oe(e) {
+function Ie(e) {
   const t = e.trim().replace(",", ".").replace(/\s/g, "");
   if (t === "" || !/^-?\d*\.?\d*$/.test(t))
     return null;
   const r = Number(t);
   return Number.isNaN(r) ? null : Math.round(r * 100);
 }
-function xe(e, t, r) {
+function ke(e, t, r) {
   const a = new Intl.DateTimeFormat(t, {
     weekday: "short",
     day: "numeric",
@@ -979,7 +979,7 @@ function xe(e, t, r) {
   }).format(new Date(e));
   return a.charAt(0).toUpperCase() + a.slice(1);
 }
-function ir(e, t, r) {
+function lr(e, t, r) {
   const a = new Intl.DateTimeFormat(t, {
     weekday: "long",
     day: "numeric",
@@ -989,7 +989,7 @@ function ir(e, t, r) {
   }).format(/* @__PURE__ */ new Date(`${e}T12:00:00Z`));
   return a.charAt(0).toUpperCase() + a.slice(1);
 }
-function li(e, t, r) {
+function pi(e, t, r) {
   const a = Math.round(
     (Date.parse(`${r}T12:00:00Z`) - Date.parse(`${e}T12:00:00Z`)) / 864e5
   );
@@ -997,20 +997,20 @@ function li(e, t, r) {
     const i = new Intl.RelativeTimeFormat(t, { numeric: "auto" }).format(-a, "day");
     return i.charAt(0).toUpperCase() + i.slice(1);
   }
-  return ir(e, t, r);
+  return lr(e, t, r);
 }
-function zt(e, t) {
+function St(e, t) {
   return new Intl.DateTimeFormat(t, { hour: "2-digit", minute: "2-digit" }).format(
     new Date(e)
   );
 }
-function di(e, t, r) {
-  return zt(e, r) === zt(t, r) ? zt(t, r) : new Intl.DateTimeFormat(r, { hour: "2-digit", minute: "2-digit" }).formatRange(
+function hi(e, t, r) {
+  return St(e, r) === St(t, r) ? St(t, r) : new Intl.DateTimeFormat(r, { hour: "2-digit", minute: "2-digit" }).formatRange(
     new Date(e),
     new Date(t)
   );
 }
-function ci(e, t) {
+function mi(e, t) {
   const r = /* @__PURE__ */ new Date(`${e}T12:00:00Z`);
   return Number.isNaN(r.getTime()) ? e : new Intl.DateTimeFormat(t, {
     day: "2-digit",
@@ -1019,46 +1019,46 @@ function ci(e, t) {
     timeZone: "UTC"
   }).format(r);
 }
-function Ie(e, t, r = !0) {
+function qe(e, t, r = !0) {
   const [a, i] = e.split("-").map(Number);
   return new Intl.DateTimeFormat(t, {
     month: "long",
     ...r ? { year: "numeric" } : {}
   }).format(new Date(a, i - 1, 1));
 }
-function pa() {
+function _a() {
   const e = /* @__PURE__ */ new Date(), t = `${e.getMonth() + 1}`.padStart(2, "0"), r = `${e.getDate()}`.padStart(2, "0");
   return `${e.getFullYear()}-${t}-${r}`;
 }
-function nr(e) {
+function cr(e) {
   return (/* @__PURE__ */ new Date(`${e}T12:00:00Z`)).toISOString();
 }
-function ht(e) {
+function _t(e) {
   const t = new Date(e), r = `${t.getUTCMonth() + 1}`.padStart(2, "0"), a = `${t.getUTCDate()}`.padStart(2, "0");
   return `${t.getUTCFullYear()}-${r}-${a}`;
 }
-function nt(e, t) {
-  return bt(e / 100, 2, t);
+function lt(e, t) {
+  return xt(e / 100, 2, t);
 }
-function bt(e, t, r) {
+function xt(e, t, r) {
   return new Intl.NumberFormat(r, {
     minimumFractionDigits: t,
     maximumFractionDigits: t,
     useGrouping: !1
   }).format(e);
 }
-function ui(e) {
+function gi(e) {
   return e.trim().split(/\s+/)[0] || e;
 }
-function pi(e) {
+function _i(e) {
   const t = e.trim().split(/\s+/).filter(Boolean);
   return t.length === 0 ? "?" : t.length === 1 ? t[0].slice(0, 2).toUpperCase() : (t[0][0] + t[t.length - 1][0]).toUpperCase();
 }
-function ha(e, t) {
+function fa(e, t) {
   const r = new Intl.Collator(t);
   return [...e].sort((a, i) => r.compare(a.name, i.name));
 }
-const st = [
+const ct = [
   "#3f7cac",
   "#c05746",
   "#4a7c59",
@@ -1072,33 +1072,33 @@ const st = [
   "#8a4a6b",
   "#5f7a3d"
 ];
-function $e(e) {
+function ze(e) {
   let t = 0;
   for (let r = 0; r < e.length; r += 1)
     t = t * 31 + e.charCodeAt(r) >>> 0;
-  return st[t % st.length];
+  return ct[t % ct.length];
 }
-function hi(e) {
+function fi(e) {
   const t = new Set(
-    e.map((n) => n.color).filter((n) => n !== null)
-  ), r = st.filter((n) => !t.has(n)), a = /* @__PURE__ */ new Map(), i = e.filter((n) => n.color === null).sort((n, s) => n.id.localeCompare(s.id));
-  for (const n of i) {
-    const s = $e(n.id), c = r.findIndex((g) => st.indexOf(g) >= st.indexOf(s)), p = c === -1 ? 0 : c, h = new Set(a.values()), m = r.slice(p).concat(r.slice(0, p)).find((g) => !h.has(g));
-    a.set(n.id, m ?? s);
+    e.map((s) => s.color).filter((s) => s !== null)
+  ), r = ct.filter((s) => !t.has(s)), a = /* @__PURE__ */ new Map(), i = e.filter((s) => s.color === null).sort((s, n) => s.id.localeCompare(n.id));
+  for (const s of i) {
+    const n = ze(s.id), d = r.findIndex((g) => ct.indexOf(g) >= ct.indexOf(n)), p = d === -1 ? 0 : d, h = new Set(a.values()), m = r.slice(p).concat(r.slice(0, p)).find((g) => !h.has(g));
+    a.set(s.id, m ?? n);
   }
   return a;
 }
-let Dr = "", Tr = /* @__PURE__ */ new Map();
-function vt(e, t) {
+let Rr = "", Ir = /* @__PURE__ */ new Map();
+function $t(e, t) {
   if (e.color !== null)
     return e.color;
   const r = t.map((a) => `${a.id}:${a.color ?? ""}`).join("|");
-  return r !== Dr && (Dr = r, Tr = hi(t)), Tr.get(e.id) ?? $e(e.id);
+  return r !== Rr && (Rr = r, Ir = fi(t)), Ir.get(e.id) ?? ze(e.id);
 }
-var mi = Object.defineProperty, gi = Object.getOwnPropertyDescriptor, me = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? gi(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && mi(t, r, i), i;
+var yi = Object.defineProperty, bi = Object.getOwnPropertyDescriptor, ge = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? bi(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && yi(t, r, i), i;
 };
 let re = class extends w {
   constructor() {
@@ -1106,14 +1106,14 @@ let re = class extends w {
   }
   render() {
     return o`
-      ${this.label ? o`<label>${this.label}${this.required ? " *" : ""}</label>` : d}
+      ${this.label ? o`<label>${this.label}${this.required ? " *" : ""}</label>` : c}
       <div class="wrapper">
         ${this.type === "date" ? this.renderDay() : this.renderInput()}
-        ${this.suffix ? o`<span class="suffix">${this.suffix}</span>` : d}
+        ${this.suffix ? o`<span class="suffix">${this.suffix}</span>` : c}
         <!-- For a suffix that does something, where a word would sit. -->
         <slot name="suffix"></slot>
       </div>
-      ${this.helper ? o`<div class="helper">${this.helper}</div>` : d}
+      ${this.helper ? o`<div class="helper">${this.helper}</div>` : c}
     `;
   }
   /**
@@ -1126,7 +1126,7 @@ let re = class extends w {
   renderDay() {
     return o`
       <div class="day">
-        <span>${this.value ? ci(this.value, this.language) : o`&nbsp;`}</span>
+        <span>${this.value ? mi(this.value, this.language) : o`&nbsp;`}</span>
         <input
           type="date"
           .value=${this.value}
@@ -1158,7 +1158,7 @@ let re = class extends w {
         .value=${this.value}
         .placeholder=${this.placeholder}
         ?disabled=${this.disabled}
-        inputmode=${this.decimal ? "decimal" : d}
+        inputmode=${this.decimal ? "decimal" : c}
         @input=${this.handleInput}
       />
     `;
@@ -1244,45 +1244,45 @@ re.styles = x`
       margin-top: 4px;
     }
   `;
-me([
+ge([
   l({ type: String })
 ], re.prototype, "label", 2);
-me([
+ge([
   l({ type: String })
 ], re.prototype, "value", 2);
-me([
+ge([
   l({ type: String })
 ], re.prototype, "type", 2);
-me([
+ge([
   l({ type: String })
 ], re.prototype, "placeholder", 2);
-me([
+ge([
   l({ type: String })
 ], re.prototype, "suffix", 2);
-me([
+ge([
   l({ type: String })
 ], re.prototype, "helper", 2);
-me([
+ge([
   l({ type: Boolean })
 ], re.prototype, "required", 2);
-me([
+ge([
   l({ type: Boolean })
 ], re.prototype, "disabled", 2);
-me([
+ge([
   l({ type: Boolean })
 ], re.prototype, "decimal", 2);
-me([
+ge([
   l({ type: String })
 ], re.prototype, "language", 2);
-re = me([
+re = ge([
   $("se-field")
 ], re);
-var _i = Object.defineProperty, fi = Object.getOwnPropertyDescriptor, Be = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? fi(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && _i(t, r, i), i;
+var vi = Object.defineProperty, wi = Object.getOwnPropertyDescriptor, Le = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? wi(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && vi(t, r, i), i;
 };
-let ke = class extends w {
+let Ae = class extends w {
   constructor() {
     super(...arguments), this.label = "", this.value = "", this.options = [], this.disabled = !1;
   }
@@ -1302,9 +1302,9 @@ let ke = class extends w {
   }
   render() {
     return o`
-      ${this.label ? o`<label>${this.label}</label>` : d}
+      ${this.label ? o`<label>${this.label}</label>` : c}
       <select .value=${this.value} ?disabled=${this.disabled} @change=${this.handleChange}>
-        ${this.placeholder ? o`<option value="" ?selected=${!this.value}>${this.placeholder}</option>` : d}
+        ${this.placeholder ? o`<option value="" ?selected=${!this.value}>${this.placeholder}</option>` : c}
         ${this.options.map(
       (e) => o`
             <option value=${e.value} ?selected=${e.value === this.value}>
@@ -1326,7 +1326,7 @@ let ke = class extends w {
     );
   }
 };
-ke.styles = x`
+Ae.styles = x`
     :host {
       display: block;
     }
@@ -1370,28 +1370,28 @@ ke.styles = x`
       color: var(--primary-text-color);
     }
   `;
-Be([
+Le([
   l({ type: String })
-], ke.prototype, "label", 2);
-Be([
+], Ae.prototype, "label", 2);
+Le([
   l({ type: String })
-], ke.prototype, "value", 2);
-Be([
+], Ae.prototype, "value", 2);
+Le([
   l({ attribute: !1 })
-], ke.prototype, "options", 2);
-Be([
+], Ae.prototype, "options", 2);
+Le([
   l({ type: String })
-], ke.prototype, "placeholder", 2);
-Be([
+], Ae.prototype, "placeholder", 2);
+Le([
   l({ type: Boolean })
-], ke.prototype, "disabled", 2);
-Be([
-  la("select")
-], ke.prototype, "box", 2);
-ke = Be([
+], Ae.prototype, "disabled", 2);
+Le([
+  or("select")
+], Ae.prototype, "box", 2);
+Ae = Le([
   $("se-select")
-], ke);
-const ne = 1e6, yi = ne * 1e5, jt = [
+], Ae);
+const oe = 1e6, xi = oe * 1e5, Ot = [
   "AUD",
   "BGN",
   "BRL",
@@ -1424,20 +1424,20 @@ const ne = 1e6, yi = ne * 1e5, jt = [
   "USD",
   "ZAR"
 ];
-function ma(e) {
-  return Number.isInteger(e) && e > 0 && e <= yi;
+function ya(e) {
+  return Number.isInteger(e) && e > 0 && e <= xi;
 }
-function bi(e, t) {
-  return !Number.isInteger(e) || e < 0 || !ma(t) ? null : Math.floor((e * t + ne / 2) / ne);
+function $i(e, t) {
+  return !Number.isInteger(e) || e < 0 || !ya(t) ? null : Math.floor((e * t + oe / 2) / oe);
 }
-function ga(e, t) {
+function ba(e, t) {
   const r = Object.entries(e);
   if (r.length === 0 || !Number.isInteger(t) || r.some(([, h]) => !Number.isInteger(h)))
     return null;
   if (t < 0 || t === 0 && r.some(([, h]) => h < 0)) {
     if (r.some(([, m]) => m > 0))
       return null;
-    const h = ga(
+    const h = ba(
       Object.fromEntries(r.map(([m, g]) => [m, -g])),
       -t
     );
@@ -1450,20 +1450,20 @@ function ga(e, t) {
   const a = r.reduce((h, [, m]) => h + m, 0);
   if (a <= 0)
     return null;
-  const i = r.length, n = Math.floor(t / i) % i, s = {};
+  const i = r.length, s = Math.floor(t / i) % i, n = {};
   r.forEach(([h, m]) => {
-    s[h] = Math.floor(m * t / a);
+    n[h] = Math.floor(m * t / a);
   });
-  const c = t - Object.values(s).reduce((h, m) => h + m, 0), p = r.map(([h, m], g) => ({
+  const d = t - Object.values(n).reduce((h, m) => h + m, 0), p = r.map(([h, m], g) => ({
     id: h,
     remainder: m * t % a,
-    rank: (g - n + i) % i
+    rank: (g - s + i) % i
   })).sort((h, m) => m.remainder - h.remainder || h.rank - m.rank);
-  for (const { id: h } of p.slice(0, c))
-    s[h] += 1;
-  return s;
+  for (const { id: h } of p.slice(0, d))
+    n[h] += 1;
+  return n;
 }
-function vi(e) {
+function ki(e) {
   const t = e.trim().replace(",", ".");
   if (!t)
     return null;
@@ -1473,14 +1473,14 @@ function vi(e) {
   const [, a, i = ""] = r;
   if (!a && !i || i.length > 6)
     return null;
-  const n = Number(a || "0") * ne + Number(i.padEnd(6, "0") || "0");
-  return ma(n) ? n : null;
+  const s = Number(a || "0") * oe + Number(i.padEnd(6, "0") || "0");
+  return ya(s) ? s : null;
 }
-function Or(e) {
-  const t = Math.floor(e / ne), r = e % ne;
+function Mr(e) {
+  const t = Math.floor(e / oe), r = e % oe;
   return r === 0 ? String(t) : `${t}.${String(r).padStart(6, "0")}`.replace(/0+$/, "");
 }
-const Dt = {
+const Pt = {
   app_title: "Shared Expenses",
   groups: "Groups",
   no_groups: "No group yet. Create one to get started.",
@@ -1901,11 +1901,13 @@ const Dt = {
   check_right: "That's right",
   check_set_amount: "Make it {amount}",
   check_fix: "Correct…",
-  check_names_hint: "Written {n} ways. Tap the name to keep:",
+  check_names_hint: "Written {n} ways. Correct each one's title:",
   check_names_count: "{n} expenses",
+  check_names_count_one: "1 expense",
+  check_written: "Written “{title}”",
   check_leave: "Leave it",
-  check_rename: "Rename {n}",
-  check_rename_one: "Rename it",
+  check_correct: "Correct {n}",
+  check_correct_one: "Correct it",
   check_twice: "Twice on {date} · {name} paid",
   check_two_purchases: "Two purchases",
   check_delete_one: "Delete one",
@@ -1914,7 +1916,7 @@ const Dt = {
   check_set_category: "Put in {category}",
   check_hint: "Nothing changes without your say, and every correction stays in the history. “That's right” clears the alert for good.",
   check_nothing: "Nothing to check: no slip found."
-}, wi = {
+}, zi = {
   app_title: "Dépenses partagées",
   groups: "Groupes",
   no_groups: "Aucun groupe pour l'instant. Créez-en un pour commencer.",
@@ -2334,11 +2336,13 @@ const Dt = {
   check_right: "C'est juste",
   check_set_amount: "Mettre {amount}",
   check_fix: "Corriger…",
-  check_names_hint: "Écrit de {n} façons. Touche le nom à garder :",
+  check_names_hint: "Écrit de {n} façons. Corrige l'intitulé de chacun :",
   check_names_count: "{n} dépenses",
+  check_names_count_one: "1 dépense",
+  check_written: "Écrit « {title} »",
   check_leave: "Laisser",
-  check_rename: "Renommer les {n}",
-  check_rename_one: "Renommer",
+  check_correct: "Corriger les {n}",
+  check_correct_one: "Corriger",
   check_twice: "Deux fois le {date} · {name} a payé",
   check_two_purchases: "Ce sont deux achats",
   check_delete_one: "Supprimer l'une",
@@ -2347,7 +2351,7 @@ const Dt = {
   check_set_category: "Mettre en {category}",
   check_hint: "Rien ne change sans ton accord, et chaque correction reste dans l'historique. « C'est juste » retire l'alerte pour de bon.",
   check_nothing: "Rien à vérifier : aucune erreur trouvée."
-}, xi = {
+}, Ai = {
   app_title: "Geteilte Ausgaben",
   groups: "Gruppen",
   no_groups: "Noch keine Gruppe. Erstelle eine, um zu beginnen.",
@@ -2767,11 +2771,13 @@ const Dt = {
   check_right: "Stimmt so",
   check_set_amount: "Auf {amount} setzen",
   check_fix: "Korrigieren…",
-  check_names_hint: "Auf {n} Arten geschrieben. Tippe auf den Namen, der bleibt:",
+  check_names_hint: "Auf {n} Arten geschrieben. Korrigiere jeden Titel:",
   check_names_count: "{n} Ausgaben",
+  check_names_count_one: "1 Ausgabe",
+  check_written: "Geschrieben „{title}“",
   check_leave: "Lassen",
-  check_rename: "{n} umbenennen",
-  check_rename_one: "Umbenennen",
+  check_correct: "{n} korrigieren",
+  check_correct_one: "Korrigieren",
   check_twice: "Zweimal am {date} · {name} hat bezahlt",
   check_two_purchases: "Zwei Käufe",
   check_delete_one: "Eine löschen",
@@ -2780,7 +2786,7 @@ const Dt = {
   check_set_category: "Unter {category} ablegen",
   check_hint: "Nichts ändert sich ohne deine Zustimmung, und jede Korrektur bleibt im Verlauf. „Stimmt so“ entfernt den Hinweis für immer.",
   check_nothing: "Nichts zu prüfen: kein Fehler gefunden."
-}, $i = {
+}, Ei = {
   app_title: "Gedeelde uitgaven",
   groups: "Groepen",
   no_groups: "Nog geen groep. Maak er een om te beginnen.",
@@ -3200,11 +3206,13 @@ const Dt = {
   check_right: "Klopt",
   check_set_amount: "Maak er {amount} van",
   check_fix: "Corrigeren…",
-  check_names_hint: "Op {n} manieren geschreven. Tik op de naam die blijft:",
+  check_names_hint: "Op {n} manieren geschreven. Corrigeer elke titel:",
   check_names_count: "{n} uitgaven",
+  check_names_count_one: "1 uitgave",
+  check_written: "Geschreven als ‘{title}’",
   check_leave: "Laten",
-  check_rename: "{n} hernoemen",
-  check_rename_one: "Hernoemen",
+  check_correct: "{n} corrigeren",
+  check_correct_one: "Corrigeren",
   check_twice: "Twee keer op {date} · {name} betaalde",
   check_two_purchases: "Twee aankopen",
   check_delete_one: "Eén verwijderen",
@@ -3213,7 +3221,7 @@ const Dt = {
   check_set_category: "In {category} zetten",
   check_hint: "Niets verandert zonder jouw akkoord, en elke correctie blijft in de geschiedenis. „Klopt” haalt de melding voorgoed weg.",
   check_nothing: "Niets te controleren: geen fout gevonden."
-}, ki = {
+}, Si = {
   app_title: "Gastos compartidos",
   groups: "Grupos",
   no_groups: "Aún no hay ningún grupo. Crea uno para empezar.",
@@ -3633,11 +3641,13 @@ const Dt = {
   check_right: "Es correcto",
   check_set_amount: "Poner {amount}",
   check_fix: "Corregir…",
-  check_names_hint: "Escrito de {n} formas. Toca el nombre que se queda:",
+  check_names_hint: "Escrito de {n} formas. Corrige cada título:",
   check_names_count: "{n} gastos",
+  check_names_count_one: "1 gasto",
+  check_written: "Escrito «{title}»",
   check_leave: "Dejar",
-  check_rename: "Renombrar {n}",
-  check_rename_one: "Renombrar",
+  check_correct: "Corregir {n}",
+  check_correct_one: "Corregir",
   check_twice: "Dos veces el {date} · pagó {name}",
   check_two_purchases: "Son dos compras",
   check_delete_one: "Borrar una",
@@ -3646,7 +3656,7 @@ const Dt = {
   check_set_category: "Poner en {category}",
   check_hint: "Nada cambia sin tu permiso, y cada corrección queda en el historial. «Es correcto» quita el aviso para siempre.",
   check_nothing: "Nada que revisar: ningún error encontrado."
-}, zi = {
+}, Ci = {
   app_title: "Spese condivise",
   groups: "Gruppi",
   no_groups: "Nessun gruppo per ora. Creane uno per iniziare.",
@@ -4066,11 +4076,13 @@ const Dt = {
   check_right: "È giusto",
   check_set_amount: "Metti {amount}",
   check_fix: "Correggi…",
-  check_names_hint: "Scritto in {n} modi. Tocca il nome da tenere:",
+  check_names_hint: "Scritto in {n} modi. Correggi ogni titolo:",
   check_names_count: "{n} spese",
+  check_names_count_one: "1 spesa",
+  check_written: "Scritto «{title}»",
   check_leave: "Lascia",
-  check_rename: "Rinomina {n}",
-  check_rename_one: "Rinomina",
+  check_correct: "Correggi {n}",
+  check_correct_one: "Correggi",
   check_twice: "Due volte il {date} · ha pagato {name}",
   check_two_purchases: "Sono due acquisti",
   check_delete_one: "Eliminane una",
@@ -4079,7 +4091,7 @@ const Dt = {
   check_set_category: "Metti in {category}",
   check_hint: "Niente cambia senza il tuo consenso, e ogni correzione resta nella cronologia. «È giusto» toglie l'avviso per sempre.",
   check_nothing: "Niente da controllare: nessun errore trovato."
-}, Ai = {
+}, ji = {
   app_title: "Wspólne wydatki",
   groups: "Grupy",
   no_groups: "Jeszcze żadnej grupy. Utwórz jedną, aby zacząć.",
@@ -4499,11 +4511,13 @@ const Dt = {
   check_right: "Jest dobrze",
   check_set_amount: "Ustaw {amount}",
   check_fix: "Popraw…",
-  check_names_hint: "Zapisane na {n} sposoby. Dotknij nazwy, która zostaje:",
+  check_names_hint: "Zapisane na {n} sposoby. Popraw każdy tytuł:",
   check_names_count: "Wydatki: {n}",
+  check_names_count_one: "Wydatki: 1",
+  check_written: "Zapisane: „{title}”",
   check_leave: "Zostaw",
-  check_rename: "Zmień nazwę ({n})",
-  check_rename_one: "Zmień nazwę",
+  check_correct: "Popraw ({n})",
+  check_correct_one: "Popraw",
   check_twice: "Dwa razy {date} · zapłacił(a) {name}",
   check_two_purchases: "To dwa zakupy",
   check_delete_one: "Usuń jeden",
@@ -4512,7 +4526,7 @@ const Dt = {
   check_set_category: "Przenieś do {category}",
   check_hint: "Nic się nie zmienia bez twojej zgody, a każda korekta zostaje w historii. „Jest dobrze” usuwa ostrzeżenie na stałe.",
   check_nothing: "Nic do sprawdzenia: nie znaleziono błędów."
-}, Ei = {
+}, Di = {
   app_title: "Despesas compartilhadas",
   groups: "Grupos",
   no_groups: "Nenhum grupo ainda. Crie um para começar.",
@@ -4932,11 +4946,13 @@ const Dt = {
   check_right: "Está certo",
   check_set_amount: "Pôr {amount}",
   check_fix: "Corrigir…",
-  check_names_hint: "Escrito de {n} jeitos. Toque no nome que fica:",
+  check_names_hint: "Escrito de {n} jeitos. Corrija cada título:",
   check_names_count: "{n} despesas",
+  check_names_count_one: "1 despesa",
+  check_written: "Escrito “{title}”",
   check_leave: "Deixar",
-  check_rename: "Renomear {n}",
-  check_rename_one: "Renomear",
+  check_correct: "Corrigir {n}",
+  check_correct_one: "Corrigir",
   check_twice: "Duas vezes em {date} · {name} pagou",
   check_two_purchases: "São duas compras",
   check_delete_one: "Excluir uma",
@@ -4945,25 +4961,25 @@ const Dt = {
   check_set_category: "Pôr em {category}",
   check_hint: "Nada muda sem o seu acordo, e cada correção fica no histórico. “Está certo” tira o aviso de vez.",
   check_nothing: "Nada a verificar: nenhum erro encontrado."
-}, Si = {
-  en: Dt,
-  fr: wi,
-  de: xi,
-  nl: $i,
-  es: ki,
-  it: zi,
-  pl: Ai,
+}, Ti = {
+  en: Pt,
+  fr: zi,
+  de: Ai,
+  nl: Ei,
+  es: Si,
+  it: Ci,
+  pl: ji,
   // Registered under "pt": the localizer strips the region, so pt-BR and
   // pt-PT both land here. Brazilian, the larger Home Assistant community.
-  pt: Ei
+  pt: Di
 };
-function Xe(e) {
-  const t = Si[e.split("-")[0]] ?? Dt;
-  return (r) => t[r] ?? Dt[r] ?? r;
+function rt(e) {
+  const t = Ti[e.split("-")[0]] ?? Pt;
+  return (r) => t[r] ?? Pt[r] ?? r;
 }
 function C(e, t) {
   const r = e?.code;
-  return r && r in Dt ? t(r) : e?.message || t("error_generic");
+  return r && r in Pt ? t(r) : e?.message || t("error_generic");
 }
 const j = x`
   :host {
@@ -5183,16 +5199,16 @@ const j = x`
     vertical-align: 1px;
     white-space: nowrap;
   }
-`, Ci = [
+`, Oi = [
   "manage_members",
   "manage_categories",
   "manage_group",
   "edit_others"
 ];
-var ji = Object.defineProperty, Di = Object.getOwnPropertyDescriptor, X = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Di(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && ji(t, r, i), i;
+var Pi = Object.defineProperty, Ri = Object.getOwnPropertyDescriptor, X = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Ri(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Pi(t, r, i), i;
 };
 let B = class extends w {
   constructor() {
@@ -5224,7 +5240,7 @@ let B = class extends w {
     };
   }
   connectedCallback() {
-    super.connectedCallback(), this.group ? (this.name = this.group.name, this.description = this.group.description ?? "", this.currency = this.group.currency, this.permissions = new Set(this.group.permissions), this.exposed = this.group.exposed) : this.defaultCurrency && jt.includes(this.defaultCurrency) && (this.currency = this.defaultCurrency);
+    super.connectedCallback(), this.group ? (this.name = this.group.name, this.description = this.group.description ?? "", this.currency = this.group.currency, this.permissions = new Set(this.group.permissions), this.exposed = this.group.exposed) : this.defaultCurrency && Ot.includes(this.defaultCurrency) && (this.currency = this.defaultCurrency);
   }
   render() {
     const e = this.localize, t = !this.group || this.mayManage, r = this.group ? e(t ? "edit_group" : "group_details") : e("new_group");
@@ -5236,7 +5252,7 @@ let B = class extends w {
         @dialog-closed=${this.cancel}
       >
         <div class="stack">
-          ${this.error ? o`<div class="error">${this.error}</div>` : d}
+          ${this.error ? o`<div class="error">${this.error}</div>` : c}
           ${t ? o`<se-field
                   .label=${e("group_name")}
                   .value=${this.name}
@@ -5255,7 +5271,7 @@ let B = class extends w {
                 ${this.description ? o`<div>
                       <label class="muted">${e("description")}</label>
                       <div>${this.description}</div>
-                    </div>` : d}`}
+                    </div>` : c}`}
 
           <!--
             Picked, never typed: a rate can only be had for a currency the rate
@@ -5274,7 +5290,7 @@ let B = class extends w {
               </div>` : o`<se-select
                 .label=${e("currency")}
                 .value=${this.currency}
-                .options=${jt.map((a) => ({ value: a, label: a }))}
+                .options=${Ot.map((a) => ({ value: a, label: a }))}
                 @value-changed=${(a) => this.currency = a.detail.value}
               ></se-select>`}
 
@@ -5295,7 +5311,7 @@ let B = class extends w {
               @click=${this.submit}
             >
               ${this.group ? e("save") : e("create")}
-            </se-button>` : d}
+            </se-button>` : c}
       </se-dialog>
     `;
   }
@@ -5312,14 +5328,14 @@ let B = class extends w {
    */
   renderPermissions() {
     if (!this.group || this.role !== "admin")
-      return d;
+      return c;
     const e = this.localize;
     return o`
       <div class="section">
         <h3>${e("permissions")}</h3>
         <div class="muted">${e("permissions_hint")}</div>
 
-        ${Ci.map(
+        ${Oi.map(
       (t) => o`
             <label class="switch">
               <input
@@ -5353,7 +5369,7 @@ let B = class extends w {
    */
   renderDashboard() {
     if (!this.group || this.role !== "admin")
-      return d;
+      return c;
     const e = this.localize;
     return o`
       <div class="section">
@@ -5362,7 +5378,7 @@ let B = class extends w {
         <label class="switch">
           <input
             type="checkbox"
-            .checked=${Ht(this.exposed)}
+            .checked=${Vt(this.exposed)}
             @change=${(t) => this.exposed = t.target.checked}
           />
           <span class="body">
@@ -5371,7 +5387,7 @@ let B = class extends w {
           </span>
         </label>
 
-        ${this.exposed ? d : o`<div class="muted">${e("dashboard_hint")}</div>`}
+        ${this.exposed ? c : o`<div class="muted">${e("dashboard_hint")}</div>`}
       </div>
     `;
   }
@@ -5456,12 +5472,12 @@ X([
 B = X([
   $("se-group-dialog")
 ], B);
-var Ti = Object.defineProperty, Oi = Object.getOwnPropertyDescriptor, Ee = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Oi(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Ti(t, r, i), i;
+var Ii = Object.defineProperty, Mi = Object.getOwnPropertyDescriptor, je = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Mi(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Ii(t, r, i), i;
 };
-let ce = class extends w {
+let ue = class extends w {
   constructor() {
     super(...arguments), this.narrow = !1, this.groups = [], this.loading = !0, this.dialogOpen = !1, this.handleCreated = (e) => {
       this.dialogOpen = !1, this.select(e.detail.group);
@@ -5483,7 +5499,7 @@ let ce = class extends w {
 
       <div class="page">
         <div class="stack">
-          ${this.error ? o`<div class="error">${this.error}</div>` : d}
+          ${this.error ? o`<div class="error">${this.error}</div>` : c}
 
           ${this.groups.length === 0 ? o`<div class="card">
                 <div class="empty">${e("no_groups")}</div>
@@ -5507,7 +5523,7 @@ let ce = class extends w {
               @dialog-cancelled=${() => this.dialogOpen = !1}
               @group-created=${this.handleCreated}
             ></se-group-dialog>
-          ` : d}
+          ` : c}
     `;
   }
   renderGroup(e) {
@@ -5518,9 +5534,9 @@ let ce = class extends w {
         </div>
         <div class="info">
           <div class="name">${e.name}</div>
-          ${e.description ? o`<div class="muted">${e.description}</div>` : d}
+          ${e.description ? o`<div class="muted">${e.description}</div>` : c}
         </div>
-        ${e.archived ? o`<span class="archived-tag">${this.localize("archived")}</span>` : d}
+        ${e.archived ? o`<span class="archived-tag">${this.localize("archived")}</span>` : c}
         <span class="chevron">›</span>
       </button>
     `;
@@ -5545,7 +5561,7 @@ let ce = class extends w {
     );
   }
 };
-ce.styles = [
+ue.styles = [
   j,
   x`
       :host {
@@ -5652,55 +5668,55 @@ ce.styles = [
       }
     `
 ];
-Ee([
+je([
   l({ attribute: !1 })
-], ce.prototype, "api", 2);
-Ee([
+], ue.prototype, "api", 2);
+je([
   l({ attribute: !1 })
-], ce.prototype, "hass", 2);
-Ee([
+], ue.prototype, "hass", 2);
+je([
   l({ type: Boolean })
-], ce.prototype, "narrow", 2);
-Ee([
+], ue.prototype, "narrow", 2);
+je([
   l({ attribute: !1 })
-], ce.prototype, "localize", 2);
-Ee([
+], ue.prototype, "localize", 2);
+je([
   u()
-], ce.prototype, "groups", 2);
-Ee([
+], ue.prototype, "groups", 2);
+je([
   u()
-], ce.prototype, "loading", 2);
-Ee([
+], ue.prototype, "loading", 2);
+je([
   u()
-], ce.prototype, "error", 2);
-Ee([
+], ue.prototype, "error", 2);
+je([
   u()
-], ce.prototype, "dialogOpen", 2);
-ce = Ee([
+], ue.prototype, "dialogOpen", 2);
+ue = je([
   $("se-dashboard-page")
-], ce);
+], ue);
 /**
  * @license
  * Copyright 2021 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const _a = da(class extends ca {
+const va = ha(class extends ma {
   constructor() {
-    super(...arguments), this.key = d;
+    super(...arguments), this.key = c;
   }
   render(e, t) {
     return this.key = e, t;
   }
   update(e, [t, r]) {
-    return t !== this.key && (ua(e), this.key = t), r;
+    return t !== this.key && (ga(e), this.key = t), r;
   }
 });
-var Pi = Object.defineProperty, Ri = Object.getOwnPropertyDescriptor, Le = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Ri(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Pi(t, r, i), i;
+var Ni = Object.defineProperty, qi = Object.getOwnPropertyDescriptor, He = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? qi(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Ni(t, r, i), i;
 };
-let ze = class extends w {
+let Ee = class extends w {
   constructor() {
     super(...arguments), this.fallback = "?", this.color = "#5c6b8a", this.size = 40, this.plain = !1, this.glyph = 0.55;
   }
@@ -5733,7 +5749,7 @@ let ze = class extends w {
     return customElements.get("ha-icon") !== void 0;
   }
 };
-ze.styles = x`
+Ee.styles = x`
     :host {
       display: block;
       flex: 0 0 auto;
@@ -5762,53 +5778,53 @@ ze.styles = x`
       line-height: 1;
     }
   `;
-Le([
+He([
   l({ type: String })
-], ze.prototype, "icon", 2);
-Le([
+], Ee.prototype, "icon", 2);
+He([
   l({ type: String })
-], ze.prototype, "fallback", 2);
-Le([
+], Ee.prototype, "fallback", 2);
+He([
   l({ type: String })
-], ze.prototype, "color", 2);
-Le([
+], Ee.prototype, "color", 2);
+He([
   l({ type: Number })
-], ze.prototype, "size", 2);
-Le([
+], Ee.prototype, "size", 2);
+He([
   l({ type: Boolean })
-], ze.prototype, "plain", 2);
-Le([
+], Ee.prototype, "plain", 2);
+He([
   l({ type: Number })
-], ze.prototype, "glyph", 2);
-ze = Le([
+], Ee.prototype, "glyph", 2);
+Ee = He([
   $("se-icon")
-], ze);
+], Ee);
 function F(e, t, r, a = "", i = t) {
-  const n = a ? `avatar ${a}` : "avatar";
+  const s = a ? `avatar ${a}` : "avatar";
   if (e?.picture)
     return o`<img
-      class=${n}
+      class=${s}
       src=${e.picture}
       alt=${t}
       title=${i}
     />`;
-  const s = e?.color ?? $e(r);
-  return o`<div class=${n} style=${`background:${s}`} title=${i}>
-    ${pi(t)}
+  const n = e?.color ?? ze(r);
+  return o`<div class=${s} style=${`background:${n}`} title=${i}>
+    ${_i(t)}
   </div>`;
 }
-function sr(e, t, r, a, i = !0, n) {
-  const s = t.members.find((v) => v.id === e.paid_by_member_id), c = t.categories.find((v) => v.id === e.category_id), p = (v) => n !== void 0 && n[v] !== e[v], h = (v) => t.categories.find((A) => A.id === v)?.name ?? t.localize("no_category"), m = (v) => xe(v, t.language, "UTC"), g = e.amount < 0, k = s?.name ?? "?";
+function dr(e, t, r, a, i = !0, s) {
+  const n = t.members.find((v) => v.id === e.paid_by_member_id), d = t.categories.find((v) => v.id === e.category_id), p = (v) => s !== void 0 && s[v] !== e[v], h = (v) => t.categories.find((A) => A.id === v)?.name ?? t.localize("no_category"), m = (v) => ke(v, t.language, "UTC"), g = e.amount < 0, k = n?.name ?? "?";
   return o`
     <button
       class=${`item ${r ? "item-button" : "item-fixed"}`}
-      style=${`border-left-color:${s?.color ?? $e(e.paid_by_member_id)}`}
+      style=${`border-left-color:${n?.color ?? ze(e.paid_by_member_id)}`}
       ?disabled=${!r}
       @click=${a}
     >
       <span class="face">
         ${F(
-    s,
+    n,
     k,
     e.paid_by_member_id,
     "",
@@ -5830,19 +5846,19 @@ function sr(e, t, r, a, i = !0, n) {
           ratio is measured for a 34px pill and would leave a mark this small
           with a glyph too faint to tell a loaf from a barcode.
         -->
-        ${c ? o`<se-icon
+        ${d ? o`<se-icon
               class="pip"
               aria-hidden="true"
-              .icon=${c.icon}
-              .fallback=${c.name.charAt(0).toUpperCase()}
-              .color=${vt(c, t.categories)}
+              .icon=${d.icon}
+              .fallback=${d.name.charAt(0).toUpperCase()}
+              .color=${$t(d, t.categories)}
               .size=${18}
               .glyph=${0.82}
-            ></se-icon>` : d}
+            ></se-icon>` : c}
       </span>
       <div class="info">
         <div class="title">
-          ${p("title") ? o`<span class="was">${n.title}</span><span class="now">${e.title}</span>` : e.title}
+          ${p("title") ? o`<span class="was">${s.title}</span><span class="now">${e.title}</span>` : e.title}
           <!--
             An occurrence of something that comes back: the rent, the
             subscription. Said by a mark rather than a word, the way the corner
@@ -5855,7 +5871,7 @@ function sr(e, t, r, a, i = !0, n) {
                 aria-label=${t.localize("repeats")}
                 title=${t.localize("repeats")}
                 ><se-icon plain .icon=${"mdi:repeat"} fallback="↻" .size=${15}></se-icon
-              ></span>` : d}
+              ></span>` : c}
         </div>
         <!--
           On its own line, under the shop. Beside the title it wrapped
@@ -5863,22 +5879,22 @@ function sr(e, t, r, a, i = !0, n) {
           title whole when the title was long, so one fact sat in two places.
         -->
         ${p("description") ? o`<div class="note">
-              ${n.description ? o`<span class="was">${n.description}</span>` : d}
+              ${s.description ? o`<span class="was">${s.description}</span>` : c}
               <span class="now">${e.description ?? "—"}</span>
-            </div>` : e.description ? o`<div class="note">${e.description}</div>` : d}
+            </div>` : e.description ? o`<div class="note">${e.description}</div>` : c}
         <!--
           Nothing where there is no category. "No category" is a fact about
           the form, not about the shop: it named an absence, on every row that
           had one, and said nothing anybody needed.
         -->
         ${p("category_id") ? o`<div class="muted">
-              ${Tt(h(n.category_id), h(e.category_id))}
-            </div>` : c ? o`<div class="muted">${c.name}</div>` : d}
-        ${p("expense_date") && m(n.expense_date) !== m(e.expense_date) ? o`<div class="muted">
-              ${Tt(m(n.expense_date), m(e.expense_date))}
+              ${Rt(h(s.category_id), h(e.category_id))}
+            </div>` : d ? o`<div class="muted">${d.name}</div>` : c}
+        ${p("expense_date") && m(s.expense_date) !== m(e.expense_date) ? o`<div class="muted">
+              ${Rt(m(s.expense_date), m(e.expense_date))}
             </div>` : i ? o`<div class="muted">
-                ${xe(e.expense_date, t.language, "UTC")}
-              </div>` : d}
+                ${ke(e.expense_date, t.language, "UTC")}
+              </div>` : c}
       </div>
       <div class="tail">
         <!--
@@ -5901,8 +5917,8 @@ function sr(e, t, r, a, i = !0, n) {
             do on one.
           -->
           ${p("amount") || p("currency") ? o`<span class="was"
-                >${z(Math.abs(n.amount), n.currency, t.language)}</span
-              >` : d}
+                >${z(Math.abs(s.amount), s.currency, t.language)}</span
+              >` : c}
           ${z(Math.abs(e.amount), e.currency, t.language)}
         </span>
         <!--
@@ -5910,23 +5926,23 @@ function sr(e, t, r, a, i = !0, n) {
           Both, because both are true and neither answers the other: 100 USD
           is what was paid, 87,68 EUR is what it costs whoever shares it.
         -->
-        ${e.currency === t.currency ? d : o`<span class="converted">
+        ${e.currency === t.currency ? c : o`<span class="converted">
               ${z(
     Math.abs(e.converted_amount),
     t.currency,
     t.language
   )}
             </span>`}
-        ${Mi(e, t, n)}
+        ${Gi(e, t, s)}
       </div>
     </button>
   `;
 }
-function Tt(e, t) {
+function Rt(e, t) {
   return o`<s>${e}</s> → <span class="now">${t}</span>`;
 }
-function fa(e, t, r, a, i = !0, n) {
-  const s = e.kind === "debt", c = (Q) => n !== void 0 && n[Q] !== e[Q], p = (Q) => xe(Q, t.language, "UTC"), h = s ? e.to_member_id : e.from_member_id, m = s ? e.from_member_id : e.to_member_id, g = Kt(h, t), k = g?.color ?? $e(h), v = Kt(m, t), A = (Q) => Q.description || t.localize(Q.kind === "debt" ? "a_debt" : "a_settlement");
+function wa(e, t, r, a, i = !0, s) {
+  const n = e.kind === "debt", d = (Y) => s !== void 0 && s[Y] !== e[Y], p = (Y) => ke(Y, t.language, "UTC"), h = n ? e.to_member_id : e.from_member_id, m = n ? e.from_member_id : e.to_member_id, g = Zt(h, t), k = g?.color ?? ze(h), v = Zt(m, t), A = (Y) => Y.description || t.localize(Y.kind === "debt" ? "a_debt" : "a_settlement");
   return o`
     <button
       class=${`item ${r ? "item-button" : "item-fixed"}`}
@@ -5956,8 +5972,8 @@ function fa(e, t, r, a, i = !0, n) {
         <se-icon
           class="pip"
           aria-hidden="true"
-          .icon=${s ? "mdi:hand-coin-outline" : "mdi:swap-horizontal"}
-          .fallback=${s ? "→" : "⇄"}
+          .icon=${n ? "mdi:hand-coin-outline" : "mdi:swap-horizontal"}
+          .fallback=${n ? "→" : "⇄"}
           .color=${k}
           .size=${18}
           .glyph=${0.82}
@@ -5965,7 +5981,7 @@ function fa(e, t, r, a, i = !0, n) {
       </span>
       <div class="info">
         <div class="title">
-          ${Pr(t, h)} → ${Pr(t, m)}
+          ${Nr(t, h)} → ${Nr(t, m)}
         </div>
         <!--
           Where an expense shows its category: same grid, same reading. What
@@ -5974,23 +5990,23 @@ function fa(e, t, r, a, i = !0, n) {
           said something they were not.
         -->
         <div class="muted">
-          ${n && A(n) !== A(e) ? Tt(A(n), A(e)) : A(e)}
+          ${s && A(s) !== A(e) ? Rt(A(s), A(e)) : A(e)}
         </div>
-        ${c("payment_date") && p(n.payment_date) !== p(e.payment_date) ? o`<div class="muted">
-              ${Tt(p(n.payment_date), p(e.payment_date))}
+        ${d("payment_date") && p(s.payment_date) !== p(e.payment_date) ? o`<div class="muted">
+              ${Rt(p(s.payment_date), p(e.payment_date))}
             </div>` : i ? o`<div class="muted">
-                ${xe(e.payment_date, t.language, "UTC")}
-              </div>` : d}
+                ${ke(e.payment_date, t.language, "UTC")}
+              </div>` : c}
       </div>
       <div class="tail">
-        <span class="amount ${Ii(t, h, m)}">
-          ${c("amount") || c("currency") ? o`<span class="was"
-                >${z(n.amount, n.currency, t.language)}</span
-              >` : d}
+        <span class="amount ${Ui(t, h, m)}">
+          ${d("amount") || d("currency") ? o`<span class="was"
+                >${z(s.amount, s.currency, t.language)}</span
+              >` : c}
           ${z(e.amount, e.currency, t.language)}
         </span>
         <!-- What it weighs in the group, exactly as on an expense. -->
-        ${e.currency === t.currency ? d : o`<span class="converted">
+        ${e.currency === t.currency ? c : o`<span class="converted">
               ${z(
     e.converted_amount,
     t.currency,
@@ -6010,28 +6026,28 @@ function fa(e, t, r, a, i = !0, n) {
     </button>
   `;
 }
-function Pr(e, t) {
-  return t === e.me ? e.localize("you") : Kt(t, e)?.name ?? "?";
+function Nr(e, t) {
+  return t === e.me ? e.localize("you") : Zt(t, e)?.name ?? "?";
 }
-function Ii(e, t, r) {
+function Ui(e, t, r) {
   const a = e.me;
   return a === r ? "positive" : a === t ? "negative" : "neutral";
 }
-function Kt(e, t) {
+function Zt(e, t) {
   return t.members.find((r) => r.id === e);
 }
-function Mi(e, t, r) {
-  const a = (c) => (c.shares ?? []).filter((p) => p.amount !== 0).map((p) => p.member_id), i = a(e), n = r ? a(r) : i, s = [...n, ...i.filter((c) => !n.includes(c))];
-  return s.length === 0 ? d : o`
+function Gi(e, t, r) {
+  const a = (d) => (d.shares ?? []).filter((p) => p.amount !== 0).map((p) => p.member_id), i = a(e), s = r ? a(r) : i, n = [...s, ...i.filter((d) => !s.includes(d))];
+  return n.length === 0 ? c : o`
     <div class="stack-avatars">
-      ${s.map((c) => {
-    const p = t.members.find((m) => m.id === c), h = i.includes(c) ? n.includes(c) ? "" : " in" : " out";
-    return F(p, p?.name ?? "?", c, `small${h}`);
+      ${n.map((d) => {
+    const p = t.members.find((m) => m.id === d), h = i.includes(d) ? s.includes(d) ? "" : " in" : " out";
+    return F(p, p?.name ?? "?", d, `small${h}`);
   })}
     </div>
   `;
 }
-const or = x`
+const ur = x`
   /*
    * A row, with whose money left drawn down its side.
    *
@@ -6208,7 +6224,7 @@ const or = x`
     box-shadow: 0 0 0 2px var(--primary-color, #03a9f4);
   }
 `;
-function ya(e, t) {
+function xa(e, t) {
   if (!e || !t?.states)
     return null;
   for (const r of Object.values(t.states))
@@ -6216,16 +6232,16 @@ function ya(e, t) {
       return r.attributes.entity_picture ?? null;
   return null;
 }
-function mt(e, t) {
+function ft(e, t) {
   return e.map((r) => ({
     ...r,
-    picture: r.use_ha_avatar ? ya(r.user_id, t) : null
+    picture: r.use_ha_avatar ? xa(r.user_id, t) : null
   }));
 }
-var Ni = Object.defineProperty, qi = Object.getOwnPropertyDescriptor, ge = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? qi(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Ni(t, r, i), i;
+var Bi = Object.defineProperty, Wi = Object.getOwnPropertyDescriptor, _e = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Wi(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Bi(t, r, i), i;
 };
 let ae = class extends w {
   constructor() {
@@ -6250,7 +6266,7 @@ let ae = class extends w {
                 </button>
                 ${this.addButton ? o`<button class="add" @click=${this.add}>
                       + ${e("action_add_expense")}
-                    </button>` : d}
+                    </button>` : c}
               ` : o`<h3>${t}</h3>
                 <slot name="action"></slot>`}
         </div>
@@ -6273,7 +6289,7 @@ let ae = class extends w {
     ), r = this.settlements.filter((a) => !t.includes(a));
     return o`
       ${t.length === 0 ? o`<div class="settled muted">${this.localize("you_are_settled")}</div>` : t.map((a) => this.renderMine(a))}
-      ${r.length === 0 ? d : o`
+      ${r.length === 0 ? c : o`
             <div class="others">
               ${r.map((a) => this.renderTransfer(a))}
             </div>
@@ -6304,7 +6320,7 @@ let ae = class extends w {
   }
   /** Your own line, as a sentence: the one thing you came to find out. */
   renderMine(e) {
-    const t = this.localize, r = e.from_member_id === this.meId, a = r ? e.to_member_id : e.from_member_id, i = this.memberById(a), n = i?.name ?? "?", s = o`
+    const t = this.localize, r = e.from_member_id === this.meId, a = r ? e.to_member_id : e.from_member_id, i = this.memberById(a), s = i?.name ?? "?", n = o`
       <strong class=${`figure ${r ? "negative" : "positive"}`}>
         ${z(e.amount, this.currency, this.language)}
       </strong>
@@ -6315,9 +6331,9 @@ let ae = class extends w {
         title=${t("settle_up")}
         @click=${() => this.settle(e)}
       >
-        ${F(i, n, a)}
+        ${F(i, s, a)}
         <div class="sentence">
-          ${r ? o`${t("you_owe")} ${s} ${t("to")} ${n}` : o`${n} ${t("owes_you")} ${s}`}
+          ${r ? o`${t("you_owe")} ${n} ${t("to")} ${s}` : o`${s} ${t("owes_you")} ${n}`}
         </div>
         <span class="chevron">›</span>
       </button>
@@ -6357,7 +6373,7 @@ let ae = class extends w {
    * kitchen — whoever is owed leads, as the group's own way of putting it.
    */
   renderDuel(e) {
-    const t = e.find((n) => n.member_id === this.meId), [r, a] = t ? [t, e.find((n) => n !== t)] : [...e].sort((n, s) => s.amount - n.amount), i = this.settlements[0];
+    const t = e.find((s) => s.member_id === this.meId), [r, a] = t ? [t, e.find((s) => s !== t)] : [...e].sort((s, n) => n.amount - s.amount), i = this.settlements[0];
     return o`
       <button
         class="duel line-button"
@@ -6372,16 +6388,16 @@ let ae = class extends w {
     `;
   }
   renderSide(e, t) {
-    const r = this.memberById(e.member_id), a = e.amount > 0, i = a ? "positive" : "negative", n = F(r, r?.name ?? "?", e.member_id), s = z(Math.abs(e.amount), this.currency, this.language), c = o`
+    const r = this.memberById(e.member_id), a = e.amount > 0, i = a ? "positive" : "negative", s = F(r, r?.name ?? "?", e.member_id), n = z(Math.abs(e.amount), this.currency, this.language), d = o`
       <div class="body">
         <div class="name">${r?.name ?? "?"}</div>
         <div class=${`verdict ${i}`}>${this.verdict(e, a)}</div>
-        <div class=${`figure ${i}`} style=${`--chars:${s.length}`}>${s}</div>
+        <div class=${`figure ${i}`} style=${`--chars:${n.length}`}>${n}</div>
       </div>
     `;
     return o`
       <div class=${`side ${t ? "right" : ""}`}>
-        ${t ? d : n}${c}${t ? n : d}
+        ${t ? c : s}${d}${t ? s : c}
       </div>
     `;
   }
@@ -6703,42 +6719,42 @@ ae.styles = [
       }
     `
 ];
-ge([
+_e([
   l({ attribute: !1 })
 ], ae.prototype, "localize", 2);
-ge([
+_e([
   l({ attribute: !1 })
 ], ae.prototype, "balances", 2);
-ge([
+_e([
   l({ attribute: !1 })
 ], ae.prototype, "settlements", 2);
-ge([
+_e([
   l({ attribute: !1 })
 ], ae.prototype, "members", 2);
-ge([
+_e([
   l({ type: String })
 ], ae.prototype, "meId", 2);
-ge([
+_e([
   l({ type: String })
 ], ae.prototype, "currency", 2);
-ge([
+_e([
   l({ type: String })
 ], ae.prototype, "language", 2);
-ge([
+_e([
   l({ type: String })
 ], ae.prototype, "heading", 2);
-ge([
+_e([
   l({ type: Boolean })
 ], ae.prototype, "linked", 2);
-ge([
+_e([
   l({ type: Boolean })
 ], ae.prototype, "addButton", 2);
-ae = ge([
+ae = _e([
   $("se-balance-card")
 ], ae);
-const Ui = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
-function Gi(e, t) {
-  const r = Ui.indexOf(t ?? "");
+const Li = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+function Hi(e, t) {
+  const r = Li.indexOf(t ?? "");
   if (r >= 0)
     return r;
   try {
@@ -6749,120 +6765,120 @@ function Gi(e, t) {
   }
   return 1;
 }
-function Bi(e, t) {
-  const [r, a] = e.split("-").map(Number), i = new Date(Date.UTC(r, a - 1, 1)).getUTCDay(), n = new Date(Date.UTC(r, a, 0)).getUTCDate(), s = Array((i - t + 7) % 7).fill(null);
-  for (let c = 1; c <= n; c++)
-    s.push(`${e}-${String(c).padStart(2, "0")}`);
-  for (; s.length % 7; )
-    s.push(null);
-  return s;
+function Ki(e, t) {
+  const [r, a] = e.split("-").map(Number), i = new Date(Date.UTC(r, a - 1, 1)).getUTCDay(), s = new Date(Date.UTC(r, a, 0)).getUTCDate(), n = Array((i - t + 7) % 7).fill(null);
+  for (let d = 1; d <= s; d++)
+    n.push(`${e}-${String(d).padStart(2, "0")}`);
+  for (; n.length % 7; )
+    n.push(null);
+  return n;
 }
-function Li(e, t) {
+function Fi(e, t) {
   const r = new Intl.DateTimeFormat(e, { weekday: "narrow", timeZone: "UTC" });
   return Array.from(
     { length: 7 },
     (a, i) => r.format(new Date(Date.UTC(2023, 0, 1 + (t + i) % 7)))
   );
 }
-function lr(e = /* @__PURE__ */ new Date()) {
+function pr(e = /* @__PURE__ */ new Date()) {
   return [
     String(e.getFullYear()).padStart(4, "0"),
     String(e.getMonth() + 1).padStart(2, "0"),
     String(e.getDate()).padStart(2, "0")
   ].join("-");
 }
-const ba = "shared_expenses.view";
-function Wi() {
+const $a = "shared_expenses.view";
+function Vi() {
   try {
-    return window.localStorage.getItem(ba) === "calendar" ? "calendar" : "list";
+    return window.localStorage.getItem($a) === "calendar" ? "calendar" : "list";
   } catch {
     return "list";
   }
 }
-function Hi(e) {
+function Zi(e) {
   try {
-    window.localStorage.setItem(ba, e);
+    window.localStorage.setItem($a, e);
   } catch {
   }
 }
-const Ki = 12;
-function Te(e, t) {
-  const [r, a] = e.split("-").map(Number), i = r * 12 + (a - 1) + t, n = Math.floor(i / 12);
-  return `${String(n).padStart(4, "0")}-${String(i - n * 12 + 1).padStart(2, "0")}`;
+const Ji = 12;
+function Re(e, t) {
+  const [r, a] = e.split("-").map(Number), i = r * 12 + (a - 1) + t, s = Math.floor(i / 12);
+  return `${String(s).padStart(4, "0")}-${String(i - s * 12 + 1).padStart(2, "0")}`;
 }
-function At(e) {
+function Ct(e) {
   const t = new Date(e);
   return `${String(t.getUTCFullYear()).padStart(4, "0")}-${String(t.getUTCMonth() + 1).padStart(2, "0")}`;
 }
-function Rr(e, t) {
-  const [r, a] = e.split("-").map(Number), [i, n] = t.split("-").map(Number);
-  return (i - r) * 12 + (n - a) + 1;
+function qr(e, t) {
+  const [r, a] = e.split("-").map(Number), [i, s] = t.split("-").map(Number);
+  return (i - r) * 12 + (s - a) + 1;
 }
-function Ft(e, t) {
+function Jt(e, t) {
   return e.find((r) => r.month === t)?.total ?? 0;
 }
-function Ir(e) {
+function Ur(e) {
   const t = e.at(-1);
   return t ? { kind: "month", month: t.month } : { kind: "all" };
 }
-function Mr(e, t, r, a) {
+function Gr(e, t, r, a) {
   if (e.kind === "month") {
-    const i = r[0]?.month, n = r.at(-1)?.month, s = Te(e.month, t);
-    return !i || !n || s < i || s > n ? null : { kind: "month", month: s };
+    const i = r[0]?.month, s = r.at(-1)?.month, n = Re(e.month, t);
+    return !i || !s || n < i || n > s ? null : { kind: "month", month: n };
   }
   if (e.kind === "year") {
-    const i = [...a].sort((s, c) => s - c), n = i[i.indexOf(e.year) + t];
-    return n === void 0 ? null : { kind: "year", year: n };
+    const i = [...a].sort((n, d) => n - d), s = i[i.indexOf(e.year) + t];
+    return s === void 0 ? null : { kind: "year", year: s };
   }
   return null;
 }
-function xt(e, t) {
+function zt(e, t) {
   return t.kind === "month" ? e === t.month : t.kind === "year" ? e.startsWith(`${String(t.year).padStart(4, "0")}-`) : !0;
 }
-function Fi(e, t) {
+function Qi(e, t) {
   const r = t[0]?.month, a = t.at(-1)?.month;
   if (e.kind === "month" || !r || !a)
     return 1;
   if (e.kind === "year") {
-    const i = String(e.year).padStart(4, "0"), n = `${i}-01` > r ? `${i}-01` : r, s = `${i}-12` < a ? `${i}-12` : a;
-    return Math.max(1, Rr(n, s));
+    const i = String(e.year).padStart(4, "0"), s = `${i}-01` > r ? `${i}-01` : r, n = `${i}-12` < a ? `${i}-12` : a;
+    return Math.max(1, qr(s, n));
   }
-  return Rr(r, a);
+  return qr(r, a);
 }
-function Vi(e, t) {
+function Yi(e, t) {
   return t <= 0 ? null : (e - t) / t;
 }
-function Zi(e, t, r = Ki) {
+function Xi(e, t, r = Ji) {
   const a = e[0]?.month, i = e.at(-1)?.month;
   if (!a || !i)
     return [];
-  let n = i;
-  if (t.kind === "month" && t.month < Te(i, -(r - 1)))
-    n = Te(t.month, r - 1);
+  let s = i;
+  if (t.kind === "month" && t.month < Re(i, -(r - 1)))
+    s = Re(t.month, r - 1);
   else if (t.kind === "year") {
     const p = `${String(t.year).padStart(4, "0")}-12`;
-    n = p < i ? p : i;
+    s = p < i ? p : i;
   }
-  const s = Te(n, -(r - 1)) > a ? Te(n, -(r - 1)) : a, c = [];
-  for (let p = s; p <= n; p = Te(p, 1))
-    c.push({ month: p, total: Ft(e, p) });
-  return c;
+  const n = Re(s, -(r - 1)) > a ? Re(s, -(r - 1)) : a, d = [];
+  for (let p = n; p <= s; p = Re(p, 1))
+    d.push({ month: p, total: Jt(e, p) });
+  return d;
 }
-function Ji(e) {
+function es(e) {
   return e.length === 0 ? 0 : Math.round(e.reduce((t, r) => t + r.total, 0) / e.length);
 }
-var Qi = Object.defineProperty, Yi = Object.getOwnPropertyDescriptor, _e = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Yi(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Qi(t, r, i), i;
+var ts = Object.defineProperty, rs = Object.getOwnPropertyDescriptor, fe = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? rs(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && ts(t, r, i), i;
 };
-const Nr = 3;
+const Br = 3;
 let ie = class extends w {
   constructor() {
     super(...arguments), this.language = "en", this.month = "", this.earliest = "", this.latest = "", this.today = "", this.selected = null, this.firstDay = 1, this.marks = /* @__PURE__ */ new Map(), this.spent = "";
   }
   render() {
-    const e = this.localize, t = Ie(this.month, this.language), r = this.month > this.earliest, a = this.month < this.latest;
+    const e = this.localize, t = qe(this.month, this.language), r = this.month > this.earliest, a = this.month < this.latest;
     return o`
       <div class="calendar">
         <div class="stepper">
@@ -6879,7 +6895,7 @@ let ie = class extends w {
             <div class="name">${t.charAt(0).toUpperCase() + t.slice(1)}</div>
             ${this.spent ? o`<div class="spent">
                   ${e("calendar_spent").replace("{amount}", this.spent)}
-                </div>` : d}
+                </div>` : c}
           </div>
           <button
             class="step"
@@ -6893,11 +6909,11 @@ let ie = class extends w {
         </div>
 
         <div class="week" aria-hidden="true">
-          ${Li(this.language, this.firstDay).map((i) => o`<span>${i}</span>`)}
+          ${Fi(this.language, this.firstDay).map((i) => o`<span>${i}</span>`)}
         </div>
 
         <div class="grid">
-          ${Bi(this.month, this.firstDay).map(
+          ${Ki(this.month, this.firstDay).map(
       (i) => i === null ? o`<span></span>` : this.renderDay(i)
     )}
         </div>
@@ -6920,21 +6936,21 @@ let ie = class extends w {
       <button
         class=${r.join(" ")}
         aria-pressed=${e === this.selected ? "true" : "false"}
-        aria-label=${ir(e, this.language, this.today)}
+        aria-label=${lr(e, this.language, this.today)}
         @click=${() => this.fire("day-picked", e)}
       >
         <span class="number">${Number(e.slice(8))}</span>
         <span class="marks" aria-hidden="true">
-          ${t.slice(0, Nr).map(
+          ${t.slice(0, Br).map(
       (a) => a.payment ? o`<span class="ring" style=${`border-color:${a.colour}`}></span>` : o`<span class="dot" style=${`background:${a.colour}`}></span>`
     )}
-          ${t.length > Nr ? o`<span class="more">+</span>` : d}
+          ${t.length > Br ? o`<span class="more">+</span>` : c}
         </span>
       </button>
     `;
   }
   step(e) {
-    this.fire("month-changed", Te(this.month, e));
+    this.fire("month-changed", Re(this.month, e));
   }
   fire(e, t) {
     this.dispatchEvent(
@@ -7128,45 +7144,45 @@ ie.styles = x`
       border-color: var(--secondary-text-color);
     }
   `;
-_e([
+fe([
   l({ attribute: !1 })
 ], ie.prototype, "localize", 2);
-_e([
+fe([
   l({ type: String })
 ], ie.prototype, "language", 2);
-_e([
+fe([
   l({ type: String })
 ], ie.prototype, "month", 2);
-_e([
+fe([
   l({ type: String })
 ], ie.prototype, "earliest", 2);
-_e([
+fe([
   l({ type: String })
 ], ie.prototype, "latest", 2);
-_e([
+fe([
   l({ type: String })
 ], ie.prototype, "today", 2);
-_e([
+fe([
   l({ type: String })
 ], ie.prototype, "selected", 2);
-_e([
+fe([
   l({ type: Number })
 ], ie.prototype, "firstDay", 2);
-_e([
+fe([
   l({ attribute: !1 })
 ], ie.prototype, "marks", 2);
-_e([
+fe([
   l({ type: String })
 ], ie.prototype, "spent", 2);
-ie = _e([
+ie = fe([
   $("se-calendar")
 ], ie);
-var Xi = Object.defineProperty, en = Object.getOwnPropertyDescriptor, Se = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? en(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Xi(t, r, i), i;
+var as = Object.defineProperty, is = Object.getOwnPropertyDescriptor, De = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? is(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && as(t, r, i), i;
 };
-const ot = "none", qr = [
+const dt = "none", Wr = [
   { key: "color_blue", value: "#3f7cac" },
   { key: "color_teal", value: "#3d7e7e" },
   { key: "color_green", value: "#4a7c59" },
@@ -7180,7 +7196,7 @@ const ot = "none", qr = [
   { key: "color_indigo", value: "#4a5f8a" },
   { key: "color_slate", value: "#5c6b8a" }
 ];
-let ue = class extends w {
+let pe = class extends w {
   constructor() {
     super(...arguments), this.label = "", this.value = null, this.fallback = "#5c6b8a", this.allowNone = !1, this.open = !1, this.query = "", this.toggle = () => {
       this.open = !this.open, this.query = "";
@@ -7209,7 +7225,7 @@ let ue = class extends w {
     e.has("open") && this.open && this.searchBox?.focus();
   }
   name(e) {
-    const t = qr.find(
+    const t = Wr.find(
       (r) => r.value.toLowerCase() === e.toLowerCase()
     );
     return t ? this.localize(t.key) : e;
@@ -7221,15 +7237,15 @@ let ue = class extends w {
    */
   choices() {
     const e = this.localize, t = this.query.trim().toLowerCase(), r = (i) => !t || i.toLowerCase().includes(t), a = [];
-    r(e("color_auto")) && a.push({ value: null, name: e("color_auto") }), this.allowNone && r(e("color_none")) && a.push({ value: ot, name: e("color_none") });
-    for (const i of qr)
+    r(e("color_auto")) && a.push({ value: null, name: e("color_auto") }), this.allowNone && r(e("color_none")) && a.push({ value: dt, name: e("color_none") });
+    for (const i of Wr)
       r(e(i.key)) && a.push({ value: i.value, name: e(i.key) });
     return a;
   }
   render() {
-    const e = this.localize, t = this.value === null ? e("color_auto") : this.value === ot ? e("color_none") : this.name(this.value), r = this.choices();
+    const e = this.localize, t = this.value === null ? e("color_auto") : this.value === dt ? e("color_none") : this.name(this.value), r = this.choices();
     return o`
-      ${this.label ? o`<label @click=${this.toggle}>${this.label}</label>` : d}
+      ${this.label ? o`<label @click=${this.toggle}>${this.label}</label>` : c}
 
       <button
         type="button"
@@ -7253,15 +7269,15 @@ let ue = class extends w {
               />
               <div class="list">
                 ${r.map((a) => this.renderItem(a.value, a.name))}
-                ${r.length === 0 ? o`<div class="none">${e("no_match")}</div>` : d}
+                ${r.length === 0 ? o`<div class="none">${e("no_match")}</div>` : c}
               </div>
             </div>
-          ` : d}
+          ` : c}
     `;
   }
   /** The swatch for a value: a colour, the fallback for auto, a bare ring for none. */
   dot(e) {
-    return e === ot ? o`<span class="dot bare" title=${this.localize("color_none")}></span>` : o`<span class="dot" style=${`background:${e ?? this.fallback}`}></span>`;
+    return e === dt ? o`<span class="dot bare" title=${this.localize("color_none")}></span>` : o`<span class="dot" style=${`background:${e ?? this.fallback}`}></span>`;
   }
   renderItem(e, t) {
     const r = e === this.value;
@@ -7273,7 +7289,7 @@ let ue = class extends w {
       >
         ${this.dot(e)}
         <span class="name">${t}</span>
-        ${r ? o`<span class="check">✓</span>` : d}
+        ${r ? o`<span class="check">✓</span>` : c}
       </button>
     `;
   }
@@ -7287,7 +7303,7 @@ let ue = class extends w {
     );
   }
 };
-ue.styles = [
+pe.styles = [
   j,
   x`
       :host {
@@ -7415,50 +7431,50 @@ ue.styles = [
       }
     `
 ];
-Se([
+De([
   l({ attribute: !1 })
-], ue.prototype, "localize", 2);
-Se([
+], pe.prototype, "localize", 2);
+De([
   l({ type: String })
-], ue.prototype, "label", 2);
-Se([
+], pe.prototype, "label", 2);
+De([
   l({ type: String })
-], ue.prototype, "value", 2);
-Se([
+], pe.prototype, "value", 2);
+De([
   l({ type: String })
-], ue.prototype, "fallback", 2);
-Se([
+], pe.prototype, "fallback", 2);
+De([
   l({ type: Boolean, attribute: "allow-none" })
-], ue.prototype, "allowNone", 2);
-Se([
+], pe.prototype, "allowNone", 2);
+De([
   u()
-], ue.prototype, "open", 2);
-Se([
+], pe.prototype, "open", 2);
+De([
   u()
-], ue.prototype, "query", 2);
-Se([
-  la(".search")
-], ue.prototype, "searchBox", 2);
-ue = Se([
+], pe.prototype, "query", 2);
+De([
+  or(".search")
+], pe.prototype, "searchBox", 2);
+pe = De([
   $("se-color-picker")
-], ue);
-var tn = Object.defineProperty, rn = Object.getOwnPropertyDescriptor, Ce = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? rn(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && tn(t, r, i), i;
+], pe);
+var ss = Object.defineProperty, ns = Object.getOwnPropertyDescriptor, Te = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? ns(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && ss(t, r, i), i;
 };
-const Ur = "/static/mdi/iconList.json", Bt = 48;
-let $t = null;
-function an() {
-  return $t === null && ($t = fetch(Ur).then((e) => {
+const Lr = "/static/mdi/iconList.json", Ht = 48;
+let At = null;
+function os() {
+  return At === null && (At = fetch(Lr).then((e) => {
     if (!e.ok)
-      throw new Error(`${e.status} on ${Ur}`);
+      throw new Error(`${e.status} on ${Lr}`);
     return e.json();
   }).catch((e) => {
-    throw $t = null, e;
-  })), $t;
+    throw At = null, e;
+  })), At;
 }
-let pe = class extends w {
+let he = class extends w {
   constructor() {
     super(...arguments), this.label = "", this.value = "", this.color = "#5c6b8a", this.icons = [], this.suggestions = [], this.open = !1, this.failed = !1, this.focused = !1, this.handleFocus = async () => {
       this.focused = !0, await this.ensureLoaded(), this.focused && (this.search(this.stripPrefix(this.value)), this.open = !0);
@@ -7473,7 +7489,7 @@ let pe = class extends w {
   }
   render() {
     return o`
-      ${this.label ? o`<label>${this.label}</label>` : d}
+      ${this.label ? o`<label>${this.label}</label>` : c}
 
       <div class="field">
         <se-icon
@@ -7489,17 +7505,17 @@ let pe = class extends w {
           @input=${this.handleInput}
           @blur=${this.handleBlur}
         />
-        ${this.value ? o`<button class="clear" @click=${this.clear} aria-label="×">×</button>` : d}
+        ${this.value ? o`<button class="clear" @click=${this.clear} aria-label="×">×</button>` : c}
       </div>
 
-      ${this.renderHint()} ${this.open ? this.renderGrid() : d}
+      ${this.renderHint()} ${this.open ? this.renderGrid() : c}
     `;
   }
   renderHint() {
     return this.failed ? o`<div class="hint">${this.localize("icon_list_failed")}</div>` : o`<div class="hint">${this.localize("icon_hint")}</div>`;
   }
   renderGrid() {
-    return this.suggestions.length === 0 ? d : o`
+    return this.suggestions.length === 0 ? c : o`
       <div class="grid">
         ${this.suggestions.map(
       (e) => o`
@@ -7545,7 +7561,7 @@ let pe = class extends w {
   async ensureLoaded() {
     if (!(this.icons.length > 0 || this.failed))
       try {
-        this.icons = await an();
+        this.icons = await os();
       } catch {
         this.failed = !0;
       }
@@ -7554,14 +7570,14 @@ let pe = class extends w {
   search(e) {
     const t = e.trim().toLowerCase();
     if (t === "") {
-      this.suggestions = this.icons.slice(0, Bt);
+      this.suggestions = this.icons.slice(0, Ht);
       return;
     }
     const r = [], a = [], i = [];
-    for (const n of this.icons)
-      if (n.name.startsWith(t) ? r.push(n) : n.name.includes(t) ? a.push(n) : n.keywords?.some((s) => s.includes(t)) && i.push(n), r.length >= Bt)
+    for (const s of this.icons)
+      if (s.name.startsWith(t) ? r.push(s) : s.name.includes(t) ? a.push(s) : s.keywords?.some((n) => n.includes(t)) && i.push(s), r.length >= Ht)
         break;
-    this.suggestions = [...r, ...a, ...i].slice(0, Bt);
+    this.suggestions = [...r, ...a, ...i].slice(0, Ht);
   }
   stripPrefix(e) {
     return e.startsWith("mdi:") ? e.slice(4) : e;
@@ -7576,7 +7592,7 @@ let pe = class extends w {
     );
   }
 };
-pe.styles = [
+he.styles = [
   j,
   x`
       :host {
@@ -7679,131 +7695,131 @@ pe.styles = [
       }
     `
 ];
-Ce([
+Te([
   l({ attribute: !1 })
-], pe.prototype, "localize", 2);
-Ce([
+], he.prototype, "localize", 2);
+Te([
   l({ type: String })
-], pe.prototype, "label", 2);
-Ce([
+], he.prototype, "label", 2);
+Te([
   l({ type: String })
-], pe.prototype, "value", 2);
-Ce([
+], he.prototype, "value", 2);
+Te([
   l({ type: String })
-], pe.prototype, "color", 2);
-Ce([
+], he.prototype, "color", 2);
+Te([
   u()
-], pe.prototype, "icons", 2);
-Ce([
+], he.prototype, "icons", 2);
+Te([
   u()
-], pe.prototype, "suggestions", 2);
-Ce([
+], he.prototype, "suggestions", 2);
+Te([
   u()
-], pe.prototype, "open", 2);
-Ce([
+], he.prototype, "open", 2);
+Te([
   u()
-], pe.prototype, "failed", 2);
-pe = Ce([
+], he.prototype, "failed", 2);
+he = Te([
   $("se-icon-picker")
-], pe);
-function dr(e) {
+], he);
+function hr(e) {
   const { amount: t, payerId: r, memberIds: a } = e;
   if (!Number.isInteger(t) || t === 0)
     return null;
   if (t < 0) {
-    const v = dr({ ...e, amount: -t });
+    const v = hr({ ...e, amount: -t });
     if (v === null)
       return null;
     const A = {};
-    for (const [Q, et] of Object.entries(v))
-      A[Q] = -et;
+    for (const [Y, at] of Object.entries(v))
+      A[Y] = -at;
     return A;
   }
   const i = [...new Set(a)];
   if (i.length === 0 || !i.includes(r))
     return null;
-  const n = e.rule ?? {}, s = nn(n, t);
-  if (s === null)
+  const s = e.rule ?? {}, n = ls(s, t);
+  if (n === null)
     return null;
-  const c = n.participants == null ? i : [...new Set(n.participants)];
-  if (c.some((v) => !i.includes(v)))
+  const d = s.participants == null ? i : [...new Set(s.participants)];
+  if (d.some((v) => !i.includes(v)))
     return null;
-  const p = c.length === 0 ? 0 : s, h = Vt(p, c), m = t - p;
+  const p = d.length === 0 ? 0 : n, h = Qt(p, d), m = t - p;
   if (m > 0) {
-    const v = sn(n.remainder, m, r, i);
+    const v = cs(s.remainder, m, r, i);
     if (v === null)
       return null;
-    for (const [A, Q] of Object.entries(v))
-      h[A] = (h[A] ?? 0) + Q;
+    for (const [A, Y] of Object.entries(v))
+      h[A] = (h[A] ?? 0) + Y;
   }
   const g = {};
   for (const [v, A] of Object.entries(h))
     A !== 0 && (g[v] = A);
   return Object.values(g).reduce((v, A) => v + A, 0) === t ? g : null;
 }
-function nn(e, t) {
+function ls(e, t) {
   return e.envelope == null ? t : e.envelope < 0 ? null : Math.min(e.envelope, t);
 }
-const Lt = 1e4;
-function sn(e, t, r, a) {
-  const i = e ?? {}, n = i.fixed ?? {}, s = i.percent ?? {};
-  for (const [E, O] of Object.entries(n))
-    if (!a.includes(E) || O < 0)
-      return null;
+const Kt = 1e4;
+function cs(e, t, r, a) {
+  const i = e ?? {}, s = i.fixed ?? {}, n = i.percent ?? {};
   for (const [E, O] of Object.entries(s))
     if (!a.includes(E) || O < 0)
       return null;
-  const c = i.members == null ? [r] : [...new Set(i.members)];
-  if (c.length === 0 || c.some((E) => !a.includes(E)))
+  for (const [E, O] of Object.entries(n))
+    if (!a.includes(E) || O < 0)
+      return null;
+  const d = i.members == null ? [r] : [...new Set(i.members)];
+  if (d.length === 0 || d.some((E) => !a.includes(E)))
     return null;
   const p = {}, h = {};
-  for (const [E, O] of Object.entries(n))
-    c.includes(E) && (p[E] = O);
   for (const [E, O] of Object.entries(s))
-    c.includes(E) && (h[E] = O);
+    d.includes(E) && (p[E] = O);
+  for (const [E, O] of Object.entries(n))
+    d.includes(E) && (h[E] = O);
   if (Object.keys(p).some((E) => E in h))
     return null;
   const m = Object.values(h).reduce((E, O) => E + O, 0);
-  if (m > Lt)
+  if (m > Kt)
     return null;
   const g = {};
   for (const [E, O] of Object.entries(h))
-    g[E] = Math.floor(t * O / Lt);
+    g[E] = Math.floor(t * O / Kt);
   const v = Object.values(p).reduce((E, O) => E + O, 0) + Object.values(g).reduce((E, O) => E + O, 0);
   if (v > t)
     return null;
-  const A = { ...p, ...g }, Q = c.filter(
+  const A = { ...p, ...g }, Y = d.filter(
     (E) => !(E in p) && !(E in h)
-  ), et = t - v;
-  if (Q.length > 0) {
-    for (const [E, O] of Object.entries(Vt(et, Q)))
+  ), at = t - v;
+  if (Y.length > 0) {
+    for (const [E, O] of Object.entries(Qt(at, Y)))
       A[E] = (A[E] ?? 0) + O;
     return A;
   }
-  if (et === 0)
+  if (at === 0)
     return A;
-  if (m === Lt && Object.keys(h).length > 0) {
+  if (m === Kt && Object.keys(h).length > 0) {
     for (const [E, O] of Object.entries(
-      Vt(et, Object.keys(g))
+      Qt(at, Object.keys(g))
     ))
       A[E] = (A[E] ?? 0) + O;
     return A;
   }
   return null;
 }
-function Vt(e, t) {
+function Qt(e, t) {
   if (e <= 0 || t.length === 0)
     return {};
-  const r = t.length, a = Math.floor(e / r), i = e % r, n = {};
-  for (const c of t)
-    n[c] = a;
-  const s = a % r;
-  for (let c = 0; c < i; c += 1)
-    n[t[(s + c) % r]] += 1;
-  return n;
+  const r = t.length, a = Math.floor(e / r), i = e % r, s = {};
+  for (const d of t)
+    s[d] = a;
+  const n = a % r;
+  for (let d = 0; d < i; d += 1)
+    s[t[(n + d) % r]] += 1;
+  return s;
 }
-const Gr = 1e4;
-function cr(e) {
+const Hr = 1e4;
+function mr(e) {
   if (e === null)
     return "default";
   const t = Object.keys(e.remainder?.percent ?? {}), r = Object.keys(e.remainder?.fixed ?? {});
@@ -7816,7 +7832,7 @@ function cr(e) {
   const a = e.remainder?.members ?? [], i = Object.keys(e.remainder?.fixed ?? {});
   return e.envelope == null && i.length === 0 ? "equal" : a.length <= 1 && i.length === 0 ? "partial" : "custom";
 }
-function on(e, t) {
+function ds(e, t) {
   if (e === "default")
     return null;
   if (e === "equal")
@@ -7828,21 +7844,21 @@ function on(e, t) {
   if (e === "exact")
     return {
       envelope: 0,
-      remainder: t.unit === "percent" ? { members: [...t.participants], percent: Lr(t) } : { members: [...t.participants], fixed: Br(t) }
+      remainder: t.unit === "percent" ? { members: [...t.participants], percent: Fr(t) } : { members: [...t.participants], fixed: Kr(t) }
     };
-  const r = t.envelopeInput.trim() === "" ? null : Oe(t.envelopeInput.trim()), a = t.participants.size === t.memberIds.length ? null : [...t.participants];
+  const r = t.envelopeInput.trim() === "" ? null : Ie(t.envelopeInput.trim()), a = t.participants.size === t.memberIds.length ? null : [...t.participants];
   return e === "custom" ? {
     envelope: r,
     participants: a,
     remainder: {
       // Nobody ticked: whoever paid takes it, which the model says with null.
       members: t.takers.size === 0 ? null : [...t.takers],
-      fixed: Br(t, t.takers),
+      fixed: Kr(t, t.takers),
       // Written back untouched. The panel offers no way to type a share here
       // — the `percent` mode is where that lives — but a rule that arrived
       // with some keeps them: dropping what an editor cannot show is how a
       // save quietly rewrites what people owe.
-      percent: Lr(t, t.takers)
+      percent: Fr(t, t.takers)
     }
   } : {
     envelope: r,
@@ -7851,83 +7867,83 @@ function on(e, t) {
     remainder: { members: t.restTo ? [t.restTo] : null, fixed: {} }
   };
 }
-function ln(e, t, r) {
-  const a = cr(e), i = new Set(t), n = (e?.remainder?.members ?? (r ? [r] : [])).filter(
-    (c) => i.has(c)
+function us(e, t, r) {
+  const a = mr(e), i = new Set(t), s = (e?.remainder?.members ?? (r ? [r] : [])).filter(
+    (d) => i.has(d)
   );
   return {
-    participants: a === "exact" ? new Set(n) : new Set(
-      (e?.participants ?? t).filter((c) => i.has(c))
+    participants: a === "exact" ? new Set(s) : new Set(
+      (e?.participants ?? t).filter((d) => i.has(d))
     ),
-    takers: new Set(n),
-    envelopeInput: e?.envelope != null ? Wr(e.envelope) : "",
+    takers: new Set(s),
+    envelopeInput: e?.envelope != null ? Vr(e.envelope) : "",
     amounts: Object.fromEntries(
-      Object.entries(e?.remainder?.fixed ?? {}).map(([c, p]) => [
-        c,
-        Wr(p)
+      Object.entries(e?.remainder?.fixed ?? {}).map(([d, p]) => [
+        d,
+        Vr(p)
       ])
     ),
     percents: Object.fromEntries(
-      Object.entries(e?.remainder?.percent ?? {}).map(([c, p]) => [
-        c,
-        dn(p)
+      Object.entries(e?.remainder?.percent ?? {}).map(([d, p]) => [
+        d,
+        ps(p)
       ])
     ),
     // One taker is a person to name. Several is a shape this editor has no room
     // for, so the rest falls back to whoever paid — as `partial` reads it.
-    restTo: a === "partial" && n.length === 1 ? n[0] : r ?? "",
+    restTo: a === "partial" && s.length === 1 ? s[0] : r ?? "",
     // Whichever the rule was written in. A rule with neither is an equal split
     // dressed as `exact`, and money is the one to offer first.
     unit: Object.keys(e?.remainder?.percent ?? {}).length > 0 ? "percent" : "money",
     memberIds: t
   };
 }
-function Br(e, t = e.participants) {
+function Kr(e, t = e.participants) {
   const r = {};
   for (const [a, i] of Object.entries(e.amounts)) {
     if (!t.has(a) || i.trim() === "")
       continue;
-    const n = Oe(i);
-    n !== null && (r[a] = n);
+    const s = Ie(i);
+    s !== null && (r[a] = s);
   }
   return r;
 }
-function Lr(e, t = e.participants) {
+function Fr(e, t = e.participants) {
   const r = {};
   for (const [a, i] of Object.entries(e.percents)) {
     if (!t.has(a) || i.trim() === "")
       continue;
-    const n = va(i);
-    n !== null && (r[a] = n);
+    const s = ka(i);
+    s !== null && (r[a] = s);
   }
   return r;
 }
-function va(e) {
+function ka(e) {
   const t = e.trim().replace(",", ".");
   if (t === "")
     return null;
   const r = Number(t);
   return Number.isFinite(r) ? Math.round(r * 100) : null;
 }
-function dn(e) {
+function ps(e) {
   return e % 100 === 0 ? String(e / 100) : (e / 100).toFixed(2);
 }
-function Wr(e) {
+function Vr(e) {
   return (e / 100).toFixed(2);
 }
-var cn = Object.defineProperty, un = Object.getOwnPropertyDescriptor, G = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? un(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && cn(t, r, i), i;
+var hs = Object.defineProperty, ms = Object.getOwnPropertyDescriptor, G = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? ms(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && hs(t, r, i), i;
 };
-const pn = 8542, Hr = ["equal", "exact", "partial", "custom"];
+const gs = 8542, Zr = ["equal", "exact", "partial", "custom"];
 let P = class extends w {
   constructor() {
     super(...arguments), this.members = [], this.rule = null, this.currency = "EUR", this.language = "en", this.amount = null, this.payerId = null, this.mode = "equal", this.participants = /* @__PURE__ */ new Set(), this.envelopeInput = "", this.amounts = {}, this.percents = {}, this.unit = "money", this.restTo = "", this.takers = /* @__PURE__ */ new Set();
   }
   connectedCallback() {
-    super.connectedCallback(), this.mode = cr(this.rule);
-    const e = ln(
+    super.connectedCallback(), this.mode = mr(this.rule);
+    const e = us(
       this.rule,
       this.members.map((t) => t.id),
       this.payerId
@@ -7951,7 +7967,7 @@ let P = class extends w {
   }
   /** What the panel works on: the real expense, or a sample to stand for one. */
   get previewAmount() {
-    return this.amount != null && this.amount > 0 ? this.amount : pn;
+    return this.amount != null && this.amount > 0 ? this.amount : gs;
   }
   renderPanel() {
     const e = this.localize, t = this.shares();
@@ -7967,18 +7983,18 @@ let P = class extends w {
           @value-changed=${(r) => this.pick(r.detail.value)}
         ></se-select>
 
-        ${this.mode === "default" ? this.renderDefault() : d}
-        ${this.mode === "equal" ? this.renderEqual(t) : d}
-        ${this.mode === "exact" ? this.renderExact(t) : d}
-        ${this.mode === "partial" ? this.renderPartial(t) : d}
-        ${this.mode === "custom" ? this.renderCustom(t) : d}
-        ${t === null ? o`<div class="warn">${e("rule_invalid")}</div>` : d}
+        ${this.mode === "default" ? this.renderDefault() : c}
+        ${this.mode === "equal" ? this.renderEqual(t) : c}
+        ${this.mode === "exact" ? this.renderExact(t) : c}
+        ${this.mode === "partial" ? this.renderPartial(t) : c}
+        ${this.mode === "custom" ? this.renderCustom(t) : c}
+        ${t === null ? o`<div class="warn">${e("rule_invalid")}</div>` : c}
       </div>
     `;
   }
   /** What can be picked here, and what this rule already happens to be. */
   offered() {
-    const e = this.inherits ? ["default", ...Hr] : [...Hr];
+    const e = this.inherits ? ["default", ...Zr] : [...Zr];
     return e.includes(this.mode) ? e : [...e, this.mode];
   }
   /** Nothing to fill in: the rule is somebody else's. */
@@ -8066,7 +8082,7 @@ let P = class extends w {
               />
               ${this.renderAvatar(i)}
               <span class="name">${i.name}</span>
-              ${r ? o`<span class="share">${this.shareOf(e, i.id)}</span>` : d}
+              ${r ? o`<span class="share">${this.shareOf(e, i.id)}</span>` : c}
               <!--
                 In money, an empty field says in grey what it would come to:
                 that is what a placeholder is for, and it answers the only
@@ -8079,7 +8095,7 @@ let P = class extends w {
                 .disabled=${!this.participants.has(i.id)}
                 decimal
                 placeholder=${r ? "—" : this.shareOf(e, i.id) || this.localize("split_the_rest_short")}
-                @value-changed=${(n) => r ? this.setPercent(i.id, n.detail.value) : this.setAmount(i.id, n.detail.value)}
+                @value-changed=${(s) => r ? this.setPercent(i.id, s.detail.value) : this.setAmount(i.id, s.detail.value)}
               ></se-field>
             </div>
           `
@@ -8088,12 +8104,12 @@ let P = class extends w {
         ${r ? o`
               <div class="total">
                 <span class="muted">${t("split_percent_total")}</span>
-                <strong class=${a > Gr ? "negative" : ""}>
+                <strong class=${a > Hr ? "negative" : ""}>
                   ${(a / 100).toFixed(a % 100 === 0 ? 0 : 2)} %
                 </strong>
               </div>
-              ${a > Gr ? o`<div class="warn">${t("split_percent_over")}</div>` : d}
-            ` : d}
+              ${a > Hr ? o`<div class="warn">${t("split_percent_over")}</div>` : c}
+            ` : c}
       </div>
     `;
   }
@@ -8110,7 +8126,7 @@ let P = class extends w {
   percentTotal() {
     let e = 0;
     for (const [t, r] of Object.entries(this.percents))
-      this.participants.has(t) && (e += va(r) ?? 0);
+      this.participants.has(t) && (e += ka(r) ?? 0);
     return e;
   }
   setPercent(e, t) {
@@ -8118,7 +8134,7 @@ let P = class extends w {
   }
   /** An amount shared between some; whatever is left goes to one person. */
   renderPartial(e) {
-    const t = this.localize, r = Oe(this.envelopeInput), a = r === null || this.participants.size === 0 ? 0 : Math.min(r, this.previewAmount), i = r === null ? null : this.previewAmount - a;
+    const t = this.localize, r = Ie(this.envelopeInput), a = r === null || this.participants.size === 0 ? 0 : Math.min(r, this.previewAmount), i = r === null ? null : this.previewAmount - a;
     return o`
       <div>
         <div class="muted example">${t("split_partial_example")}</div>
@@ -8127,24 +8143,24 @@ let P = class extends w {
           .value=${this.envelopeInput}
           .suffix=${this.currency}
           decimal
-          placeholder=${bt(5, 2, this.language)}
-          @value-changed=${(n) => this.setEnvelope(n.detail.value)}
+          placeholder=${xt(5, 2, this.language)}
+          @value-changed=${(s) => this.setEnvelope(s.detail.value)}
         ></se-field>
 
         <div class="muted" style="margin-top:10px">
           ${t("split_shared_between")}
         </div>
         ${this.members.map(
-      (n) => o`
+      (s) => o`
             <div class="member-row">
               <input
                 type="checkbox"
-                .checked=${this.participants.has(n.id)}
-                @change=${() => this.toggleParticipant(n.id)}
+                .checked=${this.participants.has(s.id)}
+                @change=${() => this.toggleParticipant(s.id)}
               />
-              ${this.renderAvatar(n)}
-              <span class="name">${n.name}</span>
-              <span class="share">${this.shareOf(e, n.id)}</span>
+              ${this.renderAvatar(s)}
+              <span class="name">${s.name}</span>
+              <span class="share">${this.shareOf(e, s.id)}</span>
             </div>
           `
     )}
@@ -8153,7 +8169,7 @@ let P = class extends w {
       <div class="rest">
         <span>
           ${t("split_rest_for")}
-          ${i === null ? d : o`<span class="figure">(${this.money(i)})</span>`}
+          ${i === null ? c : o`<span class="figure">(${this.money(i)})</span>`}
         </span>
         <!--
           "Whoever paid" only where nobody has yet. On an expense the payer is
@@ -8164,8 +8180,8 @@ let P = class extends w {
         <se-select
           .value=${this.restTo || this.payerId || ""}
           .placeholder=${this.payerId ? void 0 : t("split_rest_payer")}
-          .options=${this.members.map((n) => ({ value: n.id, label: n.name }))}
-          @value-changed=${(n) => this.setRestTo(n.detail.value)}
+          .options=${this.members.map((s) => ({ value: s.id, label: s.name }))}
+          @value-changed=${(s) => this.setRestTo(s.detail.value)}
         ></se-select>
       </div>
     `;
@@ -8267,7 +8283,7 @@ let P = class extends w {
    */
   shares(e = this.previewAmount) {
     const t = this.members.find((r) => r.id === this.payerId) ?? this.members[0];
-    return t ? dr({
+    return t ? hr({
       amount: e,
       payerId: t.id,
       memberIds: this.members.map((r) => r.id),
@@ -8314,8 +8330,8 @@ let P = class extends w {
       if (t.delete(e), this.mode === "exact") {
         const { [e]: r, ...a } = this.amounts;
         this.amounts = a;
-        const { [e]: i, ...n } = this.percents;
-        this.percents = n;
+        const { [e]: i, ...s } = this.percents;
+        this.percents = s;
       }
     } else
       t.add(e);
@@ -8343,7 +8359,7 @@ let P = class extends w {
     );
   }
   build() {
-    return on(this.mode, {
+    return ds(this.mode, {
       participants: this.participants,
       envelopeInput: this.envelopeInput,
       amounts: this.amounts,
@@ -8525,10 +8541,10 @@ G([
 P = G([
   $("se-split-rule-editor")
 ], P);
-var hn = Object.defineProperty, mn = Object.getOwnPropertyDescriptor, H = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? mn(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && hn(t, r, i), i;
+var _s = Object.defineProperty, fs = Object.getOwnPropertyDescriptor, H = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? fs(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && _s(t, r, i), i;
 };
 let I = class extends w {
   constructor() {
@@ -8581,7 +8597,7 @@ let I = class extends w {
         @dialog-closed=${this.cancel}
       >
         <div class="stack">
-          ${this.error ? o`<div class="error">${this.error}</div>` : d}
+          ${this.error ? o`<div class="error">${this.error}</div>` : c}
 
           <se-field
             .label=${e("category_name")}
@@ -8617,7 +8633,7 @@ let I = class extends w {
                   <span>${e("default_category")}</span>
                 </label>
                 <div class="muted hint">${e("default_category_hint")}</div>
-              </div>` : d}
+              </div>` : c}
 
           <div>
             <label class="muted">${e("default_split")}</label>
@@ -8661,7 +8677,7 @@ let I = class extends w {
    */
   autoColor() {
     const e = { id: this.category?.id ?? this.name, color: null }, t = this.categories.filter((r) => r.id !== e.id);
-    return vt(e, [...t, e]);
+    return $t(e, [...t, e]);
   }
   /**
    * Say whether this is the group's default, if that changed.
@@ -8725,13 +8741,13 @@ H([
 I = H([
   $("se-category-dialog")
 ], I);
-var gn = Object.defineProperty, _n = Object.getOwnPropertyDescriptor, be = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? _n(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && gn(t, r, i), i;
+var ys = Object.defineProperty, bs = Object.getOwnPropertyDescriptor, we = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? bs(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && ys(t, r, i), i;
 };
-const fn = { envelope: null, participants: null, remainder: {} };
-let se = class extends w {
+const vs = { envelope: null, participants: null, remainder: {} };
+let le = class extends w {
   constructor() {
     super(...arguments), this.members = [], this.language = "en", this.rule = null, this.isDefault = !1, this.wasDefault = !1, this.busy = !1, this.cancel = () => {
       this.dispatchEvent(new CustomEvent("dialog-cancelled", { bubbles: !0, composed: !0 }));
@@ -8764,7 +8780,7 @@ let se = class extends w {
         @dialog-closed=${this.cancel}
       >
         <div class="stack">
-          ${this.error ? o`<div class="error">${this.error}</div>` : d}
+          ${this.error ? o`<div class="error">${this.error}</div>` : c}
 
           <div>
             <label class="switch">
@@ -8784,7 +8800,7 @@ let se = class extends w {
           <se-split-rule-editor
             .localize=${this.localize}
             .members=${this.members}
-            .rule=${this.group.split_rule ?? fn}
+            .rule=${this.group.split_rule ?? vs}
             .currency=${this.group.currency}
             .language=${this.language}
             @rule-changed=${(t) => this.rule = t.detail.rule}
@@ -8801,7 +8817,7 @@ let se = class extends w {
     `;
   }
 };
-se.styles = [
+le.styles = [
   j,
   x`
       .switch {
@@ -8822,54 +8838,54 @@ se.styles = [
       }
     `
 ];
-be([
+we([
   l({ attribute: !1 })
-], se.prototype, "api", 2);
-be([
+], le.prototype, "api", 2);
+we([
   l({ attribute: !1 })
-], se.prototype, "localize", 2);
-be([
+], le.prototype, "localize", 2);
+we([
   l({ attribute: !1 })
-], se.prototype, "group", 2);
-be([
+], le.prototype, "group", 2);
+we([
   l({ attribute: !1 })
-], se.prototype, "members", 2);
-be([
+], le.prototype, "members", 2);
+we([
   l({ type: String })
-], se.prototype, "language", 2);
-be([
+], le.prototype, "language", 2);
+we([
   u()
-], se.prototype, "rule", 2);
-be([
+], le.prototype, "rule", 2);
+we([
   u()
-], se.prototype, "isDefault", 2);
-be([
+], le.prototype, "isDefault", 2);
+we([
   u()
-], se.prototype, "busy", 2);
-be([
+], le.prototype, "busy", 2);
+we([
   u()
-], se.prototype, "error", 2);
-se = be([
+], le.prototype, "error", 2);
+le = we([
   $("se-group-rule-dialog")
-], se);
-function Zt(e, t, r, a) {
+], le);
+function Yt(e, t, r, a) {
   if (e === null)
     return t("split_equal");
-  const i = cr(e);
+  const i = mr(e);
   if (i === "equal") {
-    const n = e.participants?.length;
-    return n ? `${t("split_equal")} · ${n}` : t("split_equal");
+    const s = e.participants?.length;
+    return s ? `${t("split_equal")} · ${s}` : t("split_equal");
   }
-  return i === "exact" ? Object.keys(e.remainder?.percent ?? {}).length > 0 ? yn(e, t) : t("split_exact") : i === "partial" ? e.envelope == null ? t("split_partial") : `${z(e.envelope, r, a)} ${t("split_shared_lower")}` : t("split_custom");
+  return i === "exact" ? Object.keys(e.remainder?.percent ?? {}).length > 0 ? ws(e, t) : t("split_exact") : i === "partial" ? e.envelope == null ? t("split_partial") : `${z(e.envelope, r, a)} ${t("split_shared_lower")}` : t("split_custom");
 }
-function yn(e, t) {
+function ws(e, t) {
   const r = Object.values(e.remainder?.percent ?? {});
   return r.length === 0 ? t("split_percent") : r.map((a) => a % 100 === 0 ? String(a / 100) : (a / 100).toFixed(2)).join(" / ").concat(" %");
 }
-var bn = Object.defineProperty, vn = Object.getOwnPropertyDescriptor, V = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? vn(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && bn(t, r, i), i;
+var xs = Object.defineProperty, $s = Object.getOwnPropertyDescriptor, Z = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? $s(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && xs(t, r, i), i;
 };
 let N = class extends w {
   constructor() {
@@ -8931,10 +8947,10 @@ let N = class extends w {
       >
         ${this.loading ? o`<div class="empty">${e("loading")}</div>` : o`
               <div>
-                ${this.error ? o`<div class="error">${this.error}</div>` : d}
+                ${this.error ? o`<div class="error">${this.error}</div>` : c}
                 ${this.renderNoCategory()}
                 ${this.categories.map((t) => this.renderRow(t))}
-                ${this.categories.length === 0 ? o`<div class="empty">${e("no_categories")}</div>` : d}
+                ${this.categories.length === 0 ? o`<div class="empty">${e("no_categories")}</div>` : c}
               </div>
             `}
 
@@ -8953,13 +8969,13 @@ let N = class extends w {
         <se-icon
           .icon=${e.icon}
           .fallback=${e.name.charAt(0).toUpperCase()}
-          .color=${vt(e, this.categories)}
+          .color=${$t(e, this.categories)}
           .size=${34}
         ></se-icon>
         <div class="info">
           <div class="name">
             ${e.name}
-            ${this.shown.default_category_id === e.id ? o`<span class="tag">${this.localize("default_category_tag")}</span>` : d}
+            ${this.shown.default_category_id === e.id ? o`<span class="tag">${this.localize("default_category_tag")}</span>` : c}
           </div>
           <div class="muted">${this.describe(e)}</div>
         </div>
@@ -8989,10 +9005,10 @@ let N = class extends w {
       <div class="info">
         <div class="name">
           ${this.localize("no_category")}
-          ${this.shown.default_category_id === null ? o`<span class="tag">${this.localize("default_category_tag")}</span>` : d}
+          ${this.shown.default_category_id === null ? o`<span class="tag">${this.localize("default_category_tag")}</span>` : c}
         </div>
         <div class="muted">
-          ${Zt(
+          ${Yt(
       this.shown.split_rule,
       this.localize,
       this.shown.currency,
@@ -9000,7 +9016,7 @@ let N = class extends w {
     )}
         </div>
       </div>
-      ${this.mayManageGroup ? o`<span class="chevron">›</span>` : d}
+      ${this.mayManageGroup ? o`<span class="chevron">›</span>` : c}
     `;
     return this.mayManageGroup ? o`<button class="row" @click=${() => this.editingGroupRule = !0}>
           ${e}
@@ -9014,7 +9030,7 @@ let N = class extends w {
    * there was a guess, and a wrong one the moment the group rule was not that.
    */
   describe(e) {
-    return e.split_rule === null ? this.localize("rule_from_group") : Zt(
+    return e.split_rule === null ? this.localize("rule_from_group") : Yt(
       e.split_rule,
       this.localize,
       this.shown.currency,
@@ -9036,7 +9052,7 @@ let N = class extends w {
         this.api.getGroup(this.group.id),
         this.api.listCategories(this.group.id)
       ]);
-      this.current = e, this.categories = ha(t, this.language);
+      this.current = e, this.categories = fa(t, this.language);
     } catch (e) {
       this.error = C(e, this.localize);
     } finally {
@@ -9091,64 +9107,427 @@ N.styles = [
       }
     `
 ];
-V([
+Z([
   l({ attribute: !1 })
 ], N.prototype, "api", 2);
-V([
+Z([
   l({ attribute: !1 })
 ], N.prototype, "localize", 2);
-V([
+Z([
   l({ attribute: !1 })
 ], N.prototype, "group", 2);
-V([
+Z([
   l({ type: Boolean })
 ], N.prototype, "mayManageGroup", 2);
-V([
+Z([
   l({ attribute: !1 })
 ], N.prototype, "members", 2);
-V([
+Z([
   l({ type: String })
 ], N.prototype, "language", 2);
-V([
+Z([
   u()
 ], N.prototype, "categories", 2);
-V([
+Z([
   u()
 ], N.prototype, "current", 2);
-V([
+Z([
   u()
 ], N.prototype, "editing", 2);
-V([
+Z([
   u()
 ], N.prototype, "creating", 2);
-V([
+Z([
   u()
 ], N.prototype, "editingGroupRule", 2);
-V([
+Z([
   u()
 ], N.prototype, "loading", 2);
-V([
+Z([
   u()
 ], N.prototype, "error", 2);
-V([
+Z([
   u()
 ], N.prototype, "dirty", 2);
-N = V([
+N = Z([
   $("se-categories-dialog")
 ], N);
-var wn = Object.defineProperty, xn = Object.getOwnPropertyDescriptor, de = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? xn(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && wn(t, r, i), i;
+const ks = 2;
+function Se(e) {
+  return e.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+function zs(e, t, r = 3) {
+  const a = Se(t);
+  if (a.length < ks)
+    return [];
+  const i = /* @__PURE__ */ new Map();
+  for (const s of e) {
+    if (s.amount < 0)
+      continue;
+    const n = Se(s.title), d = i.get(n) ?? { spellings: /* @__PURE__ */ new Map(), count: 0, latest: s }, p = s.title.trim().replace(/\s+/g, " ");
+    d.spellings.set(p, (d.spellings.get(p) ?? 0) + 1), d.count += 1, s.expense_date > d.latest.expense_date && (d.latest = s), i.set(n, d);
+  }
+  return i.has(a) ? [] : [...i.entries()].filter(([s]) => s.includes(a)).sort(
+    ([s, n], [d, p]) => Number(d.startsWith(a)) - Number(s.startsWith(a)) || p.count - n.count || p.latest.expense_date.localeCompare(n.latest.expense_date)
+  ).slice(0, r).map(([, s]) => ({
+    title: [...s.spellings.entries()].sort((n, d) => d[1] - n[1])[0][0],
+    count: s.count,
+    categoryId: s.latest.category_id ?? null
+  }));
+}
+function As(e, t) {
+  const r = [...e].map((s) => Se(s) || s).join(""), a = Se(t), i = r.toLowerCase().indexOf(a);
+  return i < 0 || r.length !== e.length ? [e, "", ""] : [e.slice(0, i), e.slice(i, i + a.length), e.slice(i + a.length)];
+}
+var Es = Object.defineProperty, Ss = Object.getOwnPropertyDescriptor, ye = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Ss(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Es(t, r, i), i;
 };
-let Y = class extends w {
+let se = class extends w {
   constructor() {
-    super(...arguments), this.categories = [], this.members = [], this.editable = [], this.language = "en", this.keep = /* @__PURE__ */ new Map(), this.close = () => {
+    super(...arguments), this.label = "", this.value = "", this.placeholder = "", this.required = !1, this.expenses = [], this.categories = [], this.offering = !0, this.naming = !1, this.typed = (e) => {
+      e.stopPropagation(), this.value = e.detail.value, this.naming = !0, this.announce();
+    }, this.takeFirstName = (e) => {
+      const t = this.names()[0];
+      e.key === "Enter" && t && (e.preventDefault(), this.takeName(t));
+    };
+  }
+  /** Put the caret in the title. */
+  async focus() {
+    await this.updateComplete, await this.field?.updateComplete, this.field?.shadowRoot?.querySelector("input")?.focus();
+  }
+  render() {
+    return o`
+      <div
+        @focusin=${() => this.naming = !0}
+        @focusout=${() => this.naming = !1}
+        @keydown=${this.takeFirstName}
+      >
+        <se-field
+          .label=${this.label}
+          .value=${this.value}
+          ?required=${this.required}
+          placeholder=${this.placeholder}
+          @value-changed=${this.typed}
+        ></se-field>
+        ${this.renderNames()}
+      </div>
+    `;
+  }
+  names() {
+    return !this.naming || !this.offering ? [] : zs(this.expenses, this.value);
+  }
+  renderNames() {
+    const e = this.names();
+    if (e.length === 0)
+      return c;
+    const t = this.localize;
+    return o`
+      <div class="names" @pointerdown=${(r) => r.preventDefault()}>
+        ${e.map((r) => {
+      const [a, i, s] = As(r.title, this.value), n = this.categories.find((p) => p.id === r.categoryId), d = r.count === 1 ? t("used_once") : t("used_times").replace("{n}", String(r.count));
+      return o`
+            <button type="button" class="name" @click=${() => this.takeName(r)}>
+              ${a}<b>${i}</b>${s}
+              <span class="muted">${n ? `${n.name} · ${d}` : d}</span>
+            </button>
+          `;
+    })}
+      </div>
+    `;
+  }
+  takeName(e) {
+    this.value = e.title, this.naming = !1, this.announce(), this.dispatchEvent(
+      new CustomEvent("name-picked", { detail: { suggestion: e }, bubbles: !0, composed: !0 })
+    );
+  }
+  announce() {
+    this.dispatchEvent(
+      new CustomEvent("value-changed", {
+        detail: { value: this.value },
+        bubbles: !0,
+        composed: !0
+      })
+    );
+  }
+};
+se.styles = [
+  j,
+  x`
+      :host {
+        display: block;
+        position: relative;
+      }
+
+      .names {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+        border-radius: 12px;
+        overflow: hidden;
+        background: color-mix(
+          in srgb,
+          var(--primary-text-color) 7%,
+          var(--card-background-color, #fff)
+        );
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      }
+
+      .name {
+        min-height: 48px;
+        padding: 6px 14px;
+        border: none;
+        background: none;
+        color: var(--primary-text-color);
+        font-family: inherit;
+        font-size: 15px;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .name + .name {
+        border-top: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+      }
+
+      /* The first is what Enter takes. */
+      .name:first-child,
+      .name:hover {
+        background: rgba(127, 127, 127, 0.1);
+      }
+
+      .name b {
+        font-weight: 700;
+      }
+
+      .name .muted {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+      }
+    `
+];
+ye([
+  l({ attribute: !1 })
+], se.prototype, "localize", 2);
+ye([
+  l({ type: String })
+], se.prototype, "label", 2);
+ye([
+  l({ type: String })
+], se.prototype, "value", 2);
+ye([
+  l({ type: String })
+], se.prototype, "placeholder", 2);
+ye([
+  l({ type: Boolean })
+], se.prototype, "required", 2);
+ye([
+  l({ attribute: !1 })
+], se.prototype, "expenses", 2);
+ye([
+  l({ attribute: !1 })
+], se.prototype, "categories", 2);
+ye([
+  l({ type: Boolean })
+], se.prototype, "offering", 2);
+ye([
+  u()
+], se.prototype, "naming", 2);
+ye([
+  or("se-field")
+], se.prototype, "field", 2);
+se = ye([
+  $("se-title-field")
+], se);
+const Jr = 5, za = 3, Cs = 0.75;
+function js(e, t) {
+  return `${e}|${t}`;
+}
+function Ds(e) {
+  return e.amounts.length + e.names.length + e.duplicates.length + e.categories.length;
+}
+function Ts(e, t) {
+  const r = e.filter((i) => i.amount > 0), a = (i) => i.filter((s) => !t.has(js(s.kind, s.key)));
+  return {
+    amounts: a(Rs(r)),
+    names: a(Ns(r)),
+    duplicates: a(Us(r)),
+    categories: a(Gs(r))
+  };
+}
+function Gt(e, t) {
+  return t.expense_date.localeCompare(e.expense_date) || t.created_at.localeCompare(e.created_at);
+}
+function Aa(e) {
+  const t = /* @__PURE__ */ new Map();
+  for (const r of e) {
+    const a = Se(r.title);
+    t.set(a, [...t.get(a) ?? [], r]);
+  }
+  return t;
+}
+function Os(e) {
+  const t = [...e].sort((a, i) => a - i), r = Math.floor(t.length / 2);
+  return t.length % 2 ? t[r] : Math.round((t[r - 1] + t[r]) / 2);
+}
+function Ps(e) {
+  const t = [...e].sort((a, i) => a - i), r = t.length - 1;
+  return [t[Math.floor(r / 4)], t[Math.ceil(r * 3 / 4)]];
+}
+function Rs(e) {
+  const t = [];
+  for (const r of Aa(e).values())
+    for (const a of r) {
+      const i = r.filter((m) => m.id !== a.id && m.currency === a.currency).map((m) => m.amount);
+      if (i.length < za)
+        continue;
+      const s = Os(i), n = a.amount / s;
+      if (n < Jr && n > 1 / Jr)
+        continue;
+      const d = [a.amount / 10, a.amount / 100, a.amount * 10, a.amount * 100].filter((m) => Number.isInteger(m) && m >= s * 0.8 && m <= s * 1.25).sort((m, g) => Math.abs(m - s) - Math.abs(g - s))[0] ?? null, [p, h] = Ps(i);
+      t.push({
+        kind: "amount",
+        key: `${a.id}:${a.amount}`,
+        expense: a,
+        usual: s,
+        low: p,
+        high: h,
+        times: i.length,
+        fix: d
+      });
+    }
+  return t.sort((r, a) => Gt(r.expense, a.expense));
+}
+function Is(e, t, r) {
+  if (Math.abs(e.length - t.length) > r)
+    return r + 1;
+  let a = Array.from({ length: t.length + 1 }, (i, s) => s);
+  for (let i = 1; i <= e.length; i++) {
+    const s = [i];
+    for (let n = 1; n <= t.length; n++)
+      s[n] = Math.min(
+        a[n] + 1,
+        s[n - 1] + 1,
+        a[n - 1] + (e[i - 1] === t[n - 1] ? 0 : 1)
+      );
+    a = s;
+  }
+  return a[t.length];
+}
+function Ms(e, t) {
+  if (e.replace(/ /g, "") === t.replace(/ /g, ""))
+    return !0;
+  const [r, a] = e.length <= t.length ? [e, t] : [t, e];
+  if (r.length >= 3 && (a.startsWith(`${r} `) || a.endsWith(` ${r}`)))
+    return !0;
+  const i = e.split(" "), s = t.split(" ");
+  if (i.length !== s.length)
+    return !1;
+  const n = i.map((g, k) => [g, s[k]]).filter(([g, k]) => g !== k);
+  if (n.length !== 1)
+    return !1;
+  const [[d, p]] = n, h = Math.min(d.length, p.length), m = h >= 8 ? 2 : h >= 5 ? 1 : 0;
+  return m > 0 && Is(d, p, m) <= m;
+}
+function Ns(e) {
+  const t = /* @__PURE__ */ new Map();
+  for (const d of [...e].sort(Gt)) {
+    const p = d.title.trim().replace(/\s+/g, " "), h = t.get(p) ?? { title: p, ids: [] };
+    h.ids.push(d.id), t.set(p, h);
+  }
+  const r = [...t.values()], a = r.map((d) => Se(d.title)), i = r.map((d, p) => p), s = (d) => i[d] === d ? d : i[d] = s(i[d]);
+  for (let d = 0; d < r.length; d++)
+    for (let p = d + 1; p < r.length; p++)
+      (a[d] === a[p] || Ms(a[d], a[p])) && (i[s(d)] = s(p));
+  const n = /* @__PURE__ */ new Map();
+  return r.forEach((d, p) => {
+    n.set(s(p), [...n.get(s(p)) ?? [], d]);
+  }), [...n.values()].filter((d) => d.length > 1).map((d) => {
+    const p = [...d].sort((h, m) => m.ids.length - h.ids.length);
+    return {
+      kind: "names",
+      key: p.map((h) => h.title).sort().join(`
+`),
+      spellings: p
+    };
+  }).sort((d, p) => Qr(p) - Qr(d));
+}
+function qs(e, t) {
+  const r = Se(e).split(" ").filter(Boolean), a = t.trim().split(/\s+/), i = a.map(Se);
+  if (r.length === 0 || r.length >= a.length)
+    return "";
+  const s = (p) => r.every((h, m) => i[p + m] === h);
+  let n = [];
+  s(0) ? n = a.slice(r.length) : s(a.length - r.length) && (n = a.slice(0, a.length - r.length));
+  const d = n.join(" ");
+  return d.charAt(0).toLocaleUpperCase() + d.slice(1);
+}
+function Qr(e) {
+  return e.spellings.reduce((t, r) => t + r.ids.length, 0);
+}
+function Us(e) {
+  const t = /* @__PURE__ */ new Map();
+  for (const a of e) {
+    const i = [
+      Se(a.title),
+      a.amount,
+      a.currency,
+      _t(a.expense_date),
+      a.paid_by_member_id
+    ].join("|");
+    t.set(i, [...t.get(i) ?? [], a]);
+  }
+  const r = [];
+  for (const a of t.values()) {
+    const i = [...a].sort((s, n) => s.created_at.localeCompare(n.created_at));
+    for (let s = 1; s < i.length; s++)
+      r.push({
+        kind: "duplicate",
+        key: [i[s - 1].id, i[s].id].sort().join(":"),
+        first: i[s - 1],
+        second: i[s]
+      });
+  }
+  return r.sort((a, i) => Gt(a.second, i.second));
+}
+function Gs(e) {
+  const t = [];
+  for (const r of Aa(e).values()) {
+    const a = /* @__PURE__ */ new Map();
+    for (const n of r)
+      n.category_id && a.set(n.category_id, (a.get(n.category_id) ?? 0) + 1);
+    const [i, s] = [...a.entries()].sort((n, d) => d[1] - n[1])[0] ?? ["", 0];
+    if (!(s < za || s / r.length < Cs))
+      for (const n of r)
+        n.category_id !== i && t.push({
+          kind: "category",
+          key: `${n.id}:${n.category_id ?? ""}`,
+          expense: n,
+          usual: i,
+          times: s
+        });
+  }
+  return t.sort((r, a) => Gt(r.expense, a.expense));
+}
+var Bs = Object.defineProperty, Ws = Object.getOwnPropertyDescriptor, ne = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Ws(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Bs(t, r, i), i;
+};
+let V = class extends w {
+  constructor() {
+    super(...arguments), this.categories = [], this.expenses = [], this.members = [], this.editable = [], this.language = "en", this.drafts = /* @__PURE__ */ new Map(), this.close = () => {
       this.dispatchEvent(new CustomEvent("dialog-cancelled", { bubbles: !0, composed: !0 }));
     };
   }
   render() {
-    const e = this.localize, { amounts: t, names: r, duplicates: a, categories: i } = this.checks, n = t.length + r.length + a.length + i.length === 0;
+    const e = this.localize, { amounts: t, names: r, duplicates: a, categories: i } = this.checks, s = t.length + r.length + a.length + i.length === 0;
     return o`
       <se-dialog
         open
@@ -9156,19 +9535,19 @@ let Y = class extends w {
         .localize=${this.localize}
         @dialog-closed=${this.close}
       >
-        ${this.error ? o`<div class="error">${this.error}</div>` : d}
-        ${n ? o`<div class="empty">${e("check_nothing")}</div>` : o`
-              ${this.renderKind("check_names", r, (s) => this.renderNames(s))}
+        ${this.error ? o`<div class="error">${this.error}</div>` : c}
+        ${s ? o`<div class="empty">${e("check_nothing")}</div>` : o`
+              ${this.renderKind("check_names", r, (n) => this.renderNames(n))}
               ${this.renderKind(
       "check_duplicates",
       a,
-      (s) => this.renderDuplicate(s)
+      (n) => this.renderDuplicate(n)
     )}
-              ${this.renderKind("check_amounts", t, (s) => this.renderAmount(s))}
+              ${this.renderKind("check_amounts", t, (n) => this.renderAmount(n))}
               ${this.renderKind(
       "check_categories",
       i,
-      (s) => this.renderCategory(s)
+      (n) => this.renderCategory(n)
     )}
               <div class="muted hint">${e("check_hint")}</div>
             `}
@@ -9180,14 +9559,14 @@ let Y = class extends w {
     `;
   }
   renderKind(e, t, r) {
-    return t.length === 0 ? d : o`
+    return t.length === 0 ? c : o`
       <div class="kind">${this.localize(e)} · ${t.length}</div>
       ${t.map(r)}
     `;
   }
   renderAmount(e) {
     const { expense: t } = e, r = this.localize, a = this.fill(e.fix === null ? "check_usual" : "check_usual_slip", {
-      range: `<b>${oi(e.low, e.high, t.currency, this.language)}</b>`,
+      range: `<b>${ui(e.low, e.high, t.currency, this.language)}</b>`,
       n: String(e.times)
     });
     return o`
@@ -9212,51 +9591,118 @@ let Y = class extends w {
     )}
                   </se-button>` : o`<se-button @click=${() => this.open(t)}>
                     ${r("check_fix")}
-                  </se-button>` : d}
+                  </se-button>` : c}
           </div>
         </div>
       </div>
     `;
   }
+  /**
+   * A shop written several ways: each spelling with the title it should
+   * carry, offered from the names already in use, and what it said beyond
+   * the shop for its description — "Truffaut sapin" becomes "Truffaut",
+   * and "Sapin" its description. Only the rows changed are written.
+   */
   renderNames(e) {
-    const t = this.localize, r = this.keep.get(e.key) ?? e.spellings[0].title, a = e.spellings.filter((s) => s.title !== r).flatMap((s) => s.ids), i = e.spellings.reduce((s, c) => s + c.ids.length, 0), n = a.every((s) => this.editable.includes(s));
+    const t = this.localize, r = e.spellings[0].title, a = this.changed(e), i = a.flatMap(({ spelling: p }) => p.ids), s = e.spellings.reduce((p, h) => p + h.ids.length, 0), n = i.every((p) => this.editable.includes(p)), d = i.length > 0 && a.every(({ draft: p }) => Ve(p.title) !== "");
     return o`
       <div class="question">
         <div class="line">
           <span class="name">${r}</span>
-          <span class="fact">${t("check_names_count").replace("{n}", String(i))}</span>
+          <span class="fact">${t("check_names_count").replace("{n}", String(s))}</span>
         </div>
         <div class="fact">
           ${t("check_names_hint").replace("{n}", String(e.spellings.length))}
         </div>
-        <div class="spellings">
-          ${e.spellings.map(
-      (s) => o`
-              <button
-                type="button"
-                class="spelling"
-                aria-pressed=${s.title === r ? "true" : "false"}
-                @click=${() => this.keep = new Map(this.keep).set(e.key, s.title)}
-              >
-                ${s.title} <small>${s.ids.length}</small>
-              </button>
-            `
-    )}
-        </div>
+        ${e.spellings.map((p) => {
+      const h = this.draft(e, p);
+      return o`
+            <div class="spelled">
+              <div class="line">
+                <span class="fact">
+                  ${this.rich(
+        this.fill("check_written", { title: `<b>${this.escape(p.title)}</b>` })
+      )}
+                </span>
+                <span class="fact">
+                  ${p.ids.length === 1 ? t("check_names_count_one") : t("check_names_count").replace("{n}", String(p.ids.length))}
+                </span>
+              </div>
+              <se-title-field
+                .localize=${this.localize}
+                .label=${t("expense_title")}
+                .value=${h.title}
+                required
+                .expenses=${this.expenses}
+                .categories=${this.categories}
+                @value-changed=${(m) => this.redraft(e, p, { title: m.detail.value })}
+              ></se-title-field>
+              <se-field
+                .label=${t("description")}
+                .value=${h.description}
+                placeholder=${t("description_placeholder")}
+                @value-changed=${(m) => this.redraft(e, p, { description: m.detail.value })}
+              ></se-field>
+            </div>
+          `;
+    })}
         <div class="answers">
           ${this.right(e, "check_leave")}
           ${n ? o`<se-button
-                ?disabled=${this.busy !== void 0}
-                @click=${() => this.answer(
-      e,
-      () => this.api.correctExpenses(this.group.id, a, { title: r })
-    )}
+                ?disabled=${this.busy !== void 0 || !d}
+                @click=${() => this.correctNames(e)}
               >
-                ${a.length === 1 ? t("check_rename_one") : t("check_rename").replace("{n}", String(a.length))}
-              </se-button>` : d}
+                ${i.length === 1 || i.length === 0 ? t("check_correct_one") : t("check_correct").replace("{n}", String(i.length))}
+              </se-button>` : c}
         </div>
       </div>
     `;
+  }
+  /**
+   * What a spelling is to become: what somebody typed, or else the commonest
+   * spelling with what this one said beyond it as its description.
+   */
+  draft(e, t) {
+    const r = e.spellings[0].title;
+    return this.drafts.get(Yr(e, t)) ?? {
+      title: r,
+      description: qs(r, t.title)
+    };
+  }
+  redraft(e, t, r) {
+    const a = Yr(e, t);
+    this.drafts = new Map(this.drafts).set(a, { ...this.draft(e, t), ...r });
+  }
+  /** The spellings whose title or description is to change. */
+  changed(e) {
+    return e.spellings.map((t) => ({ spelling: t, draft: this.draft(e, t) })).filter(
+      ({ spelling: t, draft: r }) => Ve(r.title) !== t.title || Ve(r.description) !== ""
+    );
+  }
+  /**
+   * Write the rows changed, then take the names left as answered: whoever
+   * left a spelling as it was meant it, and asking again at once would nag.
+   */
+  correctNames(e) {
+    const t = this.changed(e);
+    this.answer(e, async () => {
+      await this.api.renameExpenses(
+        this.group.id,
+        t.map(({ spelling: a, draft: i }) => ({
+          expense_ids: a.ids,
+          title: Ve(i.title),
+          description: Ve(i.description) || null
+        }))
+      );
+      const r = new Set(
+        e.spellings.map((a) => {
+          const i = t.find((s) => s.spelling === a)?.draft;
+          return i ? Ve(i.title) : a.title;
+        })
+      );
+      r.size > 1 && await this.api.dismissCheck(this.group.id, "names", [...r].sort().join(`
+`));
+    });
   }
   renderDuplicate(e) {
     const { first: t, second: r } = e, a = this.localize;
@@ -9279,7 +9725,7 @@ let Y = class extends w {
                   @click=${() => this.answer(e, () => this.api.deleteExpense(r.id))}
                 >
                   ${a("check_delete_one")}
-                </se-button>` : d}
+                </se-button>` : c}
           </div>
         </div>
       </div>
@@ -9313,7 +9759,7 @@ let Y = class extends w {
     )}
                 >
                   ${r("check_set_category").replace("{category}", a)}
-                </se-button>` : d}
+                </se-button>` : c}
           </div>
         </div>
       </div>
@@ -9334,7 +9780,7 @@ let Y = class extends w {
     };
     return o`<div class="tiles">
       ${e.map(
-      (r) => sr(r, t, this.mine(r), () => this.open(r))
+      (r) => dr(r, t, this.mine(r), () => this.open(r))
     )}
     </div>`;
   }
@@ -9376,7 +9822,7 @@ let Y = class extends w {
     return this.editable.includes(e.id);
   }
   day(e) {
-    return xe(e.expense_date, this.language, "UTC");
+    return ke(e.expense_date, this.language, "UTC");
   }
   payerName(e) {
     return this.members.find((t) => t.id === e.paid_by_member_id)?.name ?? "?";
@@ -9402,9 +9848,9 @@ let Y = class extends w {
     return e.replace(/</g, "‹").replace(/>/g, "›");
   }
 };
-Y.styles = [
+V.styles = [
   j,
-  or,
+  ur,
   x`
       /* The list's own month heading: what kind of slip, and how many. */
       .kind {
@@ -9495,42 +9941,25 @@ Y.styles = [
         margin-top: 8px;
       }
 
-      .spellings {
+      /*
+       * One spelling of the shop a row, edge to edge between hairlines as the
+       * tiles are, with New expense's own title field and a description.
+       */
+      .spelled {
         display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+        flex-direction: column;
+        gap: 10px;
+        margin: 0 -14px;
+        padding: 10px 14px 12px;
+        border-top: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+      }
+
+      .fact + .spelled {
         margin-top: 6px;
       }
 
-      /* A name to keep: a chip with a body, tinted on the one kept. */
-      .spelling {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        min-height: 32px;
-        padding: 0 12px;
-        border: none;
-        border-radius: 16px;
-        background: var(--divider-color, rgba(0, 0, 0, 0.08));
-        color: var(--primary-text-color);
-        font-family: inherit;
-        font-size: 13px;
-        cursor: pointer;
-      }
-
-      .spelling small {
-        font-size: 12px;
-        color: var(--secondary-text-color);
-      }
-
-      .spelling[aria-pressed="true"] {
-        background: color-mix(in srgb, var(--primary-color, #03a9f4) 22%, transparent);
-        color: var(--primary-color, #03a9f4);
-        font-weight: 500;
-      }
-
-      .spelling[aria-pressed="true"] small {
-        color: inherit;
+      .spelled:not(:has(+ .spelled)) {
+        border-bottom: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
       }
 
       .hint {
@@ -9540,46 +9969,55 @@ Y.styles = [
       }
     `
 ];
-de([
+ne([
   l({ attribute: !1 })
-], Y.prototype, "api", 2);
-de([
+], V.prototype, "api", 2);
+ne([
   l({ attribute: !1 })
-], Y.prototype, "localize", 2);
-de([
+], V.prototype, "localize", 2);
+ne([
   l({ attribute: !1 })
-], Y.prototype, "group", 2);
-de([
+], V.prototype, "group", 2);
+ne([
   l({ attribute: !1 })
-], Y.prototype, "checks", 2);
-de([
+], V.prototype, "checks", 2);
+ne([
   l({ attribute: !1 })
-], Y.prototype, "categories", 2);
-de([
+], V.prototype, "categories", 2);
+ne([
   l({ attribute: !1 })
-], Y.prototype, "members", 2);
-de([
+], V.prototype, "expenses", 2);
+ne([
   l({ attribute: !1 })
-], Y.prototype, "editable", 2);
-de([
+], V.prototype, "members", 2);
+ne([
+  l({ attribute: !1 })
+], V.prototype, "editable", 2);
+ne([
   l({ type: String })
-], Y.prototype, "language", 2);
-de([
+], V.prototype, "language", 2);
+ne([
   u()
-], Y.prototype, "keep", 2);
-de([
+], V.prototype, "drafts", 2);
+ne([
   u()
-], Y.prototype, "busy", 2);
-de([
+], V.prototype, "busy", 2);
+ne([
   u()
-], Y.prototype, "error", 2);
-Y = de([
+], V.prototype, "error", 2);
+V = ne([
   $("se-check-dialog")
-], Y);
-var $n = Object.defineProperty, kn = Object.getOwnPropertyDescriptor, Z = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? kn(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && $n(t, r, i), i;
+], V);
+function Yr(e, t) {
+  return `${e.key}\0${t.title}`;
+}
+function Ve(e) {
+  return e.trim().replace(/\s+/g, " ");
+}
+var Ls = Object.defineProperty, Hs = Object.getOwnPropertyDescriptor, J = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Hs(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Ls(t, r, i), i;
 };
 let q = class extends w {
   constructor() {
@@ -9600,7 +10038,7 @@ let q = class extends w {
     e.has("currency") && (this.typed = "", this.fetched = void 0, this.frozen = null, this.error = void 0), (e.has("currency") || e.has("on")) && this.load(), e.has("amount") && this.emit();
   }
   render() {
-    return this.currency === this.groupCurrency ? d : this.renderRate();
+    return this.currency === this.groupCurrency ? c : this.renderRate();
   }
   renderRate() {
     const e = this.localize, t = this.rate();
@@ -9608,21 +10046,21 @@ let q = class extends w {
       <div>
         <div class="row">
           <label class="muted">${e("rate_heading")}</label>
-          ${this.busy ? d : o`<button class="link" @click=${() => this.load(!0)}>
+          ${this.busy ? c : o`<button class="link" @click=${() => this.load(!0)}>
                 ${e("rate_retry")}
               </button>`}
         </div>
 
-        ${this.busy ? o`<div class="muted">${e("loading")}</div>` : d}
-        ${this.error ? o`<div class="warning">${this.error}</div>` : d}
+        ${this.busy ? o`<div class="muted">${e("loading")}</div>` : c}
+        ${this.error ? o`<div class="warning">${this.error}</div>` : c}
 
         <div class="rate">
           <div class="says">${this.renderSays(t)}</div>
           <se-field
             .label=${e("rate_label")}
-            .value=${this.typed || (t === null ? "" : Or(t))}
+            .value=${this.typed || (t === null ? "" : Mr(t))}
             decimal
-            placeholder=${bt(0.87681, 5, this.language)}
+            placeholder=${xt(0.87681, 5, this.language)}
             @value-changed=${(r) => this.type(r.detail.value)}
           ></se-field>
         </div>
@@ -9634,15 +10072,15 @@ let q = class extends w {
     const t = this.localize;
     if (e === null)
       return o`<span class="muted">${t("rate_needed")}</span>`;
-    const r = this.amount === null ? null : bi(this.amount, e);
+    const r = this.amount === null ? null : $i(this.amount, e);
     return o`
       ${this.fetched?.stale && !this.typed ? o`<div class="stale">
             ${t("rate_stale")}
-            ${xe(this.fetched.as_of, this.language, "UTC")}
-          </div>` : d}
+            ${ke(this.fetched.as_of, this.language, "UTC")}
+          </div>` : c}
       <div>
-        1 ${this.currency} = ${Or(e)} ${this.groupCurrency}
-        ${r === null ? d : o`<br />${t("converts_to")}
+        1 ${this.currency} = ${Mr(e)} ${this.groupCurrency}
+        ${r === null ? c : o`<br />${t("converts_to")}
               <strong>
                 ${z(r, this.groupCurrency, this.language)}
               </strong>`}
@@ -9656,7 +10094,7 @@ let q = class extends w {
    * being down must never be the end of it.
    */
   rate() {
-    return this.typed.trim() ? vi(this.typed) : this.currency === this.groupCurrency ? 1e6 : this.frozen !== null ? this.frozen : this.fetched?.rate ?? null;
+    return this.typed.trim() ? ki(this.typed) : this.currency === this.groupCurrency ? 1e6 : this.frozen !== null ? this.frozen : this.fetched?.rate ?? null;
   }
   type(e) {
     this.typed = e, this.emit();
@@ -9677,8 +10115,8 @@ let q = class extends w {
         this.groupCurrency,
         r
       );
-    } catch (n) {
-      i = C(n, this.localize);
+    } catch (s) {
+      i = C(s, this.localize);
     }
     t !== this.currency || r !== this.on || (this.fetched = a, this.error = i, this.busy = !1, this.emit());
   }
@@ -9744,55 +10182,55 @@ q.styles = [
 
     `
 ];
-Z([
+J([
   l({ attribute: !1 })
 ], q.prototype, "api", 2);
-Z([
+J([
   l({ attribute: !1 })
 ], q.prototype, "localize", 2);
-Z([
+J([
   l({ type: String })
 ], q.prototype, "groupId", 2);
-Z([
+J([
   l({ type: String })
 ], q.prototype, "groupCurrency", 2);
-Z([
+J([
   l({ type: String })
 ], q.prototype, "currency", 2);
-Z([
+J([
   l({ type: String })
 ], q.prototype, "on", 2);
-Z([
+J([
   l({ type: Number })
 ], q.prototype, "amount", 2);
-Z([
+J([
   l({ type: String })
 ], q.prototype, "language", 2);
-Z([
+J([
   l({ type: Number })
 ], q.prototype, "initialRate", 2);
-Z([
+J([
   u()
 ], q.prototype, "fetched", 2);
-Z([
+J([
   u()
 ], q.prototype, "frozen", 2);
-Z([
+J([
   u()
 ], q.prototype, "typed", 2);
-Z([
+J([
   u()
 ], q.prototype, "busy", 2);
-Z([
+J([
   u()
 ], q.prototype, "error", 2);
-q = Z([
+q = J([
   $("se-currency-field")
 ], q);
-function Ot(e, t) {
+function It(e, t) {
   const r = t.members.find(
-    (n) => n.id === e.paid_by_member_id
-  ), a = t.categories.find((n) => n.id === e.category_id), i = e.amount < 0;
+    (s) => s.id === e.paid_by_member_id
+  ), a = t.categories.find((s) => s.id === e.category_id), i = e.amount < 0;
   return o`
     <span class="face">
       ${F(
@@ -9807,10 +10245,10 @@ function Ot(e, t) {
             aria-hidden="true"
             .icon=${a.icon}
             .fallback=${a.name.charAt(0).toUpperCase()}
-            .color=${vt(a, t.categories)}
+            .color=${$t(a, t.categories)}
             .size=${14}
             .glyph=${0.82}
-          ></se-icon>` : d}
+          ></se-icon>` : c}
     </span>
     <!--
       The shop, then what was written about it, then the day — the group page's
@@ -9823,8 +10261,8 @@ function Ot(e, t) {
     -->
     <span class="info">
       <span class="what">${e.title}</span>
-      ${e.description ? o`<span class="note">${e.description}</span>` : d}
-      <span class="when">${xe(e.expense_date, t.language, "UTC")}</span>
+      ${e.description ? o`<span class="note">${e.description}</span>` : c}
+      <span class="when">${ke(e.expense_date, t.language, "UTC")}</span>
     </span>
     <!--
       The size, and the group page's green on the money that came back. Still
@@ -9839,7 +10277,7 @@ function Ot(e, t) {
     </span>
   `;
 }
-const ur = x`
+const gr = x`
   .expense-row {
     display: flex;
     align-items: center;
@@ -9911,19 +10349,19 @@ const ur = x`
     font-variant-numeric: tabular-nums;
   }
 `;
-var zn = Object.defineProperty, An = Object.getOwnPropertyDescriptor, ve = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? An(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && zn(t, r, i), i;
+var Ks = Object.defineProperty, Fs = Object.getOwnPropertyDescriptor, xe = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Fs(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Ks(t, r, i), i;
 };
-let oe = class extends w {
+let ce = class extends w {
   constructor() {
     super(...arguments), this.label = "", this.value = "", this.expenses = [], this.members = [], this.categories = [], this.language = "en", this.placeholder = "", this.open = !1;
   }
   render() {
     const e = this.expenses.find((r) => r.id === this.value), t = e === void 0 && this.value !== "";
     return o`
-      ${this.label ? o`<label>${this.label}</label>` : d}
+      ${this.label ? o`<label>${this.label}</label>` : c}
 
       <button
         class="field expense-row"
@@ -9931,7 +10369,7 @@ let oe = class extends w {
         aria-expanded=${this.open ? "true" : "false"}
         @click=${() => this.open = !this.open}
       >
-        ${e ? Ot(e, this) : o`<span class=${t ? "gone" : "none"}>
+        ${e ? It(e, this) : o`<span class=${t ? "gone" : "none"}>
               ${t ? this.localize("refund_of_missing") : this.placeholder}
             </span>`}
       </button>
@@ -9950,12 +10388,12 @@ let oe = class extends w {
                     style=${`border-left-color:${this.colourOf(r)}`}
                     @click=${() => this.choose(r.id)}
                   >
-                    ${Ot(r, this)}
+                    ${It(r, this)}
                   </button>
                 `
     )}
             </div>
-          ` : d}
+          ` : c}
 
       <!--
         The way to cut a link nothing else can reach. Opening the list and
@@ -9969,13 +10407,13 @@ let oe = class extends w {
             <button class="link cut" @click=${() => this.choose("")}>
               ${this.localize("refund_of_unlink")}
             </button>
-          ` : d}
+          ` : c}
     `;
   }
   colourOf(e) {
     return this.members.find(
       (r) => r.id === e.paid_by_member_id
-    )?.color ?? $e(e.paid_by_member_id);
+    )?.color ?? ze(e.paid_by_member_id);
   }
   choose(e) {
     this.open = !1, e !== this.value && (this.value = e, this.dispatchEvent(
@@ -9987,9 +10425,9 @@ let oe = class extends w {
     ));
   }
 };
-oe.styles = [
+ce.styles = [
   j,
-  ur,
+  gr,
   x`
       :host {
         display: block;
@@ -10086,52 +10524,52 @@ oe.styles = [
       }
     `
 ];
-ve([
+xe([
   l({ attribute: !1 })
-], oe.prototype, "localize", 2);
-ve([
+], ce.prototype, "localize", 2);
+xe([
   l({ type: String })
-], oe.prototype, "label", 2);
-ve([
+], ce.prototype, "label", 2);
+xe([
   l({ type: String })
-], oe.prototype, "value", 2);
-ve([
+], ce.prototype, "value", 2);
+xe([
   l({ attribute: !1 })
-], oe.prototype, "expenses", 2);
-ve([
+], ce.prototype, "expenses", 2);
+xe([
   l({ attribute: !1 })
-], oe.prototype, "members", 2);
-ve([
+], ce.prototype, "members", 2);
+xe([
   l({ attribute: !1 })
-], oe.prototype, "categories", 2);
-ve([
+], ce.prototype, "categories", 2);
+xe([
   l({ type: String })
-], oe.prototype, "language", 2);
-ve([
+], ce.prototype, "language", 2);
+xe([
   l({ type: String })
-], oe.prototype, "placeholder", 2);
-ve([
+], ce.prototype, "placeholder", 2);
+xe([
   u()
-], oe.prototype, "open", 2);
-oe = ve([
+], ce.prototype, "open", 2);
+ce = xe([
   $("se-expense-picker")
-], oe);
-function En(e, t, r, a) {
-  const [i, n, s] = e.split("-").map(Number);
+], ce);
+function Vs(e, t, r, a) {
+  const [i, s, n] = e.split("-").map(Number);
   if (r === "month") {
-    const p = n - 1 + a * t, h = i + Math.floor(p / 12), m = p % 12 + 1, g = new Date(Date.UTC(h, m, 0)).getUTCDate();
-    return Kr(new Date(Date.UTC(h, m - 1, Math.min(s, g))));
+    const p = s - 1 + a * t, h = i + Math.floor(p / 12), m = p % 12 + 1, g = new Date(Date.UTC(h, m, 0)).getUTCDate();
+    return Xr(new Date(Date.UTC(h, m - 1, Math.min(n, g))));
   }
-  const c = r === "week" ? 7 * t : t;
-  return Kr(new Date(Date.UTC(i, n - 1, s + a * c)));
+  const d = r === "week" ? 7 * t : t;
+  return Xr(new Date(Date.UTC(i, s - 1, n + a * d)));
 }
-function Kr(e) {
+function Xr(e) {
   return e.toISOString().slice(0, 10);
 }
-function lt(e, t, r) {
+function ut(e, t, r) {
   return e === 1 ? r(`every_${t}`) : r(`every_${t}s`).replace("{n}", String(e));
 }
-function Fe(e, t, r = /* @__PURE__ */ new Date()) {
+function Je(e, t, r = /* @__PURE__ */ new Date()) {
   const a = /* @__PURE__ */ new Date(`${e}T12:00:00Z`);
   return new Intl.DateTimeFormat(t, {
     weekday: "short",
@@ -10141,13 +10579,13 @@ function Fe(e, t, r = /* @__PURE__ */ new Date()) {
     timeZone: "UTC"
   }).format(a);
 }
-function wa(e, t, r, a) {
+function Ea(e, t, r, a) {
   return e.paid_by_member_id === r ? a("recurring_you_pay") : a("recurring_pays").replace("{name}", t);
 }
-function xa(e) {
+function Sa(e) {
   return e.latest_amount !== null && e.latest_amount !== e.amount;
 }
-function Sn(e, t, r) {
+function Zs(e, t, r) {
   const a = {
     title: e.title,
     description: e.description,
@@ -10162,12 +10600,12 @@ function Sn(e, t, r) {
     next_due: e.next_due ?? e.anchor
   }, i = Object.fromEntries(
     Object.entries(t).filter(
-      ([n, s]) => s !== a[n]
+      ([s, n]) => n !== a[s]
     )
   );
   return r.own ? JSON.stringify(r.rule) !== JSON.stringify(e.split_rule) && (i.split_rule = r.rule) : e.split_rule !== null && (i.split_rule = null), i;
 }
-const Cn = {
+const Js = {
   title: "expense_title",
   description: "description",
   amount: "amount",
@@ -10198,39 +10636,39 @@ const Cn = {
   ends_on: "until",
   paused: "status_paused"
 };
-function Fr(e, t) {
-  const r = Cn[e.field];
+function ea(e, t) {
+  const r = Js[e.field];
   return r ? {
     label: t.localize(r),
-    before: Vr(e.field, e.before, t, "before"),
-    after: Vr(e.field, e.after, t, "after")
+    before: ta(e.field, e.before, t, "before"),
+    after: ta(e.field, e.after, t, "after")
   } : null;
 }
-function Vr(e, t, r, a) {
-  return t == null ? null : e === "amount" && typeof t == "number" ? z(t, r.amountCurrency[a], r.language) : e === "expense_date" || e === "payment_date" ? xe(String(t), r.language, "UTC") : e === "category_id" || e === "default_category_id" ? r.categories.find((i) => i.id === t)?.name ?? r.localize("no_category") : e === "paid_by_member_id" || e === "from_member_id" || e === "to_member_id" ? $a(String(t), r) : e === "shares" && Dn(t) ? jn(t, r) : e === "kind" ? r.localize(
+function ta(e, t, r, a) {
+  return t == null ? null : e === "amount" && typeof t == "number" ? z(t, r.amountCurrency[a], r.language) : e === "expense_date" || e === "payment_date" ? ke(String(t), r.language, "UTC") : e === "category_id" || e === "default_category_id" ? r.categories.find((i) => i.id === t)?.name ?? r.localize("no_category") : e === "paid_by_member_id" || e === "from_member_id" || e === "to_member_id" ? Ca(String(t), r) : e === "shares" && Ys(t) ? Qs(t, r) : e === "kind" ? r.localize(
     t === "debt" ? "kind_debt" : "kind_reimbursement"
   ) : e === "unit" ? r.localize(
     t === "day" ? "unit_days" : t === "week" ? "unit_weeks" : "unit_months"
-  ) : e === "next_due" || e === "ends_on" ? Fe(String(t), r.language) : e === "paused" ? r.localize(t ? "yes" : "no") : e === "role" ? r.localize(t === "admin" ? "role_admin" : "role_member") : e === "archived" || e === "exposed" ? r.localize(t ? "yes" : "no") : e === "use_ha_avatar" ? r.localize(t ? "avatar_photo" : "avatar_initials") : e === "split_rule" ? Zt(
+  ) : e === "next_due" || e === "ends_on" ? Je(String(t), r.language) : e === "paused" ? r.localize(t ? "yes" : "no") : e === "role" ? r.localize(t === "admin" ? "role_admin" : "role_member") : e === "archived" || e === "exposed" ? r.localize(t ? "yes" : "no") : e === "use_ha_avatar" ? r.localize(t ? "avatar_photo" : "avatar_initials") : e === "split_rule" ? Yt(
     t,
     r.localize,
     r.currency,
     r.language
   ) : e === "permissions" && Array.isArray(t) ? t.length === 0 ? r.localize("permissions_none") : t.map((i) => r.localize(`perm_${i}`)).join(" · ") : String(t);
 }
-function jn(e, t) {
+function Qs(e, t) {
   const r = Object.entries(e).filter(([, a]) => a !== 0);
   return r.length === 0 ? "—" : r.map(
-    ([a, i]) => `${$a(a, t)} ${z(i, t.currency, t.language)}`
+    ([a, i]) => `${Ca(a, t)} ${z(i, t.currency, t.language)}`
   ).join(" · ");
 }
-function $a(e, t) {
+function Ca(e, t) {
   return t.members.find((r) => r.id === e)?.name ?? "?";
 }
-function Dn(e) {
+function Ys(e) {
   return typeof e == "object" && e !== null && !Array.isArray(e) && Object.values(e).every((t) => typeof t == "number");
 }
-function Tn(e) {
+function Xs(e) {
   return {
     ...e,
     shares: Object.fromEntries(
@@ -10238,37 +10676,37 @@ function Tn(e) {
     )
   };
 }
-function On(e) {
+function en(e) {
   return { ...e };
 }
-function Pn(e, t, r) {
+function tn(e, t, r) {
   const a = e.find(
-    (s) => s.entity_id === t.entity_id && s.action === "deleted"
-  ), i = r ?? (a ? rt(a, {}, "before") : null);
+    (n) => n.entity_id === t.entity_id && n.action === "deleted"
+  ), i = r ?? (a ? st(a, {}, "before") : null);
   if (i === null || r === null && typeof i.amount != "number")
     return { before: null, after: null };
-  const n = { id: t.entity_id, ...i };
-  for (const s of e.slice(0, e.indexOf(t)))
-    if (s.entity_id === t.entity_id && s.action === "updated")
-      for (const c of s.changes)
-        n[c.field] = c.before;
+  const s = { id: t.entity_id, ...i };
+  for (const n of e.slice(0, e.indexOf(t)))
+    if (n.entity_id === t.entity_id && n.action === "updated")
+      for (const d of n.changes)
+        s[d.field] = d.before;
   switch (t.action) {
     case "updated":
-      return { before: rt(t, n, "before"), after: rt(t, n, "after") };
+      return { before: st(t, s, "before"), after: st(t, s, "after") };
     case "deleted":
-      return { before: rt(t, n, "before"), after: null };
+      return { before: st(t, s, "before"), after: null };
     default:
-      return { before: null, after: rt(t, n, "after") };
+      return { before: null, after: st(t, s, "after") };
   }
 }
-function rt(e, t, r) {
+function st(e, t, r) {
   const a = { ...t };
   for (const i of e.changes)
     a[i.field] = i[r];
   return a;
 }
-function Zr(e, t, r) {
-  const a = Number(e.amount), i = String(e.currency ?? t?.currency ?? r), n = e.shares ?? {};
+function ra(e, t, r) {
+  const a = Number(e.amount), i = String(e.currency ?? t?.currency ?? r), s = e.shares ?? {};
   return {
     id: String(e.id ?? t?.id ?? ""),
     group_id: t?.group_id ?? "",
@@ -10277,7 +10715,7 @@ function Zr(e, t, r) {
     description: e.description ?? null,
     amount: a,
     currency: i,
-    converted_amount: ka(a, i, r, t),
+    converted_amount: ja(a, i, r, t),
     exchange_rate: t?.exchange_rate ?? 1,
     rate_as_of: t?.rate_as_of ?? null,
     refund_of: e.refund_of ?? null,
@@ -10285,18 +10723,18 @@ function Zr(e, t, r) {
     created_by_member_id: t?.created_by_member_id ?? null,
     expense_date: String(e.expense_date ?? t?.expense_date ?? ""),
     created_at: t?.created_at ?? "",
-    shares: Object.entries(n).map(([s, c]) => ({
+    shares: Object.entries(s).map(([n, d]) => ({
       id: "",
       expense_id: "",
-      member_id: s,
-      amount: c,
+      member_id: n,
+      amount: d,
       created_at: ""
     })),
     split_rule: t?.split_rule ?? null,
     recurring_id: t?.recurring_id ?? null
   };
 }
-function Jr(e, t, r) {
+function aa(e, t, r) {
   const a = Number(e.amount), i = String(e.currency ?? t?.currency ?? r);
   return {
     id: String(e.id ?? t?.id ?? ""),
@@ -10310,51 +10748,51 @@ function Jr(e, t, r) {
     currency: i,
     payment_date: String(e.payment_date ?? t?.payment_date ?? ""),
     created_at: t?.created_at ?? "",
-    converted_amount: ka(a, i, r, t),
+    converted_amount: ja(a, i, r, t),
     exchange_rate: t?.exchange_rate ?? 1,
     rate_as_of: t?.rate_as_of ?? null,
     expense_id: e.expense_id ?? null
   };
 }
-function ka(e, t, r, a) {
+function ja(e, t, r, a) {
   return t === r || !a || a.amount === 0 ? e : Math.round(a.converted_amount * e / a.amount);
 }
-function Rn(e, t) {
-  const r = (h) => Object.keys(h).filter((m) => h[m] !== 0), a = r(e), i = r(t), n = i.filter((h) => a.includes(h)), s = n.filter((h) => e[h] !== t[h]).map((h) => ({ member: h, before: e[h], after: t[h] })), c = (h) => Math.max(...h) - Math.min(...h) <= 1, p = s.length > 1 && s.length === n.length && c(s.map((h) => h.before)) && c(s.map((h) => h.after)) ? { before: s[0].before, after: s[0].after } : null;
+function rn(e, t) {
+  const r = (h) => Object.keys(h).filter((m) => h[m] !== 0), a = r(e), i = r(t), s = i.filter((h) => a.includes(h)), n = s.filter((h) => e[h] !== t[h]).map((h) => ({ member: h, before: e[h], after: t[h] })), d = (h) => Math.max(...h) - Math.min(...h) <= 1, p = n.length > 1 && n.length === s.length && d(n.map((h) => h.before)) && d(n.map((h) => h.after)) ? { before: n[0].before, after: n[0].after } : null;
   return {
     out: a.filter((h) => !i.includes(h)),
     in: i.filter((h) => !a.includes(h)),
     each: p,
-    moved: p ? [] : s
+    moved: p ? [] : n
   };
 }
-const In = ["created", "updated", "deleted", "restored"];
-function Mn(e) {
+const an = ["created", "updated", "deleted", "restored"];
+function sn(e) {
   const t = [];
   let r = [];
   const a = () => {
     r.length > 1 ? t.push({ kind: "run", revisions: r }) : r.length === 1 && t.push({ kind: "one", revision: r[0] }), r = [];
   };
   for (const i of e)
-    r.length > 0 && r[0].action === i.action && r[0].actor_user_id === i.actor_user_id && Jt(r[0].at) === Jt(i.at) || a(), In.includes(i.action) ? r.push(i) : t.push({ kind: "one", revision: i });
+    r.length > 0 && r[0].action === i.action && r[0].actor_user_id === i.actor_user_id && Xt(r[0].at) === Xt(i.at) || a(), an.includes(i.action) ? r.push(i) : t.push({ kind: "one", revision: i });
   return a(), t;
 }
-function Jt(e) {
-  return lr(new Date(e));
+function Xt(e) {
+  return pr(new Date(e));
 }
-var Nn = Object.defineProperty, qn = Object.getOwnPropertyDescriptor, J = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? qn(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Nn(t, r, i), i;
+var nn = Object.defineProperty, on = Object.getOwnPropertyDescriptor, Q = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? on(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && nn(t, r, i), i;
 };
-const Wt = {
+const Ft = {
   expense: "the_expense",
   payment: "the_payment",
   group: "the_group",
   category: "the_category",
   member: "the_member",
   recurring: "the_recurring"
-}, Qr = {
+}, ia = {
   created: { icon: "mdi:plus", color: "var(--se-positive)", fallback: "+" },
   updated: { icon: "mdi:pencil", color: "var(--primary-color, #03a9f4)", fallback: "~" },
   deleted: { icon: "mdi:trash-can-outline", color: "var(--se-negative)", fallback: "×" },
@@ -10366,7 +10804,7 @@ const Wt = {
     color: "var(--secondary-text-color)",
     fallback: "»"
   }
-}, Un = /* @__PURE__ */ new Set([
+}, ln = /* @__PURE__ */ new Set([
   "title",
   "description",
   "amount",
@@ -10375,7 +10813,7 @@ const Wt = {
   "expense_date",
   "payment_date",
   "shares"
-]), Yr = 5, Gn = ["expense", "payment", "recurring", "category", "member", "group"];
+]), sa = 5, cn = ["expense", "payment", "recurring", "category", "member", "group"];
 let U = class extends w {
   constructor() {
     super(...arguments), this.revisions = [], this.members = [], this.categories = [], this.currency = "EUR", this.paidIn = "", this.language = "en", this.withSubject = !1, this.expenses = [], this.payments = [], this.openable = [], this.restorable = [], this.meId = null, this.unfolded = /* @__PURE__ */ new Set();
@@ -10394,14 +10832,14 @@ let U = class extends w {
    * expense had looked like a minute before.
    */
   renderJournal() {
-    const e = lr(), t = /* @__PURE__ */ new Map();
-    for (const r of Mn(this.revisions)) {
-      const a = r.kind === "one" ? r.revision : r.revisions[0], i = Jt(a.at);
+    const e = pr(), t = /* @__PURE__ */ new Map();
+    for (const r of sn(this.revisions)) {
+      const a = r.kind === "one" ? r.revision : r.revisions[0], i = Xt(a.at);
       t.set(i, [...t.get(i) ?? [], r]);
     }
     return o`${[...t].map(
       ([r, a]) => o`
-        <div class="day">${li(r, this.language, e)}</div>
+        <div class="day">${pi(r, this.language, e)}</div>
         ${a.map(
         (i) => i.kind === "one" ? this.renderEvent(i.revision) : this.renderRun(i.revisions)
       )}
@@ -10421,20 +10859,20 @@ let U = class extends w {
    * then the payer's name a column away read as a second author.
    */
   renderWho(e, t, r) {
-    const a = this.actorOf(e), i = a?.name ?? this.localize("someone"), n = Qr[e.action], s = t ?? `${this.localize(`history_${e.action}`)} ${this.localize(Wt[e.entity_type])}`;
+    const a = this.actorOf(e), i = a?.name ?? this.localize("someone"), s = ia[e.action], n = t ?? `${this.localize(`history_${e.action}`)} ${this.localize(Ft[e.entity_type])}`;
     return o`
       <div class="author">
         ${F(a, i, e.actor_user_id ?? e.id)}
-        <span class="done"><b>${i}</b> ${s}</span>
+        <span class="done"><b>${i}</b> ${n}</span>
         <se-icon
           plain
           aria-hidden="true"
-          .icon=${n.icon}
-          .color=${n.color}
-          .fallback=${n.fallback}
+          .icon=${s.icon}
+          .color=${s.color}
+          .fallback=${s.fallback}
           .size=${16}
         ></se-icon>
-        <span class="clock">${r ?? zt(e.at, this.language)}</span>
+        <span class="clock">${r ?? St(e.at, this.language)}</span>
       </div>
     `;
   }
@@ -10450,34 +10888,34 @@ let U = class extends w {
    * deletions froze what they took.
    */
   renderThing(e) {
-    const t = this.stillThere(e), r = e.entity_type === "expense", a = t ? r ? Tn(t) : On(t) : null, { before: i, after: n } = Pn(this.revisions, e, a), s = n ?? i;
-    if (s === null)
+    const t = this.stillThere(e), r = e.entity_type === "expense", a = t ? r ? Xs(t) : en(t) : null, { before: i, after: s } = tn(this.revisions, e, a), n = s ?? i;
+    if (n === null)
       return null;
-    const c = {
+    const d = {
       members: this.members,
       categories: this.categories,
       language: this.language,
       localize: this.localize,
       currency: this.currency,
       me: this.meId
-    }, p = t !== void 0 && this.openable.includes(e.entity_id), h = () => this.pick(e), m = e.action === "updated" ? i : null, g = r ? sr(
-      Zr(s, t, this.currency),
-      c,
+    }, p = t !== void 0 && this.openable.includes(e.entity_id), h = () => this.pick(e), m = e.action === "updated" ? i : null, g = r ? dr(
+      ra(n, t, this.currency),
+      d,
       p,
       h,
       !0,
-      m ? Zr(m, t, this.currency) : void 0
-    ) : fa(
-      Jr(s, t, this.currency),
-      c,
+      m ? ra(m, t, this.currency) : void 0
+    ) : wa(
+      aa(n, t, this.currency),
+      d,
       p,
       h,
       !0,
-      m ? Jr(m, t, this.currency) : void 0
+      m ? aa(m, t, this.currency) : void 0
     );
     return o`
       <div class=${`thing${e.action === "deleted" ? " gone" : ""}`}>${g}</div>
-      ${m && n ? this.renderMoves(e, m, n) : d}
+      ${m && s ? this.renderMoves(e, m, s) : c}
       ${this.renderRestore(e)}
     `;
   }
@@ -10486,22 +10924,22 @@ let U = class extends w {
    * whom, and who shares it for how much.
    */
   renderMoves(e, t, r) {
-    const a = this.changeContext(e), i = e.changes.filter((s) => !Un.has(s.field)).map((s) => Fr(s, a)).filter((s) => s !== null), n = e.changes.some((s) => s.field === "shares") ? this.renderShareMoves(
+    const a = this.changeContext(e), i = e.changes.filter((n) => !ln.has(n.field)).map((n) => ea(n, a)).filter((n) => n !== null), s = e.changes.some((n) => n.field === "shares") ? this.renderShareMoves(
       t.shares ?? {},
       r.shares ?? {}
-    ) : d;
-    return i.length === 0 && n === d ? d : o`
+    ) : c;
+    return i.length === 0 && s === c ? c : o`
       <div class="moves">
         ${i.map(
-      (s) => o`
+      (n) => o`
             <div>
-              ${s.label}
-              ${s.before === null ? d : o`<s>${s.before}</s> →`}
-              <b>${s.after ?? "—"}</b>
+              ${n.label}
+              ${n.before === null ? c : o`<s>${n.before}</s> →`}
+              <b>${n.after ?? "—"}</b>
             </div>
           `
     )}
-        ${n}
+        ${s}
       </div>
     `;
   }
@@ -10512,18 +10950,18 @@ let U = class extends w {
    * they stood; this says it in words, with the figures the faces cannot.
    */
   renderShareMoves(e, t) {
-    const r = Rn(e, t), a = (n) => z(n, this.currency, this.language), i = [
+    const r = rn(e, t), a = (s) => z(s, this.currency, this.language), i = [
       ...r.out.map(
-        (n) => o`<b>${this.localize("history_share_out").replace("{name}", this.nameOf(n))}</b>`
+        (s) => o`<b>${this.localize("history_share_out").replace("{name}", this.nameOf(s))}</b>`
       ),
       ...r.in.map(
-        (n) => o`<b>${this.localize("history_share_in").replace("{name}", this.nameOf(n))}</b>`
+        (s) => o`<b>${this.localize("history_share_in").replace("{name}", this.nameOf(s))}</b>`
       ),
       ...r.each ? [this.renderEach(a(r.each.before), a(r.each.after))] : r.moved.map(
-        (n) => o`${this.nameOf(n.member)} <s>${a(n.before)}</s> → <b>${a(n.after)}</b>`
+        (s) => o`${this.nameOf(s.member)} <s>${a(s.before)}</s> → <b>${a(s.after)}</b>`
       )
     ];
-    return i.length === 0 ? d : o`<div>${i.map((n, s) => o`${s > 0 ? " · " : ""}${n}`)}</div>`;
+    return i.length === 0 ? c : o`<div>${i.map((s, n) => o`${n > 0 ? " · " : ""}${s}`)}</div>`;
   }
   /** "each 22,10 → 29,47", with the figure it became in bold, in any word order. */
   renderEach(e, t) {
@@ -10552,9 +10990,9 @@ let U = class extends w {
                 aria-label=${this.localize("repeats")}
                 title=${this.localize("repeats")}
                 ><se-icon plain .icon=${"mdi:repeat"} fallback="↻" .size=${15}></se-icon
-              ></span>` : d}
+              ></span>` : c}
         </div>
-        ${r ? o`<div class="muted">${r}</div>` : d}
+        ${r ? o`<div class="muted">${r}</div>` : c}
         ${this.renderChanges(e)}
       </div>
       ${this.renderRestore(e)}
@@ -10568,11 +11006,11 @@ let U = class extends w {
   rhythmOf(e) {
     if (e.action !== "created" && e.action !== "deleted")
       return null;
-    const t = e.action === "created" ? "after" : "before", r = new Map(e.changes.map((c) => [c.field, c[t]])), a = r.get("every"), i = r.get("unit");
+    const t = e.action === "created" ? "after" : "before", r = new Map(e.changes.map((d) => [d.field, d[t]])), a = r.get("every"), i = r.get("unit");
     if (typeof a != "number" || i !== "day" && i !== "week" && i !== "month")
       return null;
-    const n = r.get("amount"), s = lt(a, i, this.localize);
-    return typeof n == "number" ? `${s} · ${z(n, String(r.get("currency") ?? this.currency), this.language)}` : s;
+    const s = r.get("amount"), n = ut(a, i, this.localize);
+    return typeof s == "number" ? `${n} · ${z(s, String(r.get("currency") ?? this.currency), this.language)}` : n;
   }
   /**
    * A run without the recurring expenses it holds alongside their own first
@@ -10601,14 +11039,14 @@ let U = class extends w {
     const t = this.withoutPlans(e);
     if (t.length === 1)
       return this.renderEvent(t[0]);
-    const r = t[0].id, a = this.unfolded.has(r), i = `${this.localize(`history_${t[0].action}`)} ${this.countOf(t)}`, n = di(t.at(-1).at, t[0].at, this.language), s = a ? t : t.slice(0, Yr);
+    const r = t[0].id, a = this.unfolded.has(r), i = `${this.localize(`history_${t[0].action}`)} ${this.countOf(t)}`, s = hi(t.at(-1).at, t[0].at, this.language), n = a ? t : t.slice(0, sa);
     return o`
       <div class="event">
-        ${this.renderWho(t[0], i, n)}
-        ${s.map((c) => this.renderWhat(c))}
-        ${t.length > Yr ? o`<button class="chip plain" @click=${() => this.toggleRun(r)}>
+        ${this.renderWho(t[0], i, s)}
+        ${n.map((d) => this.renderWhat(d))}
+        ${t.length > sa ? o`<button class="chip plain" @click=${() => this.toggleRun(r)}>
               ${a ? this.localize("done") : `${this.localize("see_all")} (${t.length})`}
-            </button>` : d}
+            </button>` : c}
       </div>
     `;
   }
@@ -10617,8 +11055,8 @@ let U = class extends w {
    * the way the reader's language joins a list.
    */
   countOf(e) {
-    const t = Gn.map((r) => {
-      const a = e.filter((n) => n.entity_type === r).length;
+    const t = cn.map((r) => {
+      const a = e.filter((s) => s.entity_type === r).length;
       if (a === 0)
         return null;
       if (r === "group")
@@ -10633,14 +11071,14 @@ let U = class extends w {
   }
   /** What an entry is called: its label, or who paid whom. */
   nameOfEntry(e) {
-    return e.entity_label ?? this.subjectOf(e)?.whose ?? this.localize(Wt[e.entity_type]);
+    return e.entity_label ?? this.subjectOf(e)?.whose ?? this.localize(Ft[e.entity_type]);
   }
   toggleRun(e) {
     const t = new Set(this.unfolded);
     t.delete(e) || t.add(e), this.unfolded = t;
   }
   renderEntry(e) {
-    const t = this.actorOf(e), r = t?.name ?? this.localize("someone"), a = this.stillThere(e) !== void 0 && this.openable.includes(e.entity_id), i = this.withSubject ? this.subjectOf(e) : null, n = Qr[e.action], s = o`
+    const t = this.actorOf(e), r = t?.name ?? this.localize("someone"), a = this.stillThere(e) !== void 0 && this.openable.includes(e.entity_id), i = this.withSubject ? this.subjectOf(e) : null, s = ia[e.action], n = o`
       <span class="actor">
         <!--
           The same face the rest of the panel shows: their Home Assistant photo
@@ -10660,9 +11098,9 @@ let U = class extends w {
         <se-icon
           class="pip"
           aria-hidden="true"
-          .icon=${n.icon}
-          .color=${n.color}
-          .fallback=${n.fallback}
+          .icon=${s.icon}
+          .color=${s.color}
+          .fallback=${s.fallback}
           .size=${15}
           .glyph=${0.82}
         ></se-icon>
@@ -10678,19 +11116,19 @@ let U = class extends w {
             three of ceremony.
           -->
           <span class="stamp">
-            <span class="when">${xe(e.at, this.language)}</span>
+            <span class="when">${ke(e.at, this.language)}</span>
             ${i ? o`<span class="whose">${i.whose}</span>
-                  <span class="sum">${i.money}</span>` : d}
+                  <span class="sum">${i.money}</span>` : c}
           </span>
         </div>
         <div class="what">${this.headline(e)}</div>
         ${this.renderChanges(e)} ${this.renderRestore(e)}
       </div>
-      ${a ? o`<span class="chevron">›</span>` : d}
+      ${a ? o`<span class="chevron">›</span>` : c}
     `;
     return a ? o`<button class="entry entry-button" @click=${() => this.pick(e)}>
-          ${s}
-        </button>` : o`<div class="entry">${s}</div>`;
+          ${n}
+        </button>` : o`<div class="entry">${n}</div>`;
   }
   pick(e) {
     this.dispatchEvent(
@@ -10708,7 +11146,7 @@ let U = class extends w {
    * somebody the backend would let do it.
    */
   renderRestore(e) {
-    return e.entity_type !== "expense" && e.entity_type !== "payment" || e.action !== "deleted" || !this.restorable.includes(e.entity_id) || this.stillThere(e) !== void 0 ? d : o`
+    return e.entity_type !== "expense" && e.entity_type !== "payment" || e.action !== "deleted" || !this.restorable.includes(e.entity_id) || this.stillThere(e) !== void 0 ? c : o`
       <button class="chip restore" @click=${() => this.restore(e)}>
         ${this.localize("restore_entry")}
       </button>
@@ -10778,10 +11216,10 @@ let U = class extends w {
     const r = t.get("amount");
     if (typeof r != "number")
       return null;
-    const a = String(t.get("currency") ?? this.currency), i = t.get("paid_by_member_id"), n = typeof i == "string" ? this.nameOf(i) : `${this.nameOf(String(t.get("from_member_id")))} → ${this.nameOf(
+    const a = String(t.get("currency") ?? this.currency), i = t.get("paid_by_member_id"), s = typeof i == "string" ? this.nameOf(i) : `${this.nameOf(String(t.get("from_member_id")))} → ${this.nameOf(
       String(t.get("to_member_id"))
     )}`;
-    return { money: z(r, a, this.language), whose: n };
+    return { money: z(r, a, this.language), whose: s };
   }
   /**
    * What the deletion of this entry's thing froze, field by field.
@@ -10806,7 +11244,7 @@ let U = class extends w {
   /** What a member goes by, or "?" rather than a ULID leaking into a column. */
   nameOf(e) {
     const t = this.members.find((r) => r.id === e);
-    return t ? ui(t.name) : "?";
+    return t ? gi(t.name) : "?";
   }
   /**
    * What happened, in one line.
@@ -10815,7 +11253,7 @@ let U = class extends w {
    * group journal, which one.
    */
   headline(e) {
-    const t = this.localize, r = t(Wt[e.entity_type]), a = t(`history_${e.action}`), i = this.withSubject && e.entity_label ? ` "${e.entity_label}"` : "";
+    const t = this.localize, r = t(Ft[e.entity_type]), a = t(`history_${e.action}`), i = this.withSubject && e.entity_label ? ` "${e.entity_label}"` : "";
     return `${a} ${r}${i}`;
   }
   /**
@@ -10830,16 +11268,16 @@ let U = class extends w {
    */
   renderChanges(e) {
     if (e.action !== "updated")
-      return d;
-    const t = this.changeContext(e), r = e.changes.map((i) => ({ field: i.field, read: Fr(i, t) })).filter((i) => i.read !== null), a = (i, n) => i === "color" ? o`<span class="swatch" role="img" aria-label=${n} style=${`background:${n}`}></span>` : n;
+      return c;
+    const t = this.changeContext(e), r = e.changes.map((i) => ({ field: i.field, read: ea(i, t) })).filter((i) => i.read !== null), a = (i, s) => i === "color" ? o`<span class="swatch" role="img" aria-label=${s} style=${`background:${s}`}></span>` : s;
     return o`
       ${r.map(
-      ({ field: i, read: n }) => o`
+      ({ field: i, read: s }) => o`
           <div class="change">
-            <span class="field">${n.label}</span>
-            ${n.before === null ? d : o`<span class="before">${a(i, n.before)}</span>
+            <span class="field">${s.label}</span>
+            ${s.before === null ? c : o`<span class="before">${a(i, s.before)}</span>
                   <span class="arrow">→</span>`}
-            ${n.after === null ? o`<span class="after">—</span>` : o`<span class="after">${a(i, n.after)}</span>`}
+            ${s.after === null ? o`<span class="after">—</span>` : o`<span class="after">${a(i, s.after)}</span>`}
           </div>
         `
     )}
@@ -10891,7 +11329,7 @@ let U = class extends w {
 };
 U.styles = [
   j,
-  or,
+  ur,
   x`
       :host {
         display: block;
@@ -11176,57 +11614,57 @@ U.styles = [
       }
     `
 ];
-J([
+Q([
   l({ attribute: !1 })
 ], U.prototype, "localize", 2);
-J([
+Q([
   l({ attribute: !1 })
 ], U.prototype, "revisions", 2);
-J([
+Q([
   l({ attribute: !1 })
 ], U.prototype, "members", 2);
-J([
+Q([
   l({ attribute: !1 })
 ], U.prototype, "categories", 2);
-J([
+Q([
   l({ type: String })
 ], U.prototype, "currency", 2);
-J([
+Q([
   l({ type: String })
 ], U.prototype, "paidIn", 2);
-J([
+Q([
   l({ type: String })
 ], U.prototype, "language", 2);
-J([
+Q([
   l({ type: Boolean })
 ], U.prototype, "withSubject", 2);
-J([
+Q([
   l({ attribute: !1 })
 ], U.prototype, "expenses", 2);
-J([
+Q([
   l({ attribute: !1 })
 ], U.prototype, "payments", 2);
-J([
+Q([
   l({ attribute: !1 })
 ], U.prototype, "openable", 2);
-J([
+Q([
   l({ attribute: !1 })
 ], U.prototype, "restorable", 2);
-J([
+Q([
   l({ type: String })
 ], U.prototype, "meId", 2);
-J([
+Q([
   u()
 ], U.prototype, "unfolded", 2);
-U = J([
+U = Q([
   $("se-history")
 ], U);
-var Bn = Object.defineProperty, Ln = Object.getOwnPropertyDescriptor, ee = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Ln(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Bn(t, r, i), i;
+var dn = Object.defineProperty, un = Object.getOwnPropertyDescriptor, ee = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? un(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && dn(t, r, i), i;
 };
-let L = class extends w {
+let W = class extends w {
   constructor() {
     super(...arguments), this.members = [], this.categories = [], this.currency = "EUR", this.paidIn = "", this.language = "en", this.open = !1, this.busy = !1, this.toggle = async () => {
       if (this.open = !this.open, !(!this.open || this.revisions || this.busy)) {
@@ -11252,7 +11690,7 @@ let L = class extends w {
           </button>
         </div>
 
-        ${this.open ? this.renderBody() : d}
+        ${this.open ? this.renderBody() : c}
       </div>
     `;
   }
@@ -11270,7 +11708,7 @@ let L = class extends w {
     `;
   }
 };
-L.styles = [
+W.styles = [
   j,
   x`
       .head {
@@ -11284,59 +11722,59 @@ L.styles = [
 ];
 ee([
   l({ attribute: !1 })
-], L.prototype, "api", 2);
+], W.prototype, "api", 2);
 ee([
   l({ attribute: !1 })
-], L.prototype, "localize", 2);
+], W.prototype, "localize", 2);
 ee([
   l({ type: String })
-], L.prototype, "groupId", 2);
+], W.prototype, "groupId", 2);
 ee([
   l({ type: String })
-], L.prototype, "entityId", 2);
+], W.prototype, "entityId", 2);
 ee([
   l({ attribute: !1 })
-], L.prototype, "members", 2);
+], W.prototype, "members", 2);
 ee([
   l({ attribute: !1 })
-], L.prototype, "categories", 2);
+], W.prototype, "categories", 2);
 ee([
   l({ type: String })
-], L.prototype, "currency", 2);
+], W.prototype, "currency", 2);
 ee([
   l({ type: String })
-], L.prototype, "paidIn", 2);
+], W.prototype, "paidIn", 2);
 ee([
   l({ type: String })
-], L.prototype, "language", 2);
+], W.prototype, "language", 2);
 ee([
   u()
-], L.prototype, "open", 2);
+], W.prototype, "open", 2);
 ee([
   u()
-], L.prototype, "revisions", 2);
+], W.prototype, "revisions", 2);
 ee([
   u()
-], L.prototype, "busy", 2);
+], W.prototype, "busy", 2);
 ee([
   u()
-], L.prototype, "error", 2);
-L = ee([
+], W.prototype, "error", 2);
+W = ee([
   $("se-entity-history")
-], L);
-var Wn = Object.defineProperty, Hn = Object.getOwnPropertyDescriptor, wt = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Hn(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Wn(t, r, i), i;
+], W);
+var pn = Object.defineProperty, hn = Object.getOwnPropertyDescriptor, kt = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? hn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && pn(t, r, i), i;
 };
-let qe = class extends w {
+let Be = class extends w {
   constructor() {
     super(...arguments), this.label = "", this.value = "", this.options = [], this.disabled = !1;
   }
   render() {
     return o`
-      ${this.label ? o`<label>${this.label}</label>` : d}
-      <div class="seg" role="group" aria-label=${this.label || d}>
+      ${this.label ? o`<label>${this.label}</label>` : c}
+      <div class="seg" role="group" aria-label=${this.label || c}>
         ${this.options.map(
       (e) => o`
             <button
@@ -11363,7 +11801,7 @@ let qe = class extends w {
     ));
   }
 };
-qe.styles = x`
+Be.styles = x`
     :host {
       display: block;
     }
@@ -11430,68 +11868,38 @@ qe.styles = x`
       outline-offset: 1px;
     }
   `;
-wt([
+kt([
   l({ type: String })
-], qe.prototype, "label", 2);
-wt([
+], Be.prototype, "label", 2);
+kt([
   l({ type: String })
-], qe.prototype, "value", 2);
-wt([
+], Be.prototype, "value", 2);
+kt([
   l({ attribute: !1 })
-], qe.prototype, "options", 2);
-wt([
+], Be.prototype, "options", 2);
+kt([
   l({ type: Boolean })
-], qe.prototype, "disabled", 2);
-qe = wt([
+], Be.prototype, "disabled", 2);
+Be = kt([
   $("se-segmented")
-], qe);
-const Kn = 2;
-function Ue(e) {
-  return e.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
-}
-function Fn(e, t, r = 3) {
-  const a = Ue(t);
-  if (a.length < Kn)
-    return [];
-  const i = /* @__PURE__ */ new Map();
-  for (const n of e) {
-    if (n.amount < 0)
-      continue;
-    const s = Ue(n.title), c = i.get(s) ?? { spellings: /* @__PURE__ */ new Map(), count: 0, latest: n }, p = n.title.trim().replace(/\s+/g, " ");
-    c.spellings.set(p, (c.spellings.get(p) ?? 0) + 1), c.count += 1, n.expense_date > c.latest.expense_date && (c.latest = n), i.set(s, c);
-  }
-  return i.has(a) ? [] : [...i.entries()].filter(([n]) => n.includes(a)).sort(
-    ([n, s], [c, p]) => Number(c.startsWith(a)) - Number(n.startsWith(a)) || p.count - s.count || p.latest.expense_date.localeCompare(s.latest.expense_date)
-  ).slice(0, r).map(([, n]) => ({
-    title: [...n.spellings.entries()].sort((s, c) => c[1] - s[1])[0][0],
-    count: n.count,
-    categoryId: n.latest.category_id ?? null
-  }));
-}
-function Vn(e, t) {
-  const r = [...e].map((n) => Ue(n) || n).join(""), a = Ue(t), i = r.toLowerCase().indexOf(a);
-  return i < 0 || r.length !== e.length ? [e, "", ""] : [e.slice(0, i), e.slice(i, i + a.length), e.slice(i + a.length)];
-}
-var Zn = Object.defineProperty, Jn = Object.getOwnPropertyDescriptor, f = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Jn(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Zn(t, r, i), i;
+], Be);
+var mn = Object.defineProperty, gn = Object.getOwnPropertyDescriptor, f = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? gn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && mn(t, r, i), i;
 };
-function Qn(e, t) {
+function _n(e, t) {
   if (e === null || t === null)
     return !1;
-  const r = (i) => Object.entries(i).filter(([, n]) => n !== 0), a = r(e);
-  return a.length === r(t).length && a.every(([i, n]) => t[i] === n);
+  const r = (i) => Object.entries(i).filter(([, s]) => s !== 0), a = r(e);
+  return a.length === r(t).length && a.every(([i, s]) => t[i] === s);
 }
 let _ = class extends w {
   constructor() {
-    super(...arguments), this.members = [], this.categories = [], this.expenses = [], this.refunds = [], this.openable = [], this.meId = null, this.startRefund = !1, this.recurringEditable = !1, this.language = "en", this.repeating = !1, this.repeatOpen = !1, this.every = 1, this.unit = "month", this.endsOn = "", this.endsOnADate = !1, this.paused = !1, this.confirmingStop = !1, this.expenseTitle = "", this.description = "", this.amountInput = "", this.refunding = !1, this.paidBy = "", this.date = pa(), this.categoryId = "", this.rule = null, this.borrowedRule = null, this.ownSplit = !1, this.refundOf = "", this.showRefunds = !1, this.touched = !1, this.busy = !1, this.confirmingDelete = !1, this.editingSplit = !1, this.showDescription = !1, this.currency = "", this.rate = null, this.naming = !1, this.takeFirstName = (e) => {
-      const t = this.names()[0];
-      e.key === "Enter" && t && (e.preventDefault(), this.takeName(t));
-    }, this.pickCategory = (e) => {
+    super(...arguments), this.members = [], this.categories = [], this.expenses = [], this.refunds = [], this.openable = [], this.meId = null, this.startRefund = !1, this.recurringEditable = !1, this.language = "en", this.repeating = !1, this.repeatOpen = !1, this.every = 1, this.unit = "month", this.endsOn = "", this.endsOnADate = !1, this.paused = !1, this.confirmingStop = !1, this.expenseTitle = "", this.description = "", this.amountInput = "", this.refunding = !1, this.paidBy = "", this.date = _a(), this.categoryId = "", this.rule = null, this.borrowedRule = null, this.ownSplit = !1, this.refundOf = "", this.showRefunds = !1, this.touched = !1, this.busy = !1, this.confirmingDelete = !1, this.editingSplit = !1, this.showDescription = !1, this.currency = "", this.rate = null, this.pickCategory = (e) => {
       this.categoryId = e.detail.value, this.touched = !0, this.rule = null, this.borrowedRule = null, this.ownSplit = !1;
     }, this.pickCurrency = (e) => {
-      this.currency = e.target.value, this.rate = this.currency === this.group.currency ? ne : null, this.touched = !0;
+      this.currency = e.target.value, this.rate = this.currency === this.group.currency ? oe : null, this.touched = !0;
     }, this.handleRate = (e) => {
       (e.detail.currency !== this.currency || e.detail.rate !== this.rate) && (this.touched = !0), this.currency = e.detail.currency, this.rate = e.detail.rate;
     }, this.setAmount = (e) => {
@@ -11508,13 +11916,13 @@ let _ = class extends w {
       const t = this.expenses.find((r) => r.id === this.refundOf);
       if (t !== void 0) {
         this.members.some((a) => a.id === t.paid_by_member_id) && (this.paidBy = t.paid_by_member_id), this.expenseTitle.trim() === "" && (this.expenseTitle = t.title), this.categoryId = t.category_id ?? "", this.description.trim() === "" && t.description && (this.description = t.description, this.showDescription = !0);
-        const r = Oe(this.amountInput);
-        (r === null || Math.abs(r) > t.amount) && (this.amountInput = nt(t.amount, this.language), this.currency = t.currency, this.rate = t.currency === this.group.currency ? ne : null);
+        const r = Ie(this.amountInput);
+        (r === null || Math.abs(r) > t.amount) && (this.amountInput = lt(t.amount, this.language), this.currency = t.currency, this.rate = t.currency === this.group.currency ? oe : null);
       }
       this.applyRefundSplit(!0);
     }, this.takeRule = (e) => {
       const t = e.detail.rule, r = this.signedAmount();
-      Qn(
+      _n(
         this.resolvedWith(t ?? this.defaultRule(), r),
         this.resolved(r)
       ) || (this.touched = !0), e.detail.byUser && (this.ownSplit = !0), this.rule = t;
@@ -11536,12 +11944,12 @@ let _ = class extends w {
         title: this.expenseTitle.trim(),
         amount: e,
         paid_by_member_id: this.paidBy,
-        expense_date: nr(this.date),
+        expense_date: cr(this.date),
         category_id: this.categoryId || null,
         description: this.description.trim() || null,
-        shares: Object.entries(t).map(([n, s]) => ({
-          member_id: n,
-          amount: s
+        shares: Object.entries(t).map(([s, n]) => ({
+          member_id: s,
+          amount: n
         })),
         // The shares are the truth, but the rule has to travel with them, or
         // reopening the expense could only ever spell the amounts back out.
@@ -11560,16 +11968,16 @@ let _ = class extends w {
         refund_of: e < 0 && this.refundOf || null
       }, { group_id: a, ...i } = r;
       try {
-        const n = this.expense ? await this.api.updateExpense(this.expense.id, i) : await this.create(r);
+        const s = this.expense ? await this.api.updateExpense(this.expense.id, i) : await this.create(r);
         this.dispatchEvent(
           new CustomEvent("expense-saved", {
-            detail: { expense: n },
+            detail: { expense: s },
             bubbles: !0,
             composed: !0
           })
         );
-      } catch (n) {
-        this.error = C(n, this.localize);
+      } catch (s) {
+        this.error = C(s, this.localize);
       } finally {
         this.busy = !1;
       }
@@ -11618,10 +12026,10 @@ let _ = class extends w {
     if (!this.expense) {
       this.paidBy = this.meId ?? this.members[0]?.id ?? "";
       const t = this.group.default_category_id;
-      this.categoryId = this.categories.some((r) => r.id === t) ? t : "", this.currency = this.group.currency, this.rate = ne, this.refunding = this.startRefund;
+      this.categoryId = this.categories.some((r) => r.id === t) ? t : "", this.currency = this.group.currency, this.rate = oe, this.refunding = this.startRefund;
       return;
     }
-    this.expenseTitle = this.expense.title, this.description = this.expense.description ?? "", this.refunding = this.expense.amount < 0, this.amountInput = nt(Math.abs(this.expense.amount), this.language), this.refundOf = this.expense.refund_of ?? "", this.paidBy = this.expense.paid_by_member_id, this.date = ht(this.expense.expense_date), this.categoryId = this.expense.category_id ?? "", this.rule = this.expense.split_rule ?? this.ruleFromStoredShares(), this.ownSplit = this.rule !== null, this.showDescription = this.description !== "", this.currency = this.expense.currency, this.rate = this.expense.exchange_rate;
+    this.expenseTitle = this.expense.title, this.description = this.expense.description ?? "", this.refunding = this.expense.amount < 0, this.amountInput = lt(Math.abs(this.expense.amount), this.language), this.refundOf = this.expense.refund_of ?? "", this.paidBy = this.expense.paid_by_member_id, this.date = _t(this.expense.expense_date), this.categoryId = this.expense.category_id ?? "", this.rule = this.expense.split_rule ?? this.ruleFromStoredShares(), this.ownSplit = this.rule !== null, this.showDescription = this.description !== "", this.currency = this.expense.currency, this.rate = this.expense.exchange_rate;
   }
   /**
    * Open on what a recurring expense proposes.
@@ -11638,10 +12046,10 @@ let _ = class extends w {
    */
   fillFrom(e) {
     const t = this.template === void 0;
-    this.expenseTitle = e.title, this.description = e.description ?? "", this.showDescription = this.description !== "", this.amountInput = nt(
+    this.expenseTitle = e.title, this.description = e.description ?? "", this.showDescription = this.description !== "", this.amountInput = lt(
       t ? e.latest_amount ?? e.amount : e.amount,
       this.language
-    ), this.paidBy = e.paid_by_member_id, this.categoryId = e.category_id ?? "", this.date = e.next_due ?? e.anchor, this.rule = e.split_rule, this.ownSplit = e.split_rule !== null, this.currency = e.currency, this.rate = e.currency === this.group.currency ? ne : null, this.every = e.every, this.unit = e.unit, this.endsOn = e.ends_on ?? "", this.endsOnADate = e.ends_on !== null, this.paused = e.paused;
+    ), this.paidBy = e.paid_by_member_id, this.categoryId = e.category_id ?? "", this.date = e.next_due ?? e.anchor, this.rule = e.split_rule, this.ownSplit = e.split_rule !== null, this.currency = e.currency, this.rate = e.currency === this.group.currency ? oe : null, this.every = e.every, this.unit = e.unit, this.endsOn = e.ends_on ?? "", this.endsOnADate = e.ends_on !== null, this.paused = e.paused;
   }
   /**
    * Reproduce the stored shares as a rule.
@@ -11686,7 +12094,7 @@ let _ = class extends w {
   }
   /** The same, on a rule that is not this dialog's yet. */
   resolvedWith(e, t) {
-    return t === null || !this.paidBy || this.members.length === 0 ? null : dr({
+    return t === null || !this.paidBy || this.members.length === 0 ? null : hr({
       amount: t,
       payerId: this.paidBy,
       memberIds: this.members.map((r) => r.id),
@@ -11702,7 +12110,7 @@ let _ = class extends w {
    * on it is a size.
    */
   signedAmount() {
-    const e = Oe(this.amountInput);
+    const e = Ie(this.amountInput);
     return e === null ? null : this.refunding ? -Math.abs(e) : Math.abs(e);
   }
   render() {
@@ -11715,9 +12123,9 @@ let _ = class extends w {
         @dialog-closed=${this.cancel}
       >
         <div class="stack">
-          ${this.error ? o`<div class="error">${this.error}</div>` : d}
+          ${this.error ? o`<div class="error">${this.error}</div>` : c}
 
-          ${this.occurrence ? this.renderDue(this.occurrence) : d}
+          ${this.occurrence ? this.renderDue(this.occurrence) : c}
 
           <!--
             Which way the money went, asked outright and first, the way the
@@ -11727,7 +12135,7 @@ let _ = class extends w {
             nothing on screen said so. Typing one still does it; it now moves
             this instead of hiding in the figure.
           -->
-          ${i ? d : o`<se-segmented
+          ${i ? c : o`<se-segmented
             .label=${e("kind_label")}
             .value=${this.refunding ? "refund" : "expense"}
             .options=${[
@@ -11737,25 +12145,25 @@ let _ = class extends w {
             @value-changed=${this.pickWay}
           ></se-segmented>`}
 
-          <div
-            class="titled"
-            @focusin=${() => this.naming = !0}
-            @focusout=${() => this.naming = !1}
-            @keydown=${this.takeFirstName}
-          >
-            <se-field
-              .label=${e("expense_title")}
-              .value=${this.expenseTitle}
-              required
-              placeholder=${e(
+          <!--
+            Names already in use offered under it, on a new purchase only: an
+            expense being changed already has its name, an occurrence its
+            recurring one, and a refund names the purchase it answers.
+          -->
+          <se-title-field
+            .localize=${this.localize}
+            .label=${e("expense_title")}
+            .value=${this.expenseTitle}
+            required
+            placeholder=${e(
       r ? "refund_title_example" : "expense_title_example"
     )}
-              @value-changed=${(n) => {
-      this.typed("expenseTitle", n.detail.value), this.naming = !0;
-    }}
-            ></se-field>
-            ${this.renderNames()}
-          </div>
+            .expenses=${this.expenses}
+            .categories=${this.categories}
+            .offering=${!(this.expense || this.template || this.occurrence || this.refunding)}
+            @value-changed=${(s) => this.typed("expenseTitle", s.detail.value)}
+            @name-picked=${(s) => this.takeName(s.detail.suggestion)}
+          ></se-title-field>
 
           <div class="pair">
             <se-field
@@ -11763,7 +12171,7 @@ let _ = class extends w {
               .value=${this.amountInput}
               required
               decimal
-              placeholder=${bt(85.42, 2, this.language)}
+              placeholder=${xt(85.42, 2, this.language)}
               @value-changed=${this.setAmount}
             >
               <!--
@@ -11780,9 +12188,9 @@ let _ = class extends w {
                 @change=${this.pickCurrency}
               >
                 ${this.currencies().map(
-      (n) => o`
-                    <option value=${n} ?selected=${n === this.currency}>
-                      ${n}
+      (s) => o`
+                    <option value=${s} ?selected=${s === this.currency}>
+                      ${s}
                     </option>
                   `
     )}
@@ -11798,7 +12206,7 @@ let _ = class extends w {
               type="date"
               .language=${this.language}
               .value=${this.date}
-              @value-changed=${(n) => this.typed("date", n.detail.value)}
+              @value-changed=${(s) => this.typed("date", s.detail.value)}
             ></se-field>
           </div>
 
@@ -11811,22 +12219,22 @@ let _ = class extends w {
         this.language
       )
     )}
-              </div>` : d}
+              </div>` : c}
 
           <div class="pair">
             <!-- Whoever is out of pocket for it, or whoever got the money. -->
             <se-select
               .label=${e(r ? "refunded_to" : "paid_by")}
               .value=${this.paidBy}
-              .options=${this.members.map((n) => ({ value: n.id, label: n.name }))}
-              @value-changed=${(n) => this.typed("paidBy", n.detail.value)}
+              .options=${this.members.map((s) => ({ value: s.id, label: s.name }))}
+              @value-changed=${(s) => this.typed("paidBy", s.detail.value)}
             ></se-select>
 
             <se-select
               .label=${e("category")}
               .value=${this.categoryId}
               .placeholder=${e("no_category")}
-              .options=${this.categories.map((n) => ({ value: n.id, label: n.name }))}
+              .options=${this.categories.map((s) => ({ value: s.id, label: s.name }))}
               @value-changed=${this.pickCategory}
             ></se-select>
           </div>
@@ -11836,7 +12244,7 @@ let _ = class extends w {
             recurring expense itself, which converts nothing: each occurrence is
             converted on its own day, when it is confirmed.
           -->
-          ${this.template ? d : o`<se-currency-field
+          ${this.template ? c : o`<se-currency-field
                 .api=${this.api}
                 .localize=${this.localize}
                 .groupId=${this.group.id}
@@ -11854,7 +12262,7 @@ let _ = class extends w {
                   .label=${e("description")}
                   .value=${this.description}
                   placeholder=${e("description_placeholder")}
-                  @value-changed=${(n) => this.typed("description", n.detail.value)}
+                  @value-changed=${(s) => this.typed("description", s.detail.value)}
                 ></se-field>
               ` : o`
                 <button class="link" @click=${() => this.showDescription = !0}>
@@ -11897,7 +12305,7 @@ let _ = class extends w {
                   ></se-expense-picker>
                   ${this.renderJump()}
                 </div>
-              ` : d}
+              ` : c}
 
           ${this.renderSplit(t)}
 
@@ -11919,7 +12327,7 @@ let _ = class extends w {
                       ${e("refunds")} ·
                       ${z(
       this.refunds.reduce(
-        (n, s) => n + Math.abs(s.converted_amount),
+        (s, n) => s + Math.abs(n.converted_amount),
         0
       ),
       this.group.currency,
@@ -11942,9 +12350,9 @@ let _ = class extends w {
                     everywhere but here — the one place it is read beside the
                     purchase it answers.
                   -->
-                  ${this.showRefunds ? this.refunds.map((n) => this.renderRefund(n)) : d}
+                  ${this.showRefunds ? this.refunds.map((s) => this.renderRefund(s)) : c}
                 </div>
-              ` : d}
+              ` : c}
 
           <!--
             Only once there is a past to read: a new expense has none. Read in
@@ -11965,21 +12373,21 @@ let _ = class extends w {
                   .paidIn=${(this.expense ?? this.template).currency}
                   .language=${this.language}
                 ></se-entity-history>
-              ` : d}
+              ` : c}
         </div>
 
         ${this.confirmingDelete ? o`<div slot="banner" class="warning">
               ${e(r ? "confirm_delete_refund" : "confirm_delete_expense")}
-            </div>` : d}
+            </div>` : c}
 
         ${this.confirmingStop ? o`<div slot="banner" class="warning">
               ${e("confirm_stop_recurring")}
-            </div>` : d}
+            </div>` : c}
 
         <!-- Only while what was armed is still somewhere on screen. -->
         ${this.leavingTo !== void 0 && this.visibleTargets(r).includes(this.leavingTo) ? o`<div slot="banner" class="warning">
               ${e("confirm_leave_entry")}
-            </div>` : d}
+            </div>` : c}
 
         ${this.renderActions(t)}
       </se-dialog>
@@ -12034,7 +12442,7 @@ let _ = class extends w {
               ${this.confirmingStop ? t("confirm_delete") : t("stop")}
             </se-button>
             <span slot="actions" class="spacer"></span>
-          ` : d;
+          ` : c;
     return o`
       ${r}
       <se-button slot="actions" variant="text" @click=${this.cancel}>
@@ -12051,10 +12459,10 @@ let _ = class extends w {
   }
   /** "Due Fri, Oct 24 · every 2 months", over the occurrence being checked. */
   renderDue(e) {
-    const t = lt(e.every, e.unit, this.localize);
+    const t = ut(e.every, e.unit, this.localize);
     return o`
       <div class="muted">
-        ${this.localize("occurrence_heading").replace("{date}", Fe(e.next_due ?? e.anchor, this.language)).replace("{rhythm}", t.charAt(0).toLocaleLowerCase(this.language) + t.slice(1))}
+        ${this.localize("occurrence_heading").replace("{date}", Je(e.next_due ?? e.anchor, this.language)).replace("{rhythm}", t.charAt(0).toLocaleLowerCase(this.language) + t.slice(1))}
       </div>
     `;
   }
@@ -12072,7 +12480,7 @@ let _ = class extends w {
       return this.renderOrigin();
     const e = this.localize;
     if (!(!this.expense && !this.refunding && !this.occurrence))
-      return d;
+      return c;
     const r = this.template !== void 0 || this.repeating, a = o`
       <se-icon
         class="fold-icon ${r ? "on" : ""}"
@@ -12083,7 +12491,7 @@ let _ = class extends w {
       ></se-icon>
       <span class="fold-title">${e("repeat")}</span>
       <span class="fold-value ${r ? "on" : ""}">
-        ${r ? lt(this.every, this.unit, e) : e("repeat_never")}
+        ${r ? ut(this.every, this.unit, e) : e("repeat_never")}
       </span>
     `;
     return this.template ? o`
@@ -12107,7 +12515,7 @@ let _ = class extends w {
             .size=${22}
           ></se-icon>
         </button>
-        ${this.repeatOpen ? o`<div class="fold-body">${this.renderRhythm()}</div>` : d}
+        ${this.repeatOpen ? o`<div class="fold-body">${this.renderRhythm()}</div>` : c}
       </div>
     `;
   }
@@ -12128,15 +12536,15 @@ let _ = class extends w {
         class="units"
         .value=${t ? this.unit : "never"}
         .options=${this.template ? r : [{ value: "never", label: e("repeat_never") }, ...r]}
-        @value-changed=${(n) => {
-      const s = n.detail.value;
-      this.repeating = s !== "never", s !== "never" && (this.unit = s), this.touched = !0;
+        @value-changed=${(s) => {
+      const n = s.detail.value;
+      this.repeating = n !== "never", n !== "never" && (this.unit = n), this.touched = !0;
     }}
       ></se-segmented>
     `;
     if (!t)
       return a;
-    const i = this.date === "" ? null : En(this.date, this.every, this.unit, 1);
+    const i = this.date === "" ? null : Vs(this.date, this.every, this.unit, 1);
     return o`
       ${a}
 
@@ -12164,8 +12572,8 @@ let _ = class extends w {
       { value: "none", label: e("no_end") },
       { value: "date", label: e("on_a_date") }
     ]}
-          @value-changed=${(n) => {
-      this.endsOnADate = n.detail.value === "date", this.touched = !0;
+          @value-changed=${(s) => {
+      this.endsOnADate = s.detail.value === "date", this.touched = !0;
     }}
         ></se-select>
         ${this.endsOnADate ? o`<se-field
@@ -12173,10 +12581,10 @@ let _ = class extends w {
               type="date"
               .language=${this.language}
               .value=${this.endsOn}
-              @value-changed=${(n) => {
-      this.endsOn = n.detail.value, this.touched = !0;
+              @value-changed=${(s) => {
+      this.endsOn = s.detail.value, this.touched = !0;
     }}
-            ></se-field>` : d}
+            ></se-field>` : c}
       </div>
 
       ${this.template ? o`
@@ -12184,15 +12592,15 @@ let _ = class extends w {
               <input
                 type="checkbox"
                 .checked=${this.paused}
-                @change=${(n) => {
-      this.paused = n.target.checked, this.touched = !0;
+                @change=${(s) => {
+      this.paused = s.target.checked, this.touched = !0;
     }}
               />
               <span>${e("pause_it")}</span>
             </label>
             <div class="muted hint">${e("template_hint")}</div>
-          ` : i === null ? d : o`<div class="muted hint">
-              ${e("repeat_hint").replace("{date}", Fe(i, this.language))}
+          ` : i === null ? c : o`<div class="muted hint">
+              ${e("repeat_hint").replace("{date}", Je(i, this.language))}
             </div>`}
     `;
   }
@@ -12222,15 +12630,15 @@ let _ = class extends w {
           ></se-icon>
           <span class="fold-title">${e("repeats")}</span>
           <span class="fold-value ${t ? "on" : ""}">
-            ${t ? lt(t.every, t.unit, e) : e("recurring_stopped")}
+            ${t ? ut(t.every, t.unit, e) : e("recurring_stopped")}
           </span>
         </div>
         ${t ? o`<div class="fold-body">
               <div class="muted">${this.stateOf(t)}</div>
               ${a ? o`<button class="link jump" @click=${() => this.jumpTo(t.id, !0)}>
                     ${e(r ? "confirm_leave" : "open_recurring")}
-                  </button>` : d}
-            </div>` : d}
+                  </button>` : c}
+            </div>` : c}
       </div>
     `;
   }
@@ -12241,7 +12649,7 @@ let _ = class extends w {
       return t("status_paused");
     if (e.next_due === null)
       return t("recurring_stopped");
-    const r = Fe(e.next_due, this.language);
+    const r = Je(e.next_due, this.language);
     return t(e.waiting > 0 ? "recurring_waiting_since" : "recurring_next").replace(
       "{date}",
       r
@@ -12273,7 +12681,7 @@ let _ = class extends w {
           </button>
         </div>
 
-        ${this.editingSplit ? d : this.renderSummary(e)}
+        ${this.editingSplit ? c : this.renderSummary(e)}
 
         <!--
           Kept mounted while folded: it owns the rule and resolves it. On the
@@ -12328,7 +12736,7 @@ let _ = class extends w {
    * the category fills the screen in, and it stays yours to overwrite.
    */
   renderEditor(e) {
-    return _a(
+    return va(
       `${this.categoryId}|${this.refundOf}|${JSON.stringify(this.borrowedRule)}`,
       o`
         <se-split-rule-editor
@@ -12345,39 +12753,12 @@ let _ = class extends w {
     );
   }
   /**
-   * The names worth offering while a new expense's title is typed.
-   *
-   * Only on a new purchase: an expense being changed already has its name, an
-   * occurrence its recurring one, and a refund names the purchase it answers.
-   */
-  names() {
-    return !this.naming || this.expense || this.template || this.occurrence || this.refunding ? [] : Fn(this.expenses, this.expenseTitle);
-  }
-  renderNames() {
-    const e = this.names();
-    if (e.length === 0)
-      return d;
-    const t = this.localize;
-    return o`
-      <div class="names" @pointerdown=${(r) => r.preventDefault()}>
-        ${e.map((r) => {
-      const [a, i, n] = Vn(r.title, this.expenseTitle), s = this.categories.find((p) => p.id === r.categoryId), c = r.count === 1 ? t("used_once") : t("used_times").replace("{n}", String(r.count));
-      return o`
-            <button type="button" class="name" @click=${() => this.takeName(r)}>
-              ${a}<b>${i}</b>${n}
-              <span class="muted">${s ? `${s.name} · ${c}` : c}</span>
-            </button>
-          `;
-    })}
-      </div>
-    `;
-  }
-  /**
-   * Take a name already in use, and the category it was last filed under:
-   * never the amount, which is the one thing that is new every time.
+   * A name already in use was taken — the title comes with it — so take the
+   * category it was last filed under too: never the amount, which is the one
+   * thing that is new every time.
    */
   takeName(e) {
-    this.typed("expenseTitle", e.title), this.naming = !1, e.categoryId && e.categoryId !== this.categoryId && this.categories.some((t) => t.id === e.categoryId) && this.pickCategory(new CustomEvent("value-changed", { detail: { value: e.categoryId } }));
+    e.categoryId && e.categoryId !== this.categoryId && this.categories.some((t) => t.id === e.categoryId) && this.pickCategory(new CustomEvent("value-changed", { detail: { value: e.categoryId } }));
   }
   /** Take what somebody typed into a field, and remember that they typed it. */
   typed(e, t) {
@@ -12385,7 +12766,7 @@ let _ = class extends w {
   }
   /** Every currency a rate can be had for, and the group's, which may not be. */
   currencies() {
-    return [.../* @__PURE__ */ new Set([...jt, this.group.currency, this.currency])].sort();
+    return [.../* @__PURE__ */ new Set([...Ot, this.group.currency, this.currency])].sort();
   }
   /**
    * Whether the expense can be saved.
@@ -12495,18 +12876,18 @@ let _ = class extends w {
     };
     if (this.resolvedWith(r, t) !== null)
       return r;
-    const a = new Set(this.members.map((s) => s.id)), i = {};
-    for (const s of e.shares ?? [])
-      if (s.amount !== 0) {
-        if (!a.has(s.member_id))
+    const a = new Set(this.members.map((n) => n.id)), i = {};
+    for (const n of e.shares ?? [])
+      if (n.amount !== 0) {
+        if (!a.has(n.member_id))
           return null;
-        i[s.member_id] = s.amount;
+        i[n.member_id] = n.amount;
       }
-    const n = ga(i, t);
-    return n === null ? null : {
+    const s = ba(i, t);
+    return s === null ? null : {
       envelope: 0,
       participants: null,
-      remainder: { members: Object.keys(n), fixed: n, percent: {} }
+      remainder: { members: Object.keys(s), fixed: s, percent: {} }
     };
   }
   /**
@@ -12523,7 +12904,7 @@ let _ = class extends w {
    */
   renderJump() {
     if (!this.mayReachPurchase())
-      return d;
+      return c;
     const e = this.leavingTo === this.refundOf;
     return o`
       <button class="link jump" @click=${() => this.jumpTo(this.refundOf)}>
@@ -12540,7 +12921,7 @@ let _ = class extends w {
    * a chevron to say so — the journal's rule, and the journal's mark for it.
    */
   renderRefund(e) {
-    const t = Ot(e, this);
+    const t = It(e, this);
     if (!this.mayOpen(e.id))
       return o`<div class="refund expense-row">${t}</div>`;
     const r = this.leavingTo === e.id;
@@ -12653,10 +13034,10 @@ let _ = class extends w {
   }
   /** Save a recurring expense, sending only what changed (`recurringChanges`). */
   async saveTemplate(e) {
-    const t = Oe(this.amountInput);
+    const t = Ie(this.amountInput);
     if (t === null || t <= 0)
       return;
-    const r = Sn(
+    const r = Zs(
       e,
       {
         title: this.expenseTitle.trim(),
@@ -12694,68 +13075,8 @@ let _ = class extends w {
 };
 _.styles = [
   j,
-  ur,
+  gr,
   x`
-      /*
-       * Names already in use, hung under the title over the fields below it,
-       * as a select's list hangs: it is there while the title is typed and
-       * gone the moment a name is taken or the title is left.
-       */
-      .titled {
-        position: relative;
-      }
-
-      .names {
-        position: absolute;
-        top: calc(100% + 4px);
-        left: 0;
-        right: 0;
-        z-index: 3;
-        display: flex;
-        flex-direction: column;
-        border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
-        border-radius: 12px;
-        overflow: hidden;
-        background: color-mix(
-          in srgb,
-          var(--primary-text-color) 7%,
-          var(--card-background-color, #fff)
-        );
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      }
-
-      .name {
-        min-height: 48px;
-        padding: 6px 14px;
-        border: none;
-        background: none;
-        color: var(--primary-text-color);
-        font-family: inherit;
-        font-size: 15px;
-        text-align: left;
-        cursor: pointer;
-      }
-
-      .name + .name {
-        border-top: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
-      }
-
-      /* The first is what Enter takes. */
-      .name:first-child,
-      .name:hover {
-        background: rgba(127, 127, 127, 0.1);
-      }
-
-      .name b {
-        font-weight: 700;
-      }
-
-      .name .muted {
-        display: block;
-        margin-top: 2px;
-        font-size: 12px;
-      }
-
       .split-head {
         display: flex;
         align-items: center;
@@ -13095,24 +13416,21 @@ f([
 f([
   u()
 ], _.prototype, "rate", 2);
-f([
-  u()
-], _.prototype, "naming", 2);
 _ = f([
   $("se-expense-dialog")
 ], _);
-var Yn = Object.defineProperty, Xn = Object.getOwnPropertyDescriptor, te = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Xn(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Yn(t, r, i), i;
+var fn = Object.defineProperty, yn = Object.getOwnPropertyDescriptor, te = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? yn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && fn(t, r, i), i;
 };
-const es = [
+const bn = [
   "created_by_member_id",
   "paid_by_member_id",
   "from_member_id",
   "to_member_id"
 ];
-let W = class extends w {
+let L = class extends w {
   constructor() {
     super(...arguments), this.members = [], this.categories = [], this.expenses = [], this.payments = [], this.openable = [], this.meId = null, this.mayEditOthers = !1, this.language = "en", this.restore = async (e) => {
       const { entityType: t, entityId: r } = e.detail;
@@ -13140,7 +13458,7 @@ let W = class extends w {
         .localize=${this.localize}
         @dialog-closed=${this.close}
       >
-        ${this.error ? o`<div class="error">${this.error}</div>` : d}
+        ${this.error ? o`<div class="error">${this.error}</div>` : c}
         ${this.renderBody()}
 
         <se-button slot="actions" variant="text" @click=${this.close}>
@@ -13166,7 +13484,7 @@ let W = class extends w {
         .language=${this.language}
         @revision-restored=${this.restore}
       ></se-history>
-    ` : this.error ? d : o`<div class="muted">${this.localize("loading")}</div>`;
+    ` : this.error ? c : o`<div class="muted">${this.localize("loading")}</div>`;
   }
   /**
    * Which deleted entries this reader may bring back, by id.
@@ -13194,7 +13512,7 @@ let W = class extends w {
     if (this.meId === null)
       return !1;
     const t = new Map(e.changes.map((r) => [r.field, r.before]));
-    return es.some((r) => t.get(r) === this.meId);
+    return bn.some((r) => t.get(r) === this.meId);
   }
   async load() {
     try {
@@ -13204,53 +13522,53 @@ let W = class extends w {
     }
   }
 };
-W.styles = j;
+L.styles = j;
 te([
   l({ attribute: !1 })
-], W.prototype, "api", 2);
+], L.prototype, "api", 2);
 te([
   l({ attribute: !1 })
-], W.prototype, "localize", 2);
+], L.prototype, "localize", 2);
 te([
   l({ attribute: !1 })
-], W.prototype, "group", 2);
+], L.prototype, "group", 2);
 te([
   l({ attribute: !1 })
-], W.prototype, "members", 2);
+], L.prototype, "members", 2);
 te([
   l({ attribute: !1 })
-], W.prototype, "categories", 2);
+], L.prototype, "categories", 2);
 te([
   l({ attribute: !1 })
-], W.prototype, "expenses", 2);
+], L.prototype, "expenses", 2);
 te([
   l({ attribute: !1 })
-], W.prototype, "payments", 2);
+], L.prototype, "payments", 2);
 te([
   l({ attribute: !1 })
-], W.prototype, "openable", 2);
+], L.prototype, "openable", 2);
 te([
   l({ type: String })
-], W.prototype, "meId", 2);
+], L.prototype, "meId", 2);
 te([
   l({ type: Boolean })
-], W.prototype, "mayEditOthers", 2);
+], L.prototype, "mayEditOthers", 2);
 te([
   l({ type: String })
-], W.prototype, "language", 2);
+], L.prototype, "language", 2);
 te([
   u()
-], W.prototype, "revisions", 2);
+], L.prototype, "revisions", 2);
 te([
   u()
-], W.prototype, "error", 2);
-W = te([
+], L.prototype, "error", 2);
+L = te([
   $("se-history-dialog")
-], W);
-var ts = Object.defineProperty, rs = Object.getOwnPropertyDescriptor, R = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? rs(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && ts(t, r, i), i;
+], L);
+var vn = Object.defineProperty, wn = Object.getOwnPropertyDescriptor, R = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? wn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && vn(t, r, i), i;
 };
 let T = class extends w {
   constructor() {
@@ -13289,7 +13607,7 @@ let T = class extends w {
       >
         ${this.loading ? o`<div class="empty">${e("loading")}</div>` : o`
               <div>
-                ${this.error ? o`<div class="error">${this.error}</div>` : d}
+                ${this.error ? o`<div class="error">${this.error}</div>` : c}
                 ${this.renderAccounts()} ${this.renderGuests()}
               </div>
             `}
@@ -13333,7 +13651,7 @@ let T = class extends w {
         -->
         <input
           type="checkbox"
-          .checked=${Ht(t !== void 0)}
+          .checked=${Vt(t !== void 0)}
           ?disabled=${r || !i || this.busy !== void 0}
           title=${r ? this.localize("admin_locked") : ""}
           @change=${() => this.toggleAccount(e, t)}
@@ -13347,7 +13665,7 @@ let T = class extends w {
         -->
         ${this.renderEditableAvatar(t, e.name, t?.id ?? e.id)}
         <span class="name">${e.name}</span>
-        ${r ? o`<span class="tag">${this.localize("role_admin")}</span>` : d}
+        ${r ? o`<span class="tag">${this.localize("role_admin")}</span>` : c}
         ${this.renderHandOver(t, r)}
       </div>
       ${this.renderAppearance(t)}
@@ -13364,7 +13682,7 @@ let T = class extends w {
    * become an ordinary member, and only the new admin can hand it on again.
    */
   renderHandOver(e, t) {
-    return this.myRole() !== "admin" || !e || t ? d : this.handingTo === e.id ? o`
+    return this.myRole() !== "admin" || !e || t ? c : this.handingTo === e.id ? o`
         <se-button
           variant="text"
           class="danger"
@@ -13431,8 +13749,8 @@ let T = class extends w {
    */
   renderAppearance(e) {
     if (!e || this.editing !== e.id)
-      return d;
-    const t = this.localize, r = ya(e.user_id, this.hass);
+      return c;
+    const t = this.localize, r = xa(e.user_id, this.hass);
     return o`
       <div class="appearance">
         ${r ? o`
@@ -13452,8 +13770,8 @@ let T = class extends w {
                   ${t("avatar_photo")}
                 </button>
               </div>
-            ` : d}
-        ${e.use_ha_avatar && r ? d : o`
+            ` : c}
+        ${e.use_ha_avatar && r ? c : o`
               <!--
                 live(), for the same reason as the box above: the picker writes
                 its own value before it tells anybody, so a save the backend
@@ -13463,8 +13781,8 @@ let T = class extends w {
               -->
               <se-color-picker
                 .localize=${this.localize}
-                .value=${Ht(e.color)}
-                .fallback=${$e(e.id)}
+                .value=${Vt(e.color)}
+                .fallback=${ze(e.id)}
                 @value-changed=${(a) => this.tint(e, a.detail.value)}
               ></se-color-picker>
             `}
@@ -13504,7 +13822,7 @@ let T = class extends w {
             <div class="row">
               ${this.renderEditableAvatar(a, a.name, a.id)}
               <span class="name">${a.name}</span>
-              ${this.confirming === a.id ? o`<span class="confirm">${e("confirm_remove")}</span>` : d}
+              ${this.confirming === a.id ? o`<span class="confirm">${e("confirm_remove")}</span>` : c}
               <!--
                 A guest has no account, so they are never you: removing one is
                 always managing the members, and the project has to allow it.
@@ -13516,7 +13834,7 @@ let T = class extends w {
                     @click=${() => this.removeGuest(a)}
                   >
                     ×
-                  </button>` : d}
+                  </button>` : c}
             </div>
             ${this.renderAppearance(a)}
           `
@@ -13533,7 +13851,7 @@ let T = class extends w {
                     @click=${() => this.restoreGuest(a)}
                   >
                     ${e("restore_member")}
-                  </se-button>` : d}
+                  </se-button>` : c}
             </div>
           `
     )}
@@ -13551,7 +13869,7 @@ let T = class extends w {
               >
                 ${e("add")}
               </se-button>
-            </div>` : d}
+            </div>` : c}
       </div>
     `;
   }
@@ -13601,7 +13919,7 @@ let T = class extends w {
         this.api.listMembers(this.groupId, !0),
         this.api.listMemberships(this.groupId)
       ]);
-      this.haUsers = e, this.members = mt(t, this.hass), this.pastMembers = mt(r, this.hass), this.memberships = a;
+      this.haUsers = e, this.members = ft(t, this.hass), this.pastMembers = ft(r, this.hass), this.memberships = a;
     } catch (e) {
       this.error = C(e, this.localize);
     } finally {
@@ -13837,15 +14155,15 @@ R([
 T = R([
   $("se-member-dialog")
 ], T);
-var as = Object.defineProperty, is = Object.getOwnPropertyDescriptor, D = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? is(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && as(t, r, i), i;
+var xn = Object.defineProperty, $n = Object.getOwnPropertyDescriptor, D = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? $n(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && xn(t, r, i), i;
 };
 let S = class extends w {
   constructor() {
-    super(...arguments), this.members = [], this.expenses = [], this.categories = [], this.openable = [], this.initialKind = "reimbursement", this.language = "en", this.fromMember = "", this.toMember = "", this.amountInput = "", this.description = "", this.showDescription = !1, this.date = pa(), this.busy = !1, this.confirmingDelete = !1, this.kind = "reimbursement", this.currency = "", this.rate = null, this.expenseId = "", this.touched = !1, this.pickCurrency = (e) => {
-      this.currency = e.target.value, this.rate = this.currency === this.group.currency ? ne : null, this.touched = !0;
+    super(...arguments), this.members = [], this.expenses = [], this.categories = [], this.openable = [], this.initialKind = "reimbursement", this.language = "en", this.fromMember = "", this.toMember = "", this.amountInput = "", this.description = "", this.showDescription = !1, this.date = _a(), this.busy = !1, this.confirmingDelete = !1, this.kind = "reimbursement", this.currency = "", this.rate = null, this.expenseId = "", this.touched = !1, this.pickCurrency = (e) => {
+      this.currency = e.target.value, this.rate = this.currency === this.group.currency ? oe : null, this.touched = !0;
     }, this.handleRate = (e) => {
       (e.detail.currency !== this.currency || e.detail.rate !== this.rate) && (this.touched = !0), this.currency = e.detail.currency, this.rate = e.detail.rate;
     }, this.pickFirstMember = (e) => {
@@ -13860,7 +14178,7 @@ let S = class extends w {
     }, this.cancel = () => {
       this.dispatchEvent(new CustomEvent("dialog-cancelled", { bubbles: !0, composed: !0 }));
     }, this.submit = async () => {
-      const e = Oe(this.amountInput);
+      const e = Ie(this.amountInput);
       if (e === null)
         return;
       this.busy = !0, this.error = void 0;
@@ -13869,7 +14187,7 @@ let S = class extends w {
         from_member_id: this.fromMember,
         to_member_id: this.toMember,
         amount: e,
-        payment_date: nr(this.date),
+        payment_date: cr(this.date),
         description: this.description.trim() || null,
         currency: this.currency || this.group.currency,
         kind: this.kind,
@@ -13919,17 +14237,17 @@ let S = class extends w {
   }
   connectedCallback() {
     if (super.connectedCallback(), this.payment) {
-      this.fromMember = this.payment.from_member_id, this.toMember = this.payment.to_member_id, this.amountInput = nt(this.payment.amount, this.language), this.date = ht(this.payment.payment_date), this.kind = this.payment.kind, this.currency = this.payment.currency, this.rate = this.payment.exchange_rate, this.description = this.payment.description ?? "", this.expenseId = this.payment.expense_id ?? "", this.showDescription = this.description !== "";
+      this.fromMember = this.payment.from_member_id, this.toMember = this.payment.to_member_id, this.amountInput = lt(this.payment.amount, this.language), this.date = _t(this.payment.payment_date), this.kind = this.payment.kind, this.currency = this.payment.currency, this.rate = this.payment.exchange_rate, this.description = this.payment.description ?? "", this.expenseId = this.payment.expense_id ?? "", this.showDescription = this.description !== "";
       return;
     }
-    if (this.kind = this.initialKind, this.currency = this.group.currency, this.rate = ne, this.settlement) {
-      this.fromMember = this.settlement.from_member_id, this.toMember = this.settlement.to_member_id, this.amountInput = nt(this.settlement.amount, this.language);
+    if (this.kind = this.initialKind, this.currency = this.group.currency, this.rate = oe, this.settlement) {
+      this.fromMember = this.settlement.from_member_id, this.toMember = this.settlement.to_member_id, this.amountInput = lt(this.settlement.amount, this.language);
       return;
     }
     this.members.length > 0 && (this.fromMember = this.members[0].id, this.toMember = this.members[1]?.id ?? "");
   }
   render() {
-    const e = this.localize, t = Oe(this.amountInput), r = this.members.map((n) => ({ value: n.id, label: n.name })), a = this.kind === "debt", i = this.payment ? e(a ? "edit_debt" : "edit_payment") : e(a ? "new_debt" : "fab_reimburse");
+    const e = this.localize, t = Ie(this.amountInput), r = this.members.map((s) => ({ value: s.id, label: s.name })), a = this.kind === "debt", i = this.payment ? e(a ? "edit_debt" : "edit_payment") : e(a ? "new_debt" : "fab_reimburse");
     return o`
       <se-dialog
         open
@@ -13938,7 +14256,7 @@ let S = class extends w {
         @dialog-closed=${this.cancel}
       >
         <div class="stack">
-          ${this.error ? o`<div class="error">${this.error}</div>` : d}
+          ${this.error ? o`<div class="error">${this.error}</div>` : c}
 
           <se-segmented
             .label=${e("kind_label")}
@@ -13978,8 +14296,8 @@ let S = class extends w {
               .value=${this.amountInput}
               decimal
               required
-              placeholder=${bt(20, 2, this.language)}
-              @value-changed=${(n) => this.typed("amountInput", n.detail.value)}
+              placeholder=${xt(20, 2, this.language)}
+              @value-changed=${(s) => this.typed("amountInput", s.detail.value)}
             >
               <!-- Chosen against the figure it qualifies, as on an expense. -->
               <select
@@ -13990,9 +14308,9 @@ let S = class extends w {
                 @change=${this.pickCurrency}
               >
                 ${this.currencies().map(
-      (n) => o`
-                    <option value=${n} ?selected=${n === this.currency}>
-                      ${n}
+      (s) => o`
+                    <option value=${s} ?selected=${s === this.currency}>
+                      ${s}
                     </option>
                   `
     )}
@@ -14004,7 +14322,7 @@ let S = class extends w {
               type="date"
               .language=${this.language}
               .value=${this.date}
-              @value-changed=${(n) => this.typed("date", n.detail.value)}
+              @value-changed=${(s) => this.typed("date", s.detail.value)}
             ></se-field>
           </div>
 
@@ -14027,7 +14345,7 @@ let S = class extends w {
                   .label=${e("description")}
                   .value=${this.description}
                   placeholder=${e("description_placeholder")}
-                  @value-changed=${(n) => this.typed("description", n.detail.value)}
+                  @value-changed=${(s) => this.typed("description", s.detail.value)}
                 ></se-field>
               ` : o`
                 <button class="link" @click=${() => this.showDescription = !0}>
@@ -14072,19 +14390,19 @@ let S = class extends w {
                   .paidIn=${this.payment.currency}
                   .language=${this.language}
                 ></se-entity-history>
-              ` : d}
+              ` : c}
         </div>
 
         ${this.confirmingDelete ? o`<div slot="banner" class="warning">
               ${e(
       this.kind === "debt" ? "confirm_delete_debt" : "confirm_delete_payment"
     )}
-            </div>` : d}
+            </div>` : c}
 
         <!-- Only while what was armed is still what the link points at. -->
         ${this.leavingTo !== void 0 && this.leavingTo === this.expenseId ? o`<div slot="banner" class="warning">
               ${e("confirm_leave_entry")}
-            </div>` : d}
+            </div>` : c}
 
         ${this.payment ? o`
               <se-button
@@ -14096,7 +14414,7 @@ let S = class extends w {
                 ${this.confirmingDelete ? e("confirm_delete") : e("delete")}
               </se-button>
               <span slot="actions" class="spacer"></span>
-            ` : d}
+            ` : c}
         <se-button slot="actions" variant="text" @click=${this.cancel}>
           ${e("cancel")}
         </se-button>
@@ -14121,7 +14439,7 @@ let S = class extends w {
   }
   /** Every currency a rate can be had for, and the group's, which may not be. */
   currencies() {
-    return [.../* @__PURE__ */ new Set([...jt, this.group.currency, this.currency])].sort();
+    return [.../* @__PURE__ */ new Set([...Ot, this.group.currency, this.currency])].sort();
   }
   /** Take what somebody typed into a field, and remember that they typed it. */
   typed(e, t) {
@@ -14136,7 +14454,7 @@ let S = class extends w {
    */
   renderJump() {
     if (this.expenseId === "" || !this.openable.includes(this.expenseId))
-      return d;
+      return c;
     const e = this.leavingTo === this.expenseId;
     return o`
       <button class="link jump" @click=${() => this.jumpTo(this.expenseId)}>
@@ -14257,12 +14575,12 @@ D([
 S = D([
   $("se-payment-dialog")
 ], S);
-var ns = Object.defineProperty, ss = Object.getOwnPropertyDescriptor, Pe = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? ss(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && ns(t, r, i), i;
+var kn = Object.defineProperty, zn = Object.getOwnPropertyDescriptor, Me = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? zn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && kn(t, r, i), i;
 };
-let ye = class extends w {
+let ve = class extends w {
   constructor() {
     super(...arguments), this.recurring = [], this.members = [], this.editable = [], this.meId = null, this.language = "en", this.close = () => {
       this.dispatchEvent(new CustomEvent("dialog-cancelled", { bubbles: !0, composed: !0 }));
@@ -14299,15 +14617,15 @@ let ye = class extends w {
     );
   }
   renderEntry(e) {
-    const t = this.localize, r = this.members.find((n) => n.id === e.paid_by_member_id), a = xa(e) ? `≈ ${z(e.latest_amount, e.currency, this.language)}` : z(e.amount, e.currency, this.language), i = o`
+    const t = this.localize, r = this.members.find((s) => s.id === e.paid_by_member_id), a = Sa(e) ? `≈ ${z(e.latest_amount, e.currency, this.language)}` : z(e.amount, e.currency, this.language), i = o`
       <div class="info">
         <div class="line">
           <span class="name">${e.title}</span>
           <span class="amount">${a}</span>
         </div>
         <div class="muted status">
-          ${lt(e.every, e.unit, t)} ·
-          ${wa(e, r?.name ?? "?", this.meId, t)}
+          ${ut(e.every, e.unit, t)} ·
+          ${Ea(e, r?.name ?? "?", this.meId, t)}
         </div>
         ${this.renderState(e)}
       </div>
@@ -14326,8 +14644,8 @@ let ye = class extends w {
     if (e.paused)
       return o`<div class="muted status">${t("status_paused")}</div>`;
     if (e.next_due === null)
-      return d;
-    const r = Fe(e.next_due, this.language);
+      return c;
+    const r = Je(e.next_due, this.language);
     return e.waiting > 0 ? o`<div class="due">
           ${t("recurring_waiting_since").replace("{date}", r)}
         </div>` : o`<div class="muted status">
@@ -14344,7 +14662,7 @@ let ye = class extends w {
     );
   }
 };
-ye.styles = [
+ve.styles = [
   j,
   x`
       .list {
@@ -14424,39 +14742,39 @@ ye.styles = [
       }
     `
 ];
-Pe([
+Me([
   l({ attribute: !1 })
-], ye.prototype, "localize", 2);
-Pe([
+], ve.prototype, "localize", 2);
+Me([
   l({ attribute: !1 })
-], ye.prototype, "group", 2);
-Pe([
+], ve.prototype, "group", 2);
+Me([
   l({ attribute: !1 })
-], ye.prototype, "recurring", 2);
-Pe([
+], ve.prototype, "recurring", 2);
+Me([
   l({ attribute: !1 })
-], ye.prototype, "members", 2);
-Pe([
+], ve.prototype, "members", 2);
+Me([
   l({ attribute: !1 })
-], ye.prototype, "editable", 2);
-Pe([
+], ve.prototype, "editable", 2);
+Me([
   l({ type: String })
-], ye.prototype, "meId", 2);
-Pe([
+], ve.prototype, "meId", 2);
+Me([
   l({ type: String })
-], ye.prototype, "language", 2);
-ye = Pe([
+], ve.prototype, "language", 2);
+ve = Me([
   $("se-recurring-dialog")
-], ye);
-var os = Object.defineProperty, ls = Object.getOwnPropertyDescriptor, K = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? ls(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && os(t, r, i), i;
+], ve);
+var An = Object.defineProperty, En = Object.getOwnPropertyDescriptor, K = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? En(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && An(t, r, i), i;
 };
-const ds = "#8a9099", cs = "mdi:tag-off-outline";
+const Sn = "#8a9099", Cn = "mdi:tag-off-outline";
 let M = class extends w {
   constructor() {
-    super(...arguments), this.members = [], this.categories = [], this.expenses = [], this.openable = [], this.meId = null, this.currency = "EUR", this.language = "en", this.pie = gs();
+    super(...arguments), this.members = [], this.categories = [], this.expenses = [], this.openable = [], this.meId = null, this.currency = "EUR", this.language = "en", this.pie = Pn();
   }
   connectedCallback() {
     super.connectedCallback(), this.load();
@@ -14464,7 +14782,7 @@ let M = class extends w {
   render() {
     const e = this.localize;
     return !this.result || !this.period ? this.error ? o`<div class="error">${this.error}</div>` : o`<div class="panel"><div class="empty">${e("loading")}</div></div>` : this.result.years.length === 0 ? o`<div class="panel"><div class="empty">${e("no_expenses")}</div></div>` : this.drill ? this.renderDrill(this.drill.id) : o`
-      ${this.error ? o`<div class="error">${this.error}</div>` : d}
+      ${this.error ? o`<div class="error">${this.error}</div>` : c}
       ${this.renderPeriod()} ${this.renderHero()} ${this.renderMine()}
       ${this.renderCategories()}
       ${this.renderTrend()} ${this.renderMembers()}
@@ -14475,14 +14793,14 @@ let M = class extends w {
       ["month", "period_month"],
       ["year", "period_year"],
       ["all", "period_all"]
-    ], a = Mr(e, -1, t.months, t.years), i = Mr(e, 1, t.months, t.years);
+    ], a = Gr(e, -1, t.months, t.years), i = Gr(e, 1, t.months, t.years);
     return o`
       <se-segmented
         .value=${e.kind}
-        .options=${r.map(([n, s]) => ({ value: n, label: this.localize(s) }))}
-        @value-changed=${(n) => this.pickKind(n.detail.value)}
+        .options=${r.map(([s, n]) => ({ value: s, label: this.localize(n) }))}
+        @value-changed=${(s) => this.pickKind(s.detail.value)}
       ></se-segmented>
-      ${e.kind === "all" ? d : o`
+      ${e.kind === "all" ? c : o`
             <div class="stepper">
               <button
                 class="step"
@@ -14509,21 +14827,21 @@ let M = class extends w {
   }
   renderHero() {
     const e = this.result, t = this.period;
-    let r, a = d;
+    let r, a = c;
     if (t.kind === "month") {
       r = this.fill("stat_spent_month", {
-        month: Ie(t.month, this.language)
+        month: qe(t.month, this.language)
       });
-      const i = Te(t.month, -1), n = Vi(e.total, Ft(e.months, i));
-      n !== null && (a = o`<div class="cmp ${n > 0 ? "up" : n < 0 ? "down" : ""}">
+      const i = Re(t.month, -1), s = Yi(e.total, Jt(e.months, i));
+      s !== null && (a = o`<div class="cmp ${s > 0 ? "up" : s < 0 ? "down" : ""}">
           ${this.fill("stat_change", {
-        change: this.percent(n),
-        month: Ie(i, this.language, !1)
+        change: this.percent(s),
+        month: qe(i, this.language, !1)
       })}
         </div>`);
     } else {
       r = t.kind === "year" ? this.fill("stat_spent_year", { year: String(t.year) }) : this.localize("stat_spent_all");
-      const i = Fi(t, e.months);
+      const i = Qi(t, e.months);
       a = o`<div class="cmp">
         ${this.fill("stat_per_month", { amount: this.money(Math.round(e.total / i)) })}
       </div>`;
@@ -14550,8 +14868,8 @@ let M = class extends w {
   renderMine() {
     const e = this.result.by_member.find((i) => i.member_id === this.meId);
     if (!e)
-      return d;
-    const t = e.paid + e.given - e.received, r = t - e.share + e.owed_to - e.owed_by, a = (i) => Cr(i, this.currency, this.language);
+      return c;
+    const t = e.paid + e.given - e.received, r = t - e.share + e.owed_to - e.owed_by, a = (i) => Or(i, this.currency, this.language);
     return o`
       <div class="panel">
         <div class="sec">${this.localize("stat_yours")}</div>
@@ -14561,13 +14879,13 @@ let M = class extends w {
         </div>
         ${e.shop_refunds ? o`<div class="line">
               <span>${this.localize("stat_mine_refunds")}</span><b>${a(-e.shop_refunds)}</b>
-            </div>` : d}
+            </div>` : c}
         ${e.given ? o`<div class="line">
               <span>${this.localize("stat_mine_given")}</span><b>${a(e.given)}</b>
-            </div>` : d}
+            </div>` : c}
         ${e.received ? o`<div class="line">
               <span>${this.localize("stat_mine_received")}</span><b>${a(-e.received)}</b>
-            </div>` : d}
+            </div>` : c}
         <div class="line sum">
           <span>${this.localize("stat_mine_out")}</span><b>${this.money(t)}</b>
         </div>
@@ -14576,10 +14894,10 @@ let M = class extends w {
         </div>
         ${e.owed_to ? o`<div class="line">
               <span>${this.localize("stat_mine_owed_to")}</span><b>${a(e.owed_to)}</b>
-            </div>` : d}
+            </div>` : c}
         ${e.owed_by ? o`<div class="line">
               <span>${this.localize("stat_mine_owed_by")}</span><b>${a(-e.owed_by)}</b>
-            </div>` : d}
+            </div>` : c}
         <div class="verdict ${r > 0 ? "up" : r < 0 ? "down" : ""}">
           ${r === 0 ? this.localize("stat_balance_same") : this.fill(r > 0 ? "stat_balance_up" : "stat_balance_down", {
       amount: this.money(Math.abs(r))
@@ -14589,7 +14907,7 @@ let M = class extends w {
     `;
   }
   renderCategories() {
-    return this.result.by_category.length === 0 ? d : o`
+    return this.result.by_category.length === 0 ? c : o`
       <div class="panel">
         <div class="head">
           <div class="sec">${this.localize("stat_where")}</div>
@@ -14648,26 +14966,26 @@ let M = class extends w {
    * what it is, and the ones too small to carry a figure say least of all.
    */
   renderPie() {
-    const e = this.result, t = e.by_category.filter((n) => n.total > 0), r = this.biggestCategory(), a = t.reduce((n, s) => n + s.total, 0) || 1;
+    const e = this.result, t = e.by_category.filter((s) => s.total > 0), r = this.biggestCategory(), a = t.reduce((s, n) => s + n.total, 0) || 1;
     let i = 0;
     return o`
       <!-- The disc is drawn in a 100-square but only fills its middle, so the
            box is cropped to the disc and a hair for the stroke: the geometry
            stays plain to read, and no dead margin is paid for on screen. -->
       <svg class="pie" viewBox="9 9 82 82" aria-hidden="true">
-        ${t.map((n, s) => {
-      const c = this.categoryColour(n.category_id), p = n.total / a, h = i, m = s === t.length - 1 ? 360 : h + p * 360;
+        ${t.map((s, n) => {
+      const d = this.categoryColour(s.category_id), p = s.total / a, h = i, m = n === t.length - 1 ? 360 : h + p * 360;
       i = m;
-      const [g, k] = m - h >= 359.999 ? [50, 50] : Qt((h + m) / 2, us);
-      return Ct`
-            ${hs(h, m, c)}
-            ${p >= ps ? Ct`<text x=${g} y=${k} fill=${ms(c)}>
+      const [g, k] = m - h >= 359.999 ? [50, 50] : er((h + m) / 2, jn);
+      return Tt`
+            ${Tn(h, m, d)}
+            ${p >= Dn ? Tt`<text x=${g} y=${k} fill=${On(d)}>
                   ${Math.round(p * 100)}%
-                </text>` : d}
+                </text>` : c}
           `;
     })}
       </svg>
-      ${e.by_category.map((n) => this.renderCategoryRow(n, r, a))}
+      ${e.by_category.map((s) => this.renderCategoryRow(s, r, a))}
     `;
   }
   /**
@@ -14687,12 +15005,12 @@ let M = class extends w {
    * what the disc draws, which refunds pull apart.
    */
   renderCategoryRow(e, t, r) {
-    const a = this.category(e.category_id), i = this.categoryColour(e.category_id), n = a ? a.icon : cs, s = a ? a.name.charAt(0).toUpperCase() : "", c = o`
+    const a = this.category(e.category_id), i = this.categoryColour(e.category_id), s = a ? a.icon : Cn, n = a ? a.name.charAt(0).toUpperCase() : "", d = o`
         <div
           class="chip"
           style=${`background:color-mix(in srgb, ${i} 24%, transparent);color:${i}`}
         >
-          <se-icon plain .size=${20} .icon=${n} .fallback=${s}></se-icon>
+          <se-icon plain .size=${20} .icon=${s} .fallback=${n}></se-icon>
         </div>
         <div class="cb">
           <div class="t">
@@ -14718,9 +15036,9 @@ let M = class extends w {
           </div>
         </div>
     `;
-    return this.expensesOf(e.category_id).length === 0 ? o`<div class="cat">${c}</div>` : o`
+    return this.expensesOf(e.category_id).length === 0 ? o`<div class="cat">${d}</div>` : o`
       <button class="cat cat-button" @click=${() => this.drill = { id: e.category_id }}>
-        ${c}
+        ${d}
         <span class="chevron" aria-hidden="true">›</span>
       </button>
     `;
@@ -14734,7 +15052,7 @@ let M = class extends w {
    * as there, so the one somebody remembers is recognised at a glance.
    */
   renderDrill(e) {
-    const t = this.expensesOf(e), r = t.reduce((i, n) => i + n.converted_amount, 0), a = this.localize("stat_back");
+    const t = this.expensesOf(e), r = t.reduce((i, s) => i + s.converted_amount, 0), a = this.localize("stat_back");
     return o`
       <div class="drill-head">
         <button class="step" aria-label=${a} title=${a} @click=${() => this.drill = void 0}>
@@ -14755,7 +15073,7 @@ let M = class extends w {
    * and a refund's purchase go.
    */
   renderDrillRow(e) {
-    const t = Ot(e, {
+    const t = It(e, {
       members: this.members,
       categories: this.categories,
       language: this.language,
@@ -14778,7 +15096,7 @@ let M = class extends w {
   expensesOf(e) {
     const t = this.period;
     return t ? this.expenses.filter(
-      (r) => r.category_id === e && xt(At(r.expense_date), t)
+      (r) => r.category_id === e && zt(Ct(r.expense_date), t)
     ).sort((r, a) => a.expense_date.localeCompare(r.expense_date)) : [];
   }
   openExpense(e) {
@@ -14791,7 +15109,7 @@ let M = class extends w {
     );
   }
   setPie(e) {
-    e !== this.pie && (this.pie = e, _s(e));
+    e !== this.pie && (this.pie = e, Rn(e));
   }
   /**
    * The months around the period, as bars to compare it with and to go to.
@@ -14801,61 +15119,61 @@ let M = class extends w {
    * side being neighbours. The dashed line is the average of what is drawn.
    */
   renderTrend() {
-    const e = this.result, t = this.period, r = Zi(e.months, t);
+    const e = this.result, t = this.period, r = Xi(e.months, t);
     if (r.length < 2)
-      return d;
-    const a = Math.max(...r.map((s) => s.total), 1), i = Ji(r), n = new Intl.DateTimeFormat(this.language, { month: "short" });
+      return c;
+    const a = Math.max(...r.map((n) => n.total), 1), i = es(r), s = new Intl.DateTimeFormat(this.language, { month: "short" });
     return o`
       <div class="panel">
         <div class="head">
           <div class="sec">${this.localize("stat_trend")}</div>
-          ${t.kind === "month" ? o`<span class="aside">${this.money(Ft(e.months, t.month))}</span>` : d}
+          ${t.kind === "month" ? o`<span class="aside">${this.money(Jt(e.months, t.month))}</span>` : c}
         </div>
         <div class="trend">
-          ${i > 0 ? o`<div class="avg" style=${`bottom:${i / a * 100}%`}></div>` : d}
+          ${i > 0 ? o`<div class="avg" style=${`bottom:${i / a * 100}%`}></div>` : c}
           ${r.map(
-      (s) => o`
+      (n) => o`
               <button
-                aria-pressed=${xt(s.month, t)}
-                aria-label=${`${Ie(s.month, this.language)}: ${this.money(s.total)}`}
-                title=${`${Ie(s.month, this.language)}: ${this.money(s.total)}`}
-                @click=${() => this.pick({ kind: "month", month: s.month })}
+                aria-pressed=${zt(n.month, t)}
+                aria-label=${`${qe(n.month, this.language)}: ${this.money(n.total)}`}
+                title=${`${qe(n.month, this.language)}: ${this.money(n.total)}`}
+                @click=${() => this.pick({ kind: "month", month: n.month })}
               >
-                <div class="bx" style=${`height:${Math.max(0, s.total / a * 100)}%`}></div>
+                <div class="bx" style=${`height:${Math.max(0, n.total / a * 100)}%`}></div>
               </button>
             `
     )}
         </div>
         <div class="letters" aria-hidden="true">
-          ${r.map((s, c) => {
-      const [p, h] = s.month.split("-").map(Number);
-      return o`<span class=${xt(s.month, t) ? "on" : ""}>
-              ${n.format(new Date(p, h - 1, 1)).replace(/\.$/, "")}
-              ${c === 0 || h === 1 ? o`<span class="yr">${p}</span>` : d}
+          ${r.map((n, d) => {
+      const [p, h] = n.month.split("-").map(Number);
+      return o`<span class=${zt(n.month, t) ? "on" : ""}>
+              ${s.format(new Date(p, h - 1, 1)).replace(/\.$/, "")}
+              ${d === 0 || h === 1 ? o`<span class="yr">${p}</span>` : c}
             </span>`;
     })}
         </div>
         ${i > 0 ? o`<div class="legend">
               ${this.fill("stat_average", { amount: this.money(i) })}
-            </div>` : d}
+            </div>` : c}
       </div>
     `;
   }
   renderMembers() {
     const e = this.result;
-    return e.by_member.length === 0 ? d : o`
+    return e.by_member.length === 0 ? c : o`
       <div class="panel">
         <div class="sec">${this.localize("stat_who_paid")}</div>
         ${e.by_member.map((t) => {
-      const r = this.members.find((s) => s.id === t.member_id), a = r?.name ?? "?", i = t.paid - t.share, n = i > 0 ? "more" : i < 0 ? "less" : "";
+      const r = this.members.find((n) => n.id === t.member_id), a = r?.name ?? "?", i = t.paid - t.share, s = i > 0 ? "more" : i < 0 ? "less" : "";
       return o`
             <div class="who">
               ${F(r, a, t.member_id)}
               <div class="mid">
                 <div class="r1">
                   <span class="nm">${a}</span>
-                  <b class="gap ${n}">
-                    ${Cr(i, this.currency, this.language)}
+                  <b class="gap ${s}">
+                    ${Or(i, this.currency, this.language)}
                   </b>
                 </div>
                 <div class="r2">
@@ -14892,7 +15210,7 @@ let M = class extends w {
    */
   categoryColour(e) {
     const t = this.category(e);
-    return t ? vt(t, this.categories) : ds;
+    return t ? $t(t, this.categories) : Sn;
   }
   categoryName(e) {
     return this.category(e)?.name ?? this.localize("no_category");
@@ -14923,7 +15241,7 @@ let M = class extends w {
   /** The period as the stepper names it, opening its line. */
   periodName(e) {
     if (e.kind === "month") {
-      const t = Ie(e.month, this.language);
+      const t = qe(e.month, this.language);
       return t.charAt(0).toUpperCase() + t.slice(1);
     }
     return e.kind === "year" ? String(e.year) : this.localize("period_all");
@@ -14946,8 +15264,8 @@ let M = class extends w {
           year: t.kind === "month" ? Number(t.month.slice(0, 4)) : this.result.years[0]
         });
       else {
-        const a = t.kind === "year" ? r.filter((i) => xt(i.month, t)) : r;
-        this.pick(Ir(a));
+        const a = t.kind === "year" ? r.filter((i) => zt(i.month, t)) : r;
+        this.pick(Ur(a));
       }
   }
   pick(e) {
@@ -14957,7 +15275,7 @@ let M = class extends w {
     this.error = void 0;
     try {
       if (!this.period) {
-        const r = await this.api.getStatistics(this.groupId), a = Ir(r.months);
+        const r = await this.api.getStatistics(this.groupId), a = Ur(r.months);
         if (a.kind === "all") {
           this.result = r, this.period = this.loaded = a;
           return;
@@ -14978,7 +15296,7 @@ let M = class extends w {
 };
 M.styles = [
   j,
-  ur,
+  gr,
   x`
       :host {
         display: flex;
@@ -15602,47 +15920,47 @@ K([
 M = K([
   $("se-statistics")
 ], M);
-const at = 40, us = 26, ps = 0.07;
-function Qt(e, t) {
+const nt = 40, jn = 26, Dn = 0.07;
+function er(e, t) {
   const r = (e - 90) * Math.PI / 180;
   return [50 + t * Math.cos(r), 50 + t * Math.sin(r)];
 }
-function hs(e, t, r) {
+function Tn(e, t, r) {
   if (t - e >= 359.999)
-    return Ct`<circle cx="50" cy="50" r=${at} fill=${r}></circle>`;
-  const [a, i] = Qt(e, at), [n, s] = Qt(t, at), c = t - e > 180 ? 1 : 0;
-  return Ct`<path
-    d=${`M 50 50 L ${a} ${i} A ${at} ${at} 0 ${c} 1 ${n} ${s} Z`}
+    return Tt`<circle cx="50" cy="50" r=${nt} fill=${r}></circle>`;
+  const [a, i] = er(e, nt), [s, n] = er(t, nt), d = t - e > 180 ? 1 : 0;
+  return Tt`<path
+    d=${`M 50 50 L ${a} ${i} A ${nt} ${nt} 0 ${d} 1 ${s} ${n} Z`}
     fill=${r}
   ></path>`;
 }
-function ms(e) {
-  const t = e.trim().replace("#", ""), r = t.length === 3 ? t.split("").map((c) => c + c).join("") : t, a = Number.parseInt(r, 16);
+function On(e) {
+  const t = e.trim().replace("#", ""), r = t.length === 3 ? t.split("").map((d) => d + d).join("") : t, a = Number.parseInt(r, 16);
   if (r.length !== 6 || Number.isNaN(a))
     return "#fff";
-  const i = a >> 16 & 255, n = a >> 8 & 255, s = a & 255;
-  return (0.299 * i + 0.587 * n + 0.114 * s) / 255 > 0.62 ? "rgba(0, 0, 0, 0.75)" : "#fff";
+  const i = a >> 16 & 255, s = a >> 8 & 255, n = a & 255;
+  return (0.299 * i + 0.587 * s + 0.114 * n) / 255 > 0.62 ? "rgba(0, 0, 0, 0.75)" : "#fff";
 }
-const za = "shared_expenses.stat_pie";
-function gs() {
+const Da = "shared_expenses.stat_pie";
+function Pn() {
   try {
-    return window.localStorage.getItem(za) === "1";
+    return window.localStorage.getItem(Da) === "1";
   } catch {
     return !1;
   }
 }
-function _s(e) {
+function Rn(e) {
   try {
-    window.localStorage.setItem(za, e ? "1" : "0");
+    window.localStorage.setItem(Da, e ? "1" : "0");
   } catch {
   }
 }
-var fs = Object.defineProperty, ys = Object.getOwnPropertyDescriptor, we = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? ys(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && fs(t, r, i), i;
+var In = Object.defineProperty, Mn = Object.getOwnPropertyDescriptor, $e = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Mn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && In(t, r, i), i;
 };
-let le = class extends w {
+let de = class extends w {
   constructor() {
     super(...arguments), this.members = [], this.categories = [], this.meId = null, this.expenses = [], this.openable = [], this.language = "en", this.close = () => {
       this.dispatchEvent(new CustomEvent("dialog-cancelled", { bubbles: !0, composed: !0 }));
@@ -15677,205 +15995,45 @@ let le = class extends w {
     `;
   }
 };
-le.styles = j;
-we([
+de.styles = j;
+$e([
   l({ attribute: !1 })
-], le.prototype, "api", 2);
-we([
+], de.prototype, "api", 2);
+$e([
   l({ attribute: !1 })
-], le.prototype, "localize", 2);
-we([
+], de.prototype, "localize", 2);
+$e([
   l({ attribute: !1 })
-], le.prototype, "group", 2);
-we([
+], de.prototype, "group", 2);
+$e([
   l({ attribute: !1 })
-], le.prototype, "members", 2);
-we([
+], de.prototype, "members", 2);
+$e([
   l({ attribute: !1 })
-], le.prototype, "categories", 2);
-we([
+], de.prototype, "categories", 2);
+$e([
   l({ type: String })
-], le.prototype, "meId", 2);
-we([
+], de.prototype, "meId", 2);
+$e([
   l({ attribute: !1 })
-], le.prototype, "expenses", 2);
-we([
+], de.prototype, "expenses", 2);
+$e([
   l({ attribute: !1 })
-], le.prototype, "openable", 2);
-we([
+], de.prototype, "openable", 2);
+$e([
   l({ type: String })
-], le.prototype, "language", 2);
-le = we([
+], de.prototype, "language", 2);
+de = $e([
   $("se-statistics-dialog")
-], le);
-const Xr = 5, Aa = 3, bs = 0.75;
-function vs(e, t) {
-  return `${e}|${t}`;
-}
-function ws(e) {
-  return e.amounts.length + e.names.length + e.duplicates.length + e.categories.length;
-}
-function xs(e, t) {
-  const r = e.filter((i) => i.amount > 0), a = (i) => i.filter((n) => !t.has(vs(n.kind, n.key)));
-  return {
-    amounts: a(zs(r)),
-    names: a(Ss(r)),
-    duplicates: a(Cs(r)),
-    categories: a(js(r))
-  };
-}
-function Nt(e, t) {
-  return t.expense_date.localeCompare(e.expense_date) || t.created_at.localeCompare(e.created_at);
-}
-function Ea(e) {
-  const t = /* @__PURE__ */ new Map();
-  for (const r of e) {
-    const a = Ue(r.title);
-    t.set(a, [...t.get(a) ?? [], r]);
-  }
-  return t;
-}
-function $s(e) {
-  const t = [...e].sort((a, i) => a - i), r = Math.floor(t.length / 2);
-  return t.length % 2 ? t[r] : Math.round((t[r - 1] + t[r]) / 2);
-}
-function ks(e) {
-  const t = [...e].sort((a, i) => a - i), r = t.length - 1;
-  return [t[Math.floor(r / 4)], t[Math.ceil(r * 3 / 4)]];
-}
-function zs(e) {
-  const t = [];
-  for (const r of Ea(e).values())
-    for (const a of r) {
-      const i = r.filter((m) => m.id !== a.id && m.currency === a.currency).map((m) => m.amount);
-      if (i.length < Aa)
-        continue;
-      const n = $s(i), s = a.amount / n;
-      if (s < Xr && s > 1 / Xr)
-        continue;
-      const c = [a.amount / 10, a.amount / 100, a.amount * 10, a.amount * 100].filter((m) => Number.isInteger(m) && m >= n * 0.8 && m <= n * 1.25).sort((m, g) => Math.abs(m - n) - Math.abs(g - n))[0] ?? null, [p, h] = ks(i);
-      t.push({
-        kind: "amount",
-        key: `${a.id}:${a.amount}`,
-        expense: a,
-        usual: n,
-        low: p,
-        high: h,
-        times: i.length,
-        fix: c
-      });
-    }
-  return t.sort((r, a) => Nt(r.expense, a.expense));
-}
-function As(e, t, r) {
-  if (Math.abs(e.length - t.length) > r)
-    return r + 1;
-  let a = Array.from({ length: t.length + 1 }, (i, n) => n);
-  for (let i = 1; i <= e.length; i++) {
-    const n = [i];
-    for (let s = 1; s <= t.length; s++)
-      n[s] = Math.min(
-        a[s] + 1,
-        n[s - 1] + 1,
-        a[s - 1] + (e[i - 1] === t[s - 1] ? 0 : 1)
-      );
-    a = n;
-  }
-  return a[t.length];
-}
-function Es(e, t) {
-  if (e.replace(/ /g, "") === t.replace(/ /g, ""))
-    return !0;
-  const [r, a] = e.length <= t.length ? [e, t] : [t, e];
-  if (r.length >= 3 && (a.startsWith(`${r} `) || a.endsWith(` ${r}`)))
-    return !0;
-  const i = e.split(" "), n = t.split(" ");
-  if (i.length !== n.length)
-    return !1;
-  const s = i.map((g, k) => [g, n[k]]).filter(([g, k]) => g !== k);
-  if (s.length !== 1)
-    return !1;
-  const [[c, p]] = s, h = Math.min(c.length, p.length), m = h >= 8 ? 2 : h >= 5 ? 1 : 0;
-  return m > 0 && As(c, p, m) <= m;
-}
-function Ss(e) {
-  const t = /* @__PURE__ */ new Map();
-  for (const c of [...e].sort(Nt)) {
-    const p = c.title.trim().replace(/\s+/g, " "), h = t.get(p) ?? { title: p, ids: [] };
-    h.ids.push(c.id), t.set(p, h);
-  }
-  const r = [...t.values()], a = r.map((c) => Ue(c.title)), i = r.map((c, p) => p), n = (c) => i[c] === c ? c : i[c] = n(i[c]);
-  for (let c = 0; c < r.length; c++)
-    for (let p = c + 1; p < r.length; p++)
-      (a[c] === a[p] || Es(a[c], a[p])) && (i[n(c)] = n(p));
-  const s = /* @__PURE__ */ new Map();
-  return r.forEach((c, p) => {
-    s.set(n(p), [...s.get(n(p)) ?? [], c]);
-  }), [...s.values()].filter((c) => c.length > 1).map((c) => {
-    const p = [...c].sort((h, m) => m.ids.length - h.ids.length);
-    return {
-      kind: "names",
-      key: p.map((h) => h.title).sort().join(`
-`),
-      spellings: p
-    };
-  }).sort((c, p) => ea(p) - ea(c));
-}
-function ea(e) {
-  return e.spellings.reduce((t, r) => t + r.ids.length, 0);
-}
-function Cs(e) {
-  const t = /* @__PURE__ */ new Map();
-  for (const a of e) {
-    const i = [
-      Ue(a.title),
-      a.amount,
-      a.currency,
-      ht(a.expense_date),
-      a.paid_by_member_id
-    ].join("|");
-    t.set(i, [...t.get(i) ?? [], a]);
-  }
-  const r = [];
-  for (const a of t.values()) {
-    const i = [...a].sort((n, s) => n.created_at.localeCompare(s.created_at));
-    for (let n = 1; n < i.length; n++)
-      r.push({
-        kind: "duplicate",
-        key: [i[n - 1].id, i[n].id].sort().join(":"),
-        first: i[n - 1],
-        second: i[n]
-      });
-  }
-  return r.sort((a, i) => Nt(a.second, i.second));
-}
-function js(e) {
-  const t = [];
-  for (const r of Ea(e).values()) {
-    const a = /* @__PURE__ */ new Map();
-    for (const s of r)
-      s.category_id && a.set(s.category_id, (a.get(s.category_id) ?? 0) + 1);
-    const [i, n] = [...a.entries()].sort((s, c) => c[1] - s[1])[0] ?? ["", 0];
-    if (!(n < Aa || n / r.length < bs))
-      for (const s of r)
-        s.category_id !== i && t.push({
-          kind: "category",
-          key: `${s.id}:${s.category_id ?? ""}`,
-          expense: s,
-          usual: i,
-          times: n
-        });
-  }
-  return t.sort((r, a) => Nt(r.expense, a.expense));
-}
-var Ds = Object.defineProperty, Ts = Object.getOwnPropertyDescriptor, b = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Ts(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Ds(t, r, i), i;
+], de);
+var Nn = Object.defineProperty, qn = Object.getOwnPropertyDescriptor, b = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? qn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Nn(t, r, i), i;
 };
 let y = class extends w {
   constructor() {
-    super(...arguments), this.narrow = !1, this.language = "en", this.userId = null, this.openNewExpense = !1, this.groups = [], this.members = [], this.pastMembers = [], this.memberships = [], this.categories = [], this.expenses = [], this.payments = [], this.recurring = [], this.answered = [], this.query = "", this.searching = !1, this.view = Wi(), this.loading = !0, this.addingPayment = !1, this.draggedAway = !1, this.choosing = !1, this.newRefund = !1, this.paymentKind = "reimbursement", this.busy = !1, this.confirmingDelete = !1, this.closeChoices = () => {
+    super(...arguments), this.narrow = !1, this.language = "en", this.userId = null, this.openNewExpense = !1, this.groups = [], this.members = [], this.pastMembers = [], this.memberships = [], this.categories = [], this.expenses = [], this.payments = [], this.recurring = [], this.answered = [], this.query = "", this.searching = !1, this.view = Vi(), this.loading = !0, this.addingPayment = !1, this.draggedAway = !1, this.choosing = !1, this.newRefund = !1, this.paymentKind = "reimbursement", this.busy = !1, this.confirmingDelete = !1, this.closeChoices = () => {
       const e = history.state?.seDialog === !0;
       this.choosing = !1, e && history.back();
     }, this.choicesKey = (e) => {
@@ -15931,7 +16089,7 @@ let y = class extends w {
     }, this.openFromHistory = (e) => {
       const { entityType: t, entityId: r } = e.detail;
       if (t === "expense") {
-        const i = this.expenses.find((n) => n.id === r);
+        const i = this.expenses.find((s) => s.id === r);
         i && this.mayEdit(i) && this.openExpense(i);
         return;
       }
@@ -16002,16 +16160,16 @@ let y = class extends w {
 
       <div class="page">
         <div class="stack">
-          ${this.group.archived ? o`<div class="banner">${e("archived_hint")}</div>` : d}
+          ${this.group.archived ? o`<div class="banner">${e("archived_hint")}</div>` : c}
 
-          ${this.error ? o`<div class="error">${this.error}</div>` : d}
+          ${this.error ? o`<div class="error">${this.error}</div>` : c}
 
           ${this.renderHome()}
         </div>
       </div>
 
-      ${this.addingPayment ? o`<div class="fab-hint">${e("new_payment")}</div>` : d}
-      ${this.choosing ? this.renderChoices() : d}
+      ${this.addingPayment ? o`<div class="fab-hint">${e("new_payment")}</div>` : c}
+      ${this.choosing ? this.renderChoices() : c}
       <button
         class=${`fab ${this.addingPayment ? "reimbursing" : ""}`}
         ?hidden=${this.choosing}
@@ -16046,11 +16204,11 @@ let y = class extends w {
    * another. No close button: the dim around them closes, as back does.
    */
   renderChoices() {
-    const e = this.localize, t = (r, a, i, n, s, c) => o`
-      <button class="choice" role="menuitem" @click=${c}>
+    const e = this.localize, t = (r, a, i, s, n, d) => o`
+      <button class="choice" role="menuitem" @click=${d}>
         <span class="label">${r}<span class="hint">${a}</span></span>
-        <span class="disc" style=${`background:${s}`}>
-          <se-icon plain .icon=${i} fallback=${n} .size=${22}></se-icon>
+        <span class="disc" style=${`background:${n}`}>
+          <se-icon plain .icon=${i} fallback=${s} .size=${22}></se-icon>
         </span>
       </button>
     `;
@@ -16136,7 +16294,7 @@ let y = class extends w {
           <button class="switcher" @click=${() => this.openMenu("groups")}>
             <span class="current">${t.name}</span>
             <span class="caret">⌄</span>
-            ${t.archived ? o`<span class="archived-tag">${e("archived")}</span>` : d}
+            ${t.archived ? o`<span class="archived-tag">${e("archived")}</span>` : c}
           </button>
         </div>
 
@@ -16172,10 +16330,10 @@ let y = class extends w {
         </button>
         </div>
 
-        ${this.menu ? this.renderMenu() : d}
+        ${this.menu ? this.renderMenu() : c}
         </div>
       </div>
-      ${this.menu ? o`<div class="scrim" @click=${() => this.menu = void 0}></div>` : d}
+      ${this.menu ? o`<div class="scrim" @click=${() => this.menu = void 0}></div>` : c}
     `;
   }
   /**
@@ -16204,7 +16362,7 @@ let y = class extends w {
             @click=${() => this.switchTo(e)}
           >
             ${e.name}
-            ${e.archived ? o`<span class="archived-tag">${this.localize("archived")}</span>` : d}
+            ${e.archived ? o`<span class="archived-tag">${this.localize("archived")}</span>` : c}
           </button>
         `
     )}
@@ -16230,7 +16388,7 @@ let y = class extends w {
    * never a slip of the thumb away from the history somebody came for.
    */
   renderMoreMenu() {
-    const e = this.localize, t = this.may("manage_group"), r = ws(this.checks());
+    const e = this.localize, t = this.may("manage_group"), r = Ds(this.checks());
     return o`
       <button role="menuitem" @click=${() => this.openDialog("history")}>
         ${e("group_history")}
@@ -16240,14 +16398,14 @@ let y = class extends w {
       </button>
       <button role="menuitem" @click=${() => this.openDialog("check")}>
         ${e("check_expenses")}
-        ${r > 0 ? o`<span class="count">${r}</span>` : d}
+        ${r > 0 ? o`<span class="count">${r}</span>` : c}
       </button>
       <button role="menuitem" class="separated" @click=${() => this.openDialog("member")}>
         ${e("members")}
       </button>
       ${this.may("manage_categories") ? o`<button role="menuitem" @click=${() => this.openDialog("categories")}>
             ${e("categories")}
-          </button>` : d}
+          </button>` : c}
       <button role="menuitem" @click=${() => this.openDialog("group")}>
         ${this.may("manage_group") ? e("edit_group") : e("group_details")}
       </button>
@@ -16258,7 +16416,7 @@ let y = class extends w {
             @click=${this.toggleArchive}
           >
             ${this.group.archived ? e("restore") : e("archive")}
-          </button>` : d}
+          </button>` : c}
       ${this.myRole() === "admin" ? o`<button
             role="menuitem"
             class=${t ? "danger" : "danger separated"}
@@ -16266,7 +16424,7 @@ let y = class extends w {
             @click=${this.deleteGroup}
           >
             ${this.confirmingDelete ? e("confirm_delete") : e("delete_group")}
-          </button>` : d}
+          </button>` : c}
     `;
   }
   openDialog(e) {
@@ -16308,7 +16466,7 @@ let y = class extends w {
         ${this.renderViews()}
       </se-balance-card>
 
-      ${this.searching ? this.renderSearch() : d}
+      ${this.searching ? this.renderSearch() : c}
       ${this.view === "calendar" ? this.renderCalendar() : this.renderActivityCard()}
     `;
   }
@@ -16349,7 +16507,7 @@ let y = class extends w {
     `;
   }
   pickView(e) {
-    this.view = e, Hi(e);
+    this.view = e, Zi(e);
   }
   /**
    * The month as a calendar, and under it what happened on the day picked.
@@ -16360,13 +16518,13 @@ let y = class extends w {
    * from the heading.
    */
   renderCalendar() {
-    const e = lr(), t = this.matching(), r = this.activity().map((g) => At(g.at)), a = e.slice(0, 7), i = this.calendarMonth ?? a, n = r.reduce((g, k) => k < g ? k : g, a), s = r.reduce((g, k) => k > g ? k : g, a), c = /* @__PURE__ */ new Map();
+    const e = pr(), t = this.matching(), r = this.activity().map((g) => Ct(g.at)), a = e.slice(0, 7), i = this.calendarMonth ?? a, s = r.reduce((g, k) => k < g ? k : g, a), n = r.reduce((g, k) => k > g ? k : g, a), d = /* @__PURE__ */ new Map();
     for (const g of t) {
-      const k = ht(g.at);
-      c.set(k, [...c.get(k) ?? [], g]);
+      const k = _t(g.at);
+      d.set(k, [...d.get(k) ?? [], g]);
     }
     const p = /* @__PURE__ */ new Map();
-    for (const [g, k] of c)
+    for (const [g, k] of d)
       p.set(
         g,
         [...k].reverse().map((v) => ({
@@ -16374,18 +16532,18 @@ let y = class extends w {
           payment: v.kind === "payment"
         }))
       );
-    const h = this.calendarDay ?? this.latestDay(c, i, e), m = this.query.trim() !== "";
+    const h = this.calendarDay ?? this.latestDay(d, i, e), m = this.query.trim() !== "";
     return o`
       <div class="card">
         <se-calendar
           .localize=${this.localize}
           .language=${this.language}
           .month=${i}
-          .earliest=${n}
-          .latest=${s}
+          .earliest=${s}
+          .latest=${n}
           .today=${e}
           .selected=${h ?? null}
-          .firstDay=${Gi(this.language, this.hass?.locale?.first_weekday)}
+          .firstDay=${Hi(this.language, this.hass?.locale?.first_weekday)}
           .marks=${p}
           .spent=${m ? "" : this.money(this.spentIn(i))}
           @month-changed=${(g) => {
@@ -16395,23 +16553,23 @@ let y = class extends w {
         ></se-calendar>
       </div>
 
-      ${h ? this.renderDay(h, c.get(h) ?? [], e, m) : d}
+      ${h ? this.renderDay(h, d.get(h) ?? [], e, m) : c}
     `;
   }
   /** What happened on one day, under a heading that says which. */
   renderDay(e, t, r, a) {
-    const i = this.expenses.filter((n) => ht(n.expense_date) === e).reduce((n, s) => n + s.converted_amount, 0);
+    const i = this.expenses.filter((s) => _t(s.expense_date) === e).reduce((s, n) => s + n.converted_amount, 0);
     return o`
       <section class="month">
         <div class="month-head">
-          <span>${ir(e, this.language, r)}</span>
-          ${a || i === 0 ? d : o`<b>${this.money(i)}</b>`}
+          <span>${lr(e, this.language, r)}</span>
+          ${a || i === 0 ? c : o`<b>${this.money(i)}</b>`}
         </div>
         <div class="card">
           ${t.length === 0 ? o`<div class="empty">
                 ${a ? this.localize("no_match") : this.localize("calendar_nothing")}
               </div>` : t.map(
-      (n) => n.kind === "expense" ? this.renderExpense(n.expense, !1) : this.renderPayment(n.payment, !1)
+      (s) => s.kind === "expense" ? this.renderExpense(s.expense, !1) : this.renderPayment(s.payment, !1)
     )}
         </div>
       </section>
@@ -16431,12 +16589,12 @@ let y = class extends w {
    * every expense added.
    */
   checks() {
-    return xs(this.expenses, new Set(this.answered));
+    return Ts(this.expenses, new Set(this.answered));
   }
   /** The colour a row of the list draws down its side, for its dot. */
   colourOf(e) {
     const t = e.kind === "expense" ? e.expense.paid_by_member_id : e.payment.kind === "debt" ? e.payment.to_member_id : e.payment.from_member_id;
-    return this.memberById(t)?.color ?? $e(t);
+    return this.memberById(t)?.color ?? ze(t);
   }
   /**
    * What has come back and waits for somebody to say so: the rent, the
@@ -16454,7 +16612,7 @@ let y = class extends w {
   renderDue() {
     const e = this.recurring.filter((r) => r.waiting > 0).sort((r, a) => r.next_due.localeCompare(a.next_due));
     if (e.length === 0 || this.group.archived)
-      return d;
+      return c;
     const t = this.localize;
     return o`
       <section class="month">
@@ -16466,20 +16624,20 @@ let y = class extends w {
     `;
   }
   renderDueItem(e) {
-    const t = this.localize, r = this.memberById(e.paid_by_member_id), a = xa(e), i = this.answering === e.id, n = [
-      Fe(e.next_due, this.language),
-      wa(e, r?.name ?? "?", this.meId(), t),
+    const t = this.localize, r = this.memberById(e.paid_by_member_id), a = Sa(e), i = this.answering === e.id, s = [
+      Je(e.next_due, this.language),
+      Ea(e, r?.name ?? "?", this.meId(), t),
       ...e.waiting > 1 ? [t("recurring_waiting").replace("{n}", String(e.waiting))] : []
     ];
     return o`
       <div
         class="item due-item"
-        style=${`border-left-color:${r?.color ?? $e(e.paid_by_member_id)}`}
+        style=${`border-left-color:${r?.color ?? ze(e.paid_by_member_id)}`}
       >
         <div class="due-top">
           <div class="info">
             <div class="title">${e.title}</div>
-            <div class="muted">${n.join(" · ")}</div>
+            <div class="muted">${s.join(" · ")}</div>
           </div>
           <div class="tail">
             <span class="amount">
@@ -16489,7 +16647,7 @@ let y = class extends w {
       this.language
     )}
             </span>
-            ${a ? o`<span class="converted">${t("recurring_last")}</span>` : d}
+            ${a ? o`<span class="converted">${t("recurring_last")}</span>` : c}
           </div>
         </div>
         <div class="due-actions">
@@ -16526,7 +16684,7 @@ let y = class extends w {
         title: e.title,
         amount: e.amount,
         paid_by_member_id: e.paid_by_member_id,
-        expense_date: nr(e.next_due),
+        expense_date: cr(e.next_due),
         currency: e.currency,
         category_id: e.category_id,
         description: e.description,
@@ -16602,7 +16760,7 @@ let y = class extends w {
         <section class="month">
           <div class="month-head">
             <span>${this.monthName(r)}</span>
-            ${t ? d : o`<b>${this.money(this.spentIn(r))}</b>`}
+            ${t ? c : o`<b>${this.money(this.spentIn(r))}</b>`}
           </div>
           <div class="card">
             ${a.map(
@@ -16622,7 +16780,7 @@ let y = class extends w {
   byMonth(e) {
     const t = [];
     for (const r of e) {
-      const a = At(r.at), i = t.at(-1);
+      const a = Ct(r.at), i = t.at(-1);
       i?.month === a ? i.entries.push(r) : t.push({ month: a, entries: [r] });
     }
     return t;
@@ -16632,10 +16790,10 @@ let y = class extends w {
    * a reimbursement — the figure the statistics give for the same month.
    */
   spentIn(e) {
-    return this.expenses.filter((t) => At(t.expense_date) === e).reduce((t, r) => t + r.converted_amount, 0);
+    return this.expenses.filter((t) => Ct(t.expense_date) === e).reduce((t, r) => t + r.converted_amount, 0);
   }
   monthName(e) {
-    const t = Ie(e, this.language);
+    const t = qe(e, this.language);
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
   money(e) {
@@ -16671,7 +16829,7 @@ let y = class extends w {
   }
   /** A row of the list; `dated` false under a heading that already says the day. */
   renderExpense(e, t = !0) {
-    return sr(
+    return dr(
       e,
       this.tileContext(),
       this.mayEdit(e),
@@ -16681,7 +16839,7 @@ let y = class extends w {
   }
   /** A payment's row, beside the expenses' in the same list. */
   renderPayment(e, t = !0) {
-    return fa(
+    return wa(
       e,
       this.tileContext(),
       this.mayEdit(e),
@@ -16702,12 +16860,12 @@ let y = class extends w {
   }
   renderDialog() {
     if (!this.dialog || !this.group)
-      return d;
+      return c;
     if (this.dialog === "expense") {
       const e = this.editedRecurring ?? this.checking, t = this.recurring.find(
         (r) => r.id === this.editedExpense?.recurring_id
       );
-      return _a(
+      return va(
         this.editedExpense?.id ?? e?.id ?? "new",
         o`
           <se-expense-dialog
@@ -16760,6 +16918,7 @@ let y = class extends w {
           .localize=${this.localize}
           .group=${this.group}
           .checks=${this.checks()}
+          .expenses=${this.expenses}
           .categories=${this.categories}
           .members=${this.pastMembers}
           .editable=${this.expenses.filter((e) => this.mayEdit(e)).map((e) => e.id)}
@@ -16975,9 +17134,9 @@ let y = class extends w {
         r,
         a,
         i,
-        n,
         s,
-        c,
+        n,
+        d,
         p,
         h,
         m,
@@ -16995,7 +17154,7 @@ let y = class extends w {
         this.api.listRecurring(this.groupId),
         this.api.listCheckDismissals(this.groupId)
       ]);
-      this.group = t, this.groups = r, this.members = mt(a, this.hass), this.pastMembers = mt(i, this.hass), this.memberships = n, this.categories = ha(s, this.language), this.expenses = c, this.payments = p, this.result = h, this.recurring = m, this.answered = g;
+      this.group = t, this.groups = r, this.members = ft(a, this.hass), this.pastMembers = ft(i, this.hass), this.memberships = s, this.categories = fa(n, this.language), this.expenses = d, this.payments = p, this.result = h, this.recurring = m, this.answered = g;
     } catch (t) {
       this.error = C(t, this.localize), t?.code === "group_not_found" && this.dispatchEvent(
         new CustomEvent("group-unavailable", { bubbles: !0, composed: !0 })
@@ -17059,10 +17218,10 @@ let y = class extends w {
    * the group.
    */
   amountNeedles(e, t, r) {
-    const a = jr(e, t, this.language);
+    const a = Pr(e, t, this.language);
     return t === this.group.currency ? a : [
       ...a,
-      ...jr(r, this.group.currency, this.language)
+      ...Pr(r, this.group.currency, this.language)
     ];
   }
   /** A suggested settlement to record, or a recorded payment to correct. */
@@ -17094,7 +17253,7 @@ let y = class extends w {
 };
 y.styles = [
   j,
-  or,
+  ur,
   x`
       :host {
         display: block;
@@ -17724,7 +17883,7 @@ b([
 y = b([
   $("se-group-page")
 ], y);
-class Ge {
+class We {
   constructor(t) {
     this.hass = t;
   }
@@ -17910,6 +18069,13 @@ class Ge {
       ...a
     });
   }
+  /**
+   * Give each spelling of a shop its title, and a note put in front of each
+   * expense's description, all or none.
+   */
+  renameExpenses(t, r) {
+    return this.call("rename_expenses", { group_id: t, renames: r });
+  }
   listExpenseShares(t) {
     return this.call("list_expense_shares", { group_id: t });
   }
@@ -17954,13 +18120,13 @@ class Ge {
     });
   }
   /** Record a rate by hand. It becomes the last known one for the pair. */
-  setExchangeRate(t, r, a, i, n) {
+  setExchangeRate(t, r, a, i, s) {
     return this.call("set_exchange_rate", {
       group_id: t,
       base: r,
       quote: a,
       on: i,
-      rate: n
+      rate: s
     });
   }
   // Statistics
@@ -17995,49 +18161,49 @@ class Ge {
     });
   }
 }
-const pr = "shared_expenses.last_group", hr = "shared_expenses.last_group";
-function Os() {
+const _r = "shared_expenses.last_group", fr = "shared_expenses.last_group";
+function Un() {
   try {
-    return window.localStorage.getItem(pr);
+    return window.localStorage.getItem(_r);
   } catch {
     return null;
   }
 }
-function Sa(e) {
+function Ta(e) {
   try {
-    window.localStorage.setItem(pr, e);
+    window.localStorage.setItem(_r, e);
   } catch {
   }
 }
-async function Ps(e) {
+async function Gn(e) {
   try {
     const t = await e.callWS({
       type: "frontend/get_user_data",
-      key: hr
+      key: fr
     });
     return typeof t?.value == "string" ? t.value : null;
   } catch {
     return null;
   }
 }
-function Rs(e, t) {
-  Sa(t), e.callWS({ type: "frontend/set_user_data", key: hr, value: t }).catch(() => {
+function Bn(e, t) {
+  Ta(t), e.callWS({ type: "frontend/set_user_data", key: fr, value: t }).catch(() => {
   });
 }
-function Is(e) {
+function Wn(e) {
   try {
-    window.localStorage.removeItem(pr);
+    window.localStorage.removeItem(_r);
   } catch {
   }
-  e.callWS({ type: "frontend/set_user_data", key: hr, value: null }).catch(() => {
+  e.callWS({ type: "frontend/set_user_data", key: fr, value: null }).catch(() => {
   });
 }
-var Ms = Object.defineProperty, Ns = Object.getOwnPropertyDescriptor, We = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Ns(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Ms(t, r, i), i;
+var Ln = Object.defineProperty, Hn = Object.getOwnPropertyDescriptor, Ke = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Hn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Ln(t, r, i), i;
 };
-let Ae = class extends w {
+let Ce = class extends w {
   constructor() {
     super(...arguments), this.narrow = !1, this.newExpense = !1, this.landed = !1, this.resolving = !1, this.resolvingWantsExpense = !1, this.askedServer = !1, this.syncFromRoute = () => {
       const e = this.route?.path ?? window.location.pathname, t = /\/group\/([^/?#]+)/.exec(e);
@@ -18051,7 +18217,7 @@ let Ae = class extends w {
         return;
       }
       this.landed = !0;
-      const a = Os();
+      const a = Un();
       if (a) {
         this.groupId = a, this.newExpense = r, this.replacePath(`/group/${a}`);
         return;
@@ -18059,11 +18225,11 @@ let Ae = class extends w {
       this.resolvingWantsExpense = r, this.resolving = !0, this.groupId = void 0;
     }, this.handleGroupSelected = (e) => {
       const t = e.detail.groupId;
-      this.newExpense = !1, this.groupId = t, Rs(this.hass, t), this.replacePath(`/group/${t}`);
+      this.newExpense = !1, this.groupId = t, Bn(this.hass, t), this.replacePath(`/group/${t}`);
     }, this.goToDashboard = () => {
       this.newExpense = !1, this.groupId = void 0, this.replacePath("");
     }, this.handleGroupUnavailable = () => {
-      Is(this.hass), this.goToDashboard();
+      Wn(this.hass), this.goToDashboard();
     };
   }
   connectedCallback() {
@@ -18073,12 +18239,12 @@ let Ae = class extends w {
     super.disconnectedCallback(), window.removeEventListener("popstate", this.syncFromRoute);
   }
   willUpdate() {
-    this.hass && !this.api && (this.api = new Ge(this.hass)), this.hass && this.resolving && !this.askedServer && (this.askedServer = !0, this.landFromServer());
+    this.hass && !this.api && (this.api = new We(this.hass)), this.hass && this.resolving && !this.askedServer && (this.askedServer = !0, this.landFromServer());
   }
   render() {
     if (!this.hass || !this.api || this.resolving)
       return o``;
-    const e = Xe(this.hass.locale?.language ?? this.hass.language), t = this.hass.locale?.language ?? this.hass.language;
+    const e = rt(this.hass.locale?.language ?? this.hass.language), t = this.hass.locale?.language ?? this.hass.language;
     return this.groupId ? o`
         <se-group-page
           .api=${this.api}
@@ -18106,8 +18272,8 @@ let Ae = class extends w {
   }
   /** Land where the server last saw this account, or on the dashboard. */
   async landFromServer() {
-    const e = await Ps(this.hass);
-    e ? (Sa(e), this.groupId = e, this.newExpense = this.resolvingWantsExpense, this.replacePath(`/group/${e}`)) : this.resolvingWantsExpense && this.replacePath(""), this.resolving = !1;
+    const e = await Gn(this.hass);
+    e ? (Ta(e), this.groupId = e, this.newExpense = this.resolvingWantsExpense, this.replacePath(`/group/${e}`)) : this.resolvingWantsExpense && this.replacePath(""), this.resolving = !1;
   }
   /**
    * Say where you are without adding a step to go back through.
@@ -18122,7 +18288,7 @@ let Ae = class extends w {
     history.replaceState(null, "", `${r}${e}`);
   }
 };
-Ae.styles = x`
+Ce.styles = x`
     :host {
       display: block;
       min-height: 100vh;
@@ -18131,33 +18297,33 @@ Ae.styles = x`
       font-family: var(--paper-font-body1_-_font-family, Roboto, sans-serif);
     }
   `;
-We([
+Ke([
   l({ attribute: !1 })
-], Ae.prototype, "hass", 2);
-We([
+], Ce.prototype, "hass", 2);
+Ke([
   l({ type: Boolean })
-], Ae.prototype, "narrow", 2);
-We([
+], Ce.prototype, "narrow", 2);
+Ke([
   l({ attribute: !1 })
-], Ae.prototype, "route", 2);
-We([
+], Ce.prototype, "route", 2);
+Ke([
   u()
-], Ae.prototype, "groupId", 2);
-We([
+], Ce.prototype, "groupId", 2);
+Ke([
   u()
-], Ae.prototype, "newExpense", 2);
-We([
+], Ce.prototype, "newExpense", 2);
+Ke([
   u()
-], Ae.prototype, "resolving", 2);
-Ae = We([
+], Ce.prototype, "resolving", 2);
+Ce = Ke([
   $("shared-expenses-panel")
-], Ae);
-var qs = Object.defineProperty, Us = Object.getOwnPropertyDescriptor, qt = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Us(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && qs(t, r, i), i;
+], Ce);
+var Kn = Object.defineProperty, Fn = Object.getOwnPropertyDescriptor, Bt = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Fn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Kn(t, r, i), i;
 };
-let Qe = class extends w {
+let et = class extends w {
   constructor() {
     super(...arguments), this.groups = [], this.requested = !1, this.pickGroup = (e) => {
       this.emit({ ...this.config, group_id: e.detail.value });
@@ -18176,15 +18342,15 @@ let Qe = class extends w {
     this.hass && !this.requested && (this.requested = !0, this.loadGroups());
   }
   async loadGroups() {
-    this.hass && (this.groups = await new Ge(this.hass).listGroups().catch(() => []));
+    this.hass && (this.groups = await new We(this.hass).listGroups().catch(() => []));
   }
   get language() {
     return this.hass?.locale?.language ?? this.hass?.language ?? "en";
   }
   render() {
     if (!this.config)
-      return d;
-    const e = Xe(this.language);
+      return c;
+    const e = rt(this.language);
     return o`
       <div class="form">
         <se-select
@@ -18228,7 +18394,7 @@ let Qe = class extends w {
     );
   }
 };
-Qe.styles = [
+et.styles = [
   j,
   x`
       .form {
@@ -18253,39 +18419,39 @@ Qe.styles = [
       }
     `
 ];
-qt([
+Bt([
   l({ attribute: !1 })
-], Qe.prototype, "hass", 2);
-qt([
+], et.prototype, "hass", 2);
+Bt([
   u()
-], Qe.prototype, "config", 2);
-qt([
+], et.prototype, "config", 2);
+Bt([
   u()
-], Qe.prototype, "groups", 2);
-Qe = qt([
+], et.prototype, "groups", 2);
+et = Bt([
   $("shared-expenses-card-editor")
-], Qe);
-const gt = "?new=expense";
-function mr(e = "") {
+], et);
+const yt = "?new=expense";
+function yr(e = "") {
   history.pushState(null, "", `/shared_expenses${e}`), window.dispatchEvent(
     new CustomEvent("location-changed", { bubbles: !0, composed: !0 })
   );
 }
-function dt(e, t = "") {
-  mr(`/group/${e}${t}`);
+function pt(e, t = "") {
+  yr(`/group/${e}${t}`);
 }
-var Gs = Object.defineProperty, Bs = Object.getOwnPropertyDescriptor, je = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Bs(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Gs(t, r, i), i;
+var Vn = Object.defineProperty, Zn = Object.getOwnPropertyDescriptor, Oe = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Zn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Vn(t, r, i), i;
 };
-const Ls = 3e4;
-let he = class extends w {
+const Jn = 3e4;
+let me = class extends w {
   constructor() {
     super(...arguments), this.balances = [], this.settlements = [], this.members = [], this.currency = "EUR", this.loading = !0, this.generation = 0, this.reconnected = () => {
       const e = this.loadedFor;
       e && this.isConnected && this.start(e);
-    }, this.settleUp = () => dt(this.config.group_id), this.openGroup = () => dt(this.config.group_id), this.addExpense = () => dt(this.config.group_id, gt);
+    }, this.settleUp = () => pt(this.config.group_id), this.openGroup = () => pt(this.config.group_id), this.addExpense = () => pt(this.config.group_id, yt);
   }
   /**
    * Which project to show.
@@ -18311,7 +18477,7 @@ let he = class extends w {
    * right there in the YAML to change.
    */
   static async getStubConfig(e) {
-    return { type: "custom:shared-expenses-card", group_id: (await new Ge(e).listGroups(!1).catch(() => []))[0]?.id };
+    return { type: "custom:shared-expenses-card", group_id: (await new We(e).listGroups(!1).catch(() => []))[0]?.id };
   }
   /**
    * The visual editor Home Assistant opens for the card.
@@ -18376,7 +18542,7 @@ let he = class extends w {
   retryLater(e, t) {
     this.retryTimer = window.setTimeout(() => {
       this.retryTimer = void 0, this.isConnected && t === this.generation && this.start(e);
-    }, Ls);
+    }, Jn);
   }
   /**
    * Read again because the group moved, and keep trying if the read fails.
@@ -18406,7 +18572,7 @@ let he = class extends w {
           // a settlement can still name them, and a name has to resolve.
           t.listMembers(e, !0)
         ]);
-        this.currency = r.currency, this.balances = a.balances, this.settlements = a.settlements, this.members = mt(i, this.hass), this.error = void 0;
+        this.currency = r.currency, this.balances = a.balances, this.settlements = a.settlements, this.members = ft(i, this.hass), this.error = void 0;
       } catch (r) {
         this.error = C(r, this.localize);
       } finally {
@@ -18414,13 +18580,13 @@ let he = class extends w {
       }
   }
   get api() {
-    return this.hass ? new Ge(this.hass) : void 0;
+    return this.hass ? new We(this.hass) : void 0;
   }
   get language() {
     return this.hass?.locale?.language ?? this.hass?.language ?? "en";
   }
   get localize() {
-    return Xe(this.language);
+    return rt(this.language);
   }
   /**
    * Which member you are, or null when the account is nobody in this project.
@@ -18453,7 +18619,7 @@ let he = class extends w {
     `;
   }
 };
-he.styles = [
+me.styles = [
   j,
   x`
       :host {
@@ -18466,35 +18632,35 @@ he.styles = [
       }
     `
 ];
-je([
+Oe([
   l({ attribute: !1 })
-], he.prototype, "hass", 2);
-je([
+], me.prototype, "hass", 2);
+Oe([
   u()
-], he.prototype, "config", 2);
-je([
+], me.prototype, "config", 2);
+Oe([
   u()
-], he.prototype, "balances", 2);
-je([
+], me.prototype, "balances", 2);
+Oe([
   u()
-], he.prototype, "settlements", 2);
-je([
+], me.prototype, "settlements", 2);
+Oe([
   u()
-], he.prototype, "members", 2);
-je([
+], me.prototype, "members", 2);
+Oe([
   u()
-], he.prototype, "currency", 2);
-je([
+], me.prototype, "currency", 2);
+Oe([
   u()
-], he.prototype, "error", 2);
-je([
+], me.prototype, "error", 2);
+Oe([
   u()
-], he.prototype, "loading", 2);
-he = je([
+], me.prototype, "loading", 2);
+me = Oe([
   $("shared-expenses-card")
-], he);
-const Ws = window.customCards ??= [];
-Ws.push({
+], me);
+const Qn = window.customCards ??= [];
+Qn.push({
   type: "shared-expenses-card",
   name: "Shared Expenses",
   description: "Who owes what to whom, in one project.",
@@ -18502,12 +18668,12 @@ Ws.push({
   // the choice is made against the thing itself rather than a line of prose.
   preview: !0
 });
-var Hs = Object.defineProperty, Ks = Object.getOwnPropertyDescriptor, Ut = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Ks(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Hs(t, r, i), i;
+var Yn = Object.defineProperty, Xn = Object.getOwnPropertyDescriptor, Wt = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? Xn(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && Yn(t, r, i), i;
 };
-let Ye = class extends w {
+let tt = class extends w {
   constructor() {
     super(...arguments), this.groups = [], this.requested = !1, this.pickGroup = (e) => {
       const t = e.detail.value, r = { ...this.config };
@@ -18533,15 +18699,15 @@ let Ye = class extends w {
     this.hass && !this.requested && (this.requested = !0, this.loadGroups());
   }
   async loadGroups() {
-    this.hass && (this.groups = await new Ge(this.hass).listGroups(!1).catch(() => []));
+    this.hass && (this.groups = await new We(this.hass).listGroups(!1).catch(() => []));
   }
   get language() {
     return this.hass?.locale?.language ?? this.hass?.language ?? "en";
   }
   render() {
     if (!this.config)
-      return d;
-    const e = Xe(this.language);
+      return c;
+    const e = rt(this.language);
     return o`
       <div class="form">
         <se-select
@@ -18581,14 +18747,14 @@ let Ye = class extends w {
                 .value=${this.config.icon_color ?? null}
                 @value-changed=${this.setIconColor}
               ></se-color-picker>
-            ` : d}
+            ` : c}
 
         <se-color-picker
           allow-none
           .localize=${e}
           .label=${e("color")}
           .value=${this.config.color ?? null}
-          .fallback=${Zs}
+          .fallback=${ro}
           @value-changed=${this.setColor}
         ></se-color-picker>
       </div>
@@ -18604,7 +18770,7 @@ let Ye = class extends w {
     );
   }
 };
-Ye.styles = [
+tt.styles = [
   j,
   x`
       .form {
@@ -18615,29 +18781,29 @@ Ye.styles = [
       }
     `
 ];
-Ut([
+Wt([
   l({ attribute: !1 })
-], Ye.prototype, "hass", 2);
-Ut([
+], tt.prototype, "hass", 2);
+Wt([
   u()
-], Ye.prototype, "config", 2);
-Ut([
+], tt.prototype, "config", 2);
+Wt([
   u()
-], Ye.prototype, "groups", 2);
-Ye = Ut([
+], tt.prototype, "groups", 2);
+tt = Wt([
   $("shared-expenses-add-editor")
-], Ye);
-var Fs = Object.defineProperty, Vs = Object.getOwnPropertyDescriptor, gr = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Vs(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Fs(t, r, i), i;
+], tt);
+var eo = Object.defineProperty, to = Object.getOwnPropertyDescriptor, br = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? to(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && eo(t, r, i), i;
 };
-const Zs = "#03a9f4";
-let _t = class extends w {
+const ro = "#03a9f4";
+let bt = class extends w {
   constructor() {
     super(...arguments), this.add = () => {
       const e = this.config?.group_id;
-      e ? dt(e, gt) : mr(gt);
+      e ? pt(e, yt) : yr(yt);
     };
   }
   /**
@@ -18650,7 +18816,7 @@ let _t = class extends w {
   }
   /** A working first guess, so the card does not drop straight to raw YAML. */
   static async getStubConfig(e) {
-    return { type: "custom:shared-expenses-add-card", group_id: (await new Ge(e).listGroups(!1).catch(() => []))[0]?.id };
+    return { type: "custom:shared-expenses-add-card", group_id: (await new We(e).listGroups(!1).catch(() => []))[0]?.id };
   }
   static getConfigElement() {
     return document.createElement("shared-expenses-add-editor");
@@ -18664,7 +18830,7 @@ let _t = class extends w {
   render() {
     if (!this.config)
       return o``;
-    const e = this.config.label || Xe(this.language)("action_add_expense"), t = this.config.color === ot, r = t || !this.config.color ? "" : `background:${this.config.color}`, a = this.config.icon_color ? `color:${this.config.icon_color}` : "";
+    const e = this.config.label || rt(this.language)("action_add_expense"), t = this.config.color === dt, r = t || !this.config.color ? "" : `background:${this.config.color}`, a = this.config.icon_color ? `color:${this.config.icon_color}` : "";
     return o`
       <button class="tile ${t ? "plain" : ""}" style=${r} @click=${this.add}>
         ${this.config.icon ? o`<se-icon
@@ -18678,7 +18844,7 @@ let _t = class extends w {
     `;
   }
 };
-_t.styles = [
+bt.styles = [
   j,
   x`
       :host {
@@ -18731,17 +18897,17 @@ _t.styles = [
       }
     `
 ];
-gr([
+br([
   l({ attribute: !1 })
-], _t.prototype, "hass", 2);
-gr([
+], bt.prototype, "hass", 2);
+br([
   u()
-], _t.prototype, "config", 2);
-_t = gr([
+], bt.prototype, "config", 2);
+bt = br([
   $("shared-expenses-add-card")
-], _t);
-const Js = window.customCards ??= [];
-Js.push({
+], bt);
+const ao = window.customCards ??= [];
+ao.push({
   type: "shared-expenses-add-card",
   name: "Shared Expenses — Add expense",
   description: "A button that opens a new expense in a project.",
@@ -18749,16 +18915,16 @@ Js.push({
   // before it is placed rather than described.
   preview: !0
 });
-var Qs = Object.defineProperty, Ys = Object.getOwnPropertyDescriptor, _r = (e, t, r, a) => {
-  for (var i = a > 1 ? void 0 : a ? Ys(t, r) : t, n = e.length - 1, s; n >= 0; n--)
-    (s = e[n]) && (i = (a ? s(t, r, i) : s(i)) || i);
-  return a && i && Qs(t, r, i), i;
+var io = Object.defineProperty, so = Object.getOwnPropertyDescriptor, vr = (e, t, r, a) => {
+  for (var i = a > 1 ? void 0 : a ? so(t, r) : t, s = e.length - 1, n; s >= 0; s--)
+    (n = e[s]) && (i = (a ? n(t, r, i) : n(i)) || i);
+  return a && i && io(t, r, i), i;
 };
-let ft = class extends w {
+let vt = class extends w {
   constructor() {
     super(...arguments), this.add = () => {
       const e = this.config?.group_id;
-      e ? dt(e, gt) : mr(gt);
+      e ? pt(e, yt) : yr(yt);
     };
   }
   /** As on the card: a missing group means "wherever the reader is". */
@@ -18766,7 +18932,7 @@ let ft = class extends w {
     this.config = e;
   }
   static async getStubConfig(e) {
-    return { type: "custom:shared-expenses-add-badge", group_id: (await new Ge(e).listGroups(!1).catch(() => []))[0]?.id };
+    return { type: "custom:shared-expenses-add-badge", group_id: (await new We(e).listGroups(!1).catch(() => []))[0]?.id };
   }
   static getConfigElement() {
     return document.createElement("shared-expenses-add-editor");
@@ -18777,7 +18943,7 @@ let ft = class extends w {
   render() {
     if (!this.config)
       return o``;
-    const e = this.config.label || Xe(this.language)("action_add_expense"), t = this.config.color === ot, r = t || !this.config.color ? "" : `background:${this.config.color}`, a = this.config.icon_color ? `color:${this.config.icon_color}` : "";
+    const e = this.config.label || rt(this.language)("action_add_expense"), t = this.config.color === dt, r = t || !this.config.color ? "" : `background:${this.config.color}`, a = this.config.icon_color ? `color:${this.config.icon_color}` : "";
     return o`
       <button class="badge ${t ? "plain" : ""}" style=${r} @click=${this.add}>
         ${this.config.icon ? o`<se-icon
@@ -18791,7 +18957,7 @@ let ft = class extends w {
     `;
   }
 };
-ft.styles = [
+vt.styles = [
   j,
   x`
       .badge {
@@ -18833,17 +18999,17 @@ ft.styles = [
       }
     `
 ];
-_r([
+vr([
   l({ attribute: !1 })
-], ft.prototype, "hass", 2);
-_r([
+], vt.prototype, "hass", 2);
+vr([
   u()
-], ft.prototype, "config", 2);
-ft = _r([
+], vt.prototype, "config", 2);
+vt = vr([
   $("shared-expenses-add-badge")
-], ft);
-const Xs = window.customBadges ??= [];
-Xs.push({
+], vt);
+const no = window.customBadges ??= [];
+no.push({
   type: "shared-expenses-add-badge",
   name: "Shared Expenses — Add expense",
   description: "A badge that opens a new expense in a project.",
@@ -18851,9 +19017,9 @@ Xs.push({
   preview: !0
 });
 export {
-  Zs as ADD_TILE_COLOR,
-  ft as SharedExpensesAddBadge,
-  _t as SharedExpensesAddCard,
-  he as SharedExpensesCard,
-  Ae as SharedExpensesPanel
+  ro as ADD_TILE_COLOR,
+  vt as SharedExpensesAddBadge,
+  bt as SharedExpensesAddCard,
+  me as SharedExpensesCard,
+  Ce as SharedExpensesPanel
 };

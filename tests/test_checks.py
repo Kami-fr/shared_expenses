@@ -201,6 +201,75 @@ async def test_a_correction_changes_one_field_and_needs_a_name(
         assert refused.value.code == code
 
 
+async def test_each_spelling_gets_its_name_and_the_rest_goes_to_its_description(
+    manager: SharedExpensesManager,
+    project: dict[str, Any],
+):
+    kept = await bought(manager, project, "Truffaut")
+    tree = await bought(manager, project, "Truffaut sapin", amount=4999)
+    soil = await bought(
+        manager, project, "Truffaut terreau", description="for the balcony"
+    )
+    before = {
+        expense.id: await shares_of(manager, expense.id) for expense in (tree, soil)
+    }
+
+    renamed = await manager.rename_expenses(
+        project["group"].id,
+        [([tree.id], "Truffaut", "Sapin"), ([soil.id], " Truffaut ", "  Terreau ")],
+        actor_user_id=ADMIN,
+    )
+
+    assert [(expense.title, expense.description) for expense in renamed] == [
+        ("Truffaut", "Sapin"),
+        # What was written stays, behind what the name was saying.
+        ("Truffaut", "Terreau · for the balcony"),
+    ]
+
+    for expense in (tree, soil):
+        assert await shares_of(manager, expense.id) == before[expense.id]
+
+    updated = [
+        revision.entity_id
+        for revision in await manager.list_revisions(project["group"].id)
+        if revision.action is RevisionAction.UPDATED
+    ]
+
+    assert sorted(updated) == sorted([tree.id, soil.id])
+    assert (await manager.get_expense(kept.id)).title == "Truffaut"
+
+
+async def test_a_rename_without_a_note_leaves_the_description_alone(
+    manager: SharedExpensesManager,
+    project: dict[str, Any],
+):
+    expense = await bought(manager, project, "leclerc", description="weekly")
+
+    [renamed] = await manager.rename_expenses(
+        project["group"].id, [([expense.id], "Leclerc", None)]
+    )
+
+    assert (renamed.title, renamed.description) == ("Leclerc", "weekly")
+
+
+async def test_one_spelling_refused_renames_none(
+    manager: SharedExpensesManager,
+    project: dict[str, Any],
+):
+    tree = await bought(manager, project, "Truffaut sapin")
+    soil = await bought(manager, project, "Truffaut terreau")
+
+    with pytest.raises(InvalidExpenseError) as refused:
+        await manager.rename_expenses(
+            project["group"].id,
+            [([tree.id], "Truffaut", "Sapin"), ([soil.id], "   ", None)],
+        )
+
+    assert refused.value.code == "expense_title_empty"
+    assert (await manager.get_expense(tree.id)).title == "Truffaut sapin"
+    assert (await manager.get_expense(tree.id)).description is None
+
+
 async def test_an_archived_group_is_not_corrected(
     manager: SharedExpensesManager,
     project: dict[str, Any],
@@ -360,3 +429,45 @@ def test_a_correction_carries_one_field_and_a_known_kind():
                 "key": "k",
             }
         )
+
+
+async def test_a_rename_needs_every_expense_to_be_yours(
+    loaded: FakeHass,
+    manager: SharedExpensesManager,
+    project: dict[str, Any],
+):
+    theirs = await bought(manager, project, "Truffaut terreau")
+    mine = await bought(
+        manager, project, "Truffaut sapin", payer=project["plain"], actor=PLAIN
+    )
+
+    await close_project(
+        manager, project["group"].id, *(set(Permission) - {Permission.EDIT_OTHERS})
+    )
+
+    connection = FakeConnection(PLAIN, name="Antonin")
+    renames = [
+        {"expense_ids": [mine.id], "title": "Truffaut", "description": "Sapin"},
+        {"expense_ids": [theirs.id], "title": "Truffaut", "description": "Terreau"},
+    ]
+
+    await send(
+        loaded,
+        connection,
+        checks.websocket_rename_expenses,
+        {"group_id": project["group"].id, "renames": renames},
+    )
+
+    assert connection.errors[1][0] == "not_allowed"
+    assert (await manager.get_expense(mine.id)).title == "Truffaut sapin"
+
+    await send(
+        loaded,
+        connection,
+        checks.websocket_rename_expenses,
+        {"group_id": project["group"].id, "renames": renames[:1]},
+    )
+
+    assert [
+        (expense["title"], expense["description"]) for expense in connection.results[1]
+    ] == [("Truffaut", "Sapin")]

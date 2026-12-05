@@ -1829,6 +1829,7 @@ export class SeGroupPage extends LitElement {
           .localize=${this.localize}
           .group=${this.group}
           .checks=${this.checks()}
+          .expenses=${this.expenses}
           .categories=${this.categories}
           .members=${this.pastMembers}
           .editable=${this.expenses

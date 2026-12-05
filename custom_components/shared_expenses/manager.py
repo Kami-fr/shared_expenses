@@ -1784,8 +1784,6 @@ class SharedExpensesManager:
 
             targets.append(expense)
 
-        repository = self._database.expense_repository
-
         async with self._database.transaction():
             for expense in targets:
                 if "amount" in changes:
@@ -1796,29 +1794,101 @@ class SharedExpensesManager:
                     )
                     continue
 
-                shares = await repository.get_shares(expense.id)
-                corrected = replace(expense, **changes)
-                moved = revisions.diff(
-                    revisions.expense_state(expense, shares),
-                    revisions.expense_state(corrected, shares),
-                )
-
-                if not moved:
-                    continue
-
-                await repository.update(corrected, shares)
-
-                await self._record(
-                    group_id=group_id,
-                    entity_type=RevisionEntity.EXPENSE,
-                    entity_id=expense.id,
-                    label=corrected.title,
-                    action=RevisionAction.UPDATED,
-                    actor_user_id=actor_user_id,
-                    changes=moved,
-                )
+                await self._relabel(expense, changes, actor_user_id=actor_user_id)
 
         return [await self.get_expense(expense.id) for expense in targets]
+
+    async def rename_expenses(
+        self,
+        group_id: str,
+        renames: Sequence[tuple[Sequence[str], str, str | None]],
+        *,
+        actor_user_id: str | None = None,
+    ) -> list[Expense]:
+        """Give each spelling of a shop its name, and maybe a note, all or none.
+
+        What the panel's check sends once somebody has gone through a shop
+        written several ways: for each spelling, its expenses, the name they
+        should carry and a note for their description — "Truffaut sapin"
+        becomes "Truffaut", and "Sapin" is what the name was saying beyond the
+        shop. The note goes in front of a description already written, so
+        nothing anybody wrote is lost: "Sapin · for the living room".
+
+        A label, like any name or category set right: the shares stay as they
+        are. Every expense is checked before the first is written and the
+        writes share one transaction, so a refusal halfway leaves no shop half
+        renamed. Each expense gets its own line in the journal.
+        """
+
+        await self._get_active_group(group_id)
+
+        planned: list[tuple[Expense, dict[str, Any]]] = []
+        seen: set[str] = set()
+
+        for expense_ids, title, note in renames:
+            title = " ".join(title.split())
+            note = " ".join((note or "").split())
+
+            if not title:
+                raise InvalidExpenseError(
+                    "An expense needs a title.",
+                    code="expense_title_empty",
+                )
+
+            for expense_id in expense_ids:
+                if expense_id in seen:
+                    continue
+
+                seen.add(expense_id)
+                expense = await self.get_expense(expense_id)
+
+                if expense.group_id != group_id:
+                    raise ExpenseNotFoundError(expense_id)
+
+                description = expense.description
+
+                if note:
+                    description = f"{note} · {description}" if description else note
+
+                planned.append((expense, {"title": title, "description": description}))
+
+        async with self._database.transaction():
+            for expense, changes in planned:
+                await self._relabel(expense, changes, actor_user_id=actor_user_id)
+
+        return [await self.get_expense(expense.id) for expense, _ in planned]
+
+    async def _relabel(
+        self,
+        expense: Expense,
+        changes: dict[str, Any],
+        *,
+        actor_user_id: str | None,
+    ) -> None:
+        """Write labels on an expense, shares untouched, journalled if they moved."""
+
+        repository = self._database.expense_repository
+        shares = await repository.get_shares(expense.id)
+        corrected = replace(expense, **changes)
+        moved = revisions.diff(
+            revisions.expense_state(expense, shares),
+            revisions.expense_state(corrected, shares),
+        )
+
+        if not moved:
+            return
+
+        await repository.update(corrected, shares)
+
+        await self._record(
+            group_id=expense.group_id,
+            entity_type=RevisionEntity.EXPENSE,
+            entity_id=expense.id,
+            label=corrected.title,
+            action=RevisionAction.UPDATED,
+            actor_user_id=actor_user_id,
+            changes=moved,
+        )
 
     async def list_check_dismissals(self, group_id: str) -> list[tuple[str, str]]:
         """Return the (kind, key) of every check a member answered "this is right"."""
