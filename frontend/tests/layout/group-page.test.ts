@@ -318,6 +318,49 @@ describe("placement", () => {
     }
   });
 
+  describe("a description runs on after its shop", () => {
+    const lead = (word: string) =>
+      [...page().shadowRoot!.querySelectorAll<HTMLElement>(".desc .lead")].find(
+        (lead) => lead.textContent === word,
+      )!;
+    // The shop's first line: the first text with words in it, Lit's markers aside.
+    const shopLine = (lead: HTMLElement) => {
+      const words = document.createRange();
+
+      words.selectNodeContents(
+        [...lead.closest(".title")!.childNodes].find(
+          (node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim() !== "",
+        )!,
+      );
+
+      return words.getClientRects()[0];
+    };
+    const middle = (element: HTMLElement) =>
+      (element.getBoundingClientRect().top + element.getBoundingClientRect().bottom) / 2;
+
+    it("on the shop's line when its first word fits there", async () => {
+      await mount("london", "en");
+
+      const pints = lead("Pints");
+      const line = shopLine(pints);
+
+      expect(middle(pints)).toBeGreaterThan(line.top);
+      expect(middle(pints)).toBeLessThan(line.bottom);
+    });
+
+    it("on the next line otherwise, flush with the shop and its dot out of sight", async () => {
+      await mount("apartment", "en");
+
+      const rooftop = lead("Rooftop");
+      const title = rooftop.closest(".title")!.getBoundingClientRect();
+
+      expect(middle(rooftop)).toBeGreaterThan(shopLine(rooftop).bottom);
+      // The word starts where the shop does; the dot, 14 px before it, is clipped.
+      expect(rooftop.getBoundingClientRect().left + 14).toBeCloseTo(title.left, 0);
+      expect(getComputedStyle(rooftop.closest(".title")!).overflowX).toBe("clip");
+    });
+  });
+
   // A placeholder is cut by its field without overflowing anything, so
   // `cuts()` never sees it: measured here against the room the field leaves.
   it.each(LANGUAGES)("the search's hint fits its field in %s", async (language) => {
@@ -625,7 +668,8 @@ describe("placement", () => {
 
     // Who did it, on a line of its own; the thing under it, as the list draws it.
     expect(text(edit.querySelector(".author .done"))).toBe("Alex a modifié la dépense");
-    expect(text(edit.querySelector(".thing .title"))).toBe("Groceries + BBQ");
+    // The description runs on after the shop, on its line.
+    expect(text(edit.querySelector(".thing .title"))).toBe("Groceries + BBQ Rooftop BBQ");
     expect(text(edit.querySelector(".thing .amount .was"))).toBe("143,60 $US");
     expect(text(edit.querySelector(".thing .muted s"))).toBe("Dining Out");
     // Marcus stays in the stack, faded, and is named under it.

@@ -948,6 +948,10 @@ something false about people.
       they were are taken as answered.
 - [x] A new expense opens with the caret in its title at a computer; not on
       a phone, where it would throw the keyboard up unasked.
+- [x] An expense's description runs on after its name, behind a dot, rather
+      than on a line of its own: on a computer the two share one line, on a
+      phone it carries on to the next where the width runs out. The list,
+      the check and the journal draw it the same way.
 
 ## Later
 

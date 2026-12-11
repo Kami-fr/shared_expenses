@@ -125,20 +125,28 @@ export function renderExpenseTile(
                 ><se-icon plain .icon=${"mdi:repeat"} fallback="↻" .size=${15}></se-icon
               ></span>`
             : nothing}
+          <!--
+            After the shop, on its line, and running on to the next like the
+            rest of a sentence where the width runs out. It sat on a line of
+            its own from October to December, so that "Two tickets" never
+            broke in the middle; a list a line shorter per described expense
+            is worth that, and on a computer it seldom has to break at all.
+
+            A dot tells the two apart. It is glued to the first word, so it
+            never stays behind at the end of a line, and drawn out of sight
+            when that word starts one (see .lead).
+          -->
+          ${moved("description")
+            ? html`<span class="gap"></span><span class="desc"
+                >${before!.description
+                  ? html`<span class="was">${led(before!.description)}</span>
+                      <span class="now">${expense.description ?? "—"}</span>`
+                  : html`<span class="now">${led(expense.description ?? "—")}</span>`}</span
+              >`
+            : expense.description
+              ? html`<span class="gap"></span><span class="desc">${led(expense.description)}</span>`
+              : nothing}
         </div>
-        <!--
-          On its own line, under the shop. Beside the title it wrapped
-          wherever the width ran out — "Two / tickets" — and moved under the
-          title whole when the title was long, so one fact sat in two places.
-        -->
-        ${moved("description")
-          ? html`<div class="note">
-              ${before!.description ? html`<span class="was">${before!.description}</span>` : nothing}
-              <span class="now">${expense.description ?? "—"}</span>
-            </div>`
-          : expense.description
-            ? html`<div class="note">${expense.description}</div>`
-            : nothing}
         <!--
           Nothing where there is no category. "No category" is a fact about
           the form, not about the shop: it named an absence, on every row that
@@ -215,6 +223,19 @@ export function renderExpenseTile(
  */
 function strike(was: string, now: string) {
   return html`<s>${was}</s> → <span class="now">${now}</span>`;
+}
+
+/**
+ * A description led by its first word, which carries the dot after the shop:
+ * the two go to the next line together or not at all.
+ */
+function led(description: string) {
+  const text = description.trim();
+  const end = text.search(/\s/);
+
+  return end < 0
+    ? html`<span class="lead">${text}</span>`
+    : html`<span class="lead">${text.slice(0, end)}</span>${text.slice(end)}`;
 }
 
 /**
@@ -514,11 +535,48 @@ export const expenseTileStyles = css`
     cursor: default;
   }
 
-  .note {
+  /*
+   * The description after the shop. The dot sits in a 14 px gap left after
+   * the title: the first word is pulled back over it by its negative margin
+   * and draws the dot in the room its padding makes. When that word starts a
+   * line instead, the same margin puts the dot left of the title's edge,
+   * where the clip below hides it; the gap left at the end of the line above
+   * is empty and shows nothing.
+   */
+  .item .title {
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  .gap {
+    display: inline-block;
+    width: 14px;
+  }
+
+  .desc {
     font-size: 12px;
     font-weight: 400;
     color: var(--secondary-text-color);
     overflow-wrap: anywhere;
+  }
+
+  .lead {
+    white-space: nowrap;
+    margin-left: -14px;
+    padding-left: 14px;
+  }
+
+  .lead::before {
+    content: "·";
+    display: inline-block;
+    width: 14px;
+    margin-left: -14px;
+    text-align: center;
+  }
+
+  .desc .was {
+    display: inline;
+    margin-right: 4px;
   }
 
   .tail {
