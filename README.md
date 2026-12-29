@@ -81,8 +81,8 @@ directory, restart Home Assistant, then add the integration as in step 2.
 | 🌍 **Other currencies** | Pay in another currency; the day's rate is fetched and frozen onto what it converted, so a debt stays what it was the day it was owed. |
 | ⚖️ **Balances** | Who owes what, and the shortest set of transfers that clears it. |
 | 🤝 **Reimbursements and debts** | Record money moved, or merely owed; someone who left the group can still be paid back. |
-| 🔍 **One list** | Expenses and reimbursements together, newest first, searchable by anything on the row: a shop, a person, a category, an amount. |
-| 🩺 **A check for typing slips** | A figure ten times its usual, one shop written four ways, the same purchase twice, an odd category: each asked once, set right in one tap or answered "that's right". |
+| 🔍 **One list, day by day** | Expenses and reimbursements together, newest first: under each month, a card per day with what it came to. Searchable by anything on the row: a shop, a person, a category, an amount. |
+| 🩺 **A check for typing slips** | A figure ten times its usual, one shop written four ways, the same purchase twice, an odd category: each asked once, set right on the spot or answered "that's right". Each spelling gets its own name and note, so "Costco run" becomes "Costco", described "Run". |
 | 📅 **Or a calendar** | The month as a wall calendar, a dot per expense in the colour of who paid: tap a day to see what it holds. Reimbursements wear a ring of their own. |
 | 🟢🔴 **Written from where you stand** | "You are owed", green when the money comes your way, red when it leaves. |
 | 📈 **Statistics** | A month, a year or everything: the total and how it compares, where it went, the year around it, and who paid against whose share it was. |
