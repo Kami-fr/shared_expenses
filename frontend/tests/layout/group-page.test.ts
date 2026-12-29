@@ -418,6 +418,50 @@ describe("placement", () => {
     expect(page().shadowRoot!.querySelector("se-calendar")).not.toBeNull();
   });
 
+  it("the list gives each day its heading, its total and its card, rows undated", async () => {
+    await mount("london", "en");
+
+    // Each heading with the card right under it.
+    const days = () =>
+      [...page().shadowRoot!.querySelectorAll(".day-head")].map((head) => ({
+        day: head.querySelector("span")!.textContent,
+        total: head.querySelector("b")?.textContent ?? null,
+        rows: [...head.nextElementSibling!.querySelectorAll(".item")],
+      }));
+
+    expect(days().map(({ day, rows }) => [day, rows.length])).toEqual([
+      ["Tuesday, October 13", 1],
+      ["Monday, October 12", 1],
+      ["Sunday, October 11", 1],
+      ["Saturday, October 10", 3],
+      ["Friday, October 9", 1],
+    ]);
+
+    // A reimbursement is not spending: its day has none to say.
+    const totals = days().map(({ total }) => total);
+
+    expect(totals[0]).toBeNull();
+    expect(totals.slice(1)).not.toContain(null);
+    // The one day alone in its currency reads as its only row does.
+    expect(totals[2]).toBe("$180.00");
+
+    for (const { rows } of days()) {
+      for (const row of rows) {
+        expect(row.textContent).not.toContain("2026");
+      }
+    }
+
+    // Over a filtered list, a day's figure would be read as the rows' sum.
+    await click(page(".actions button:nth-child(1)"));
+
+    const field = page("se-field.search");
+
+    field.dispatchEvent(new CustomEvent("value-changed", { detail: { value: "pub" } }));
+    await settle();
+
+    expect(days().map(({ day, total }) => [day, total])).toEqual([["Saturday, October 10", null]]);
+  });
+
   it("the calendar opens on the latest day with something, its rows undated", async () => {
     await mount("apartment", "fr");
     await click(page(".views button:nth-child(2)"));

@@ -35,6 +35,7 @@ import {
 import {
   colorFor,
   dateToIso,
+  formatJournalDay,
   formatLongDay,
   formatMoney,
   formatMonthLong,
@@ -631,7 +632,8 @@ export class SeGroupPage extends LitElement {
        * A month of the list: its name and what it cost, over its rows. A run
        * of dates in full on every line said when, but never where one month
        * stopped and the next began, nor what a month came to — which is the
-       * question the statistics now answer, a month at a time.
+       * question the statistics now answer, a month at a time. The days it
+       * is cut into come under it, see .day-head.
        */
       .month {
         display: flex;
@@ -715,6 +717,31 @@ export class SeGroupPage extends LitElement {
         letter-spacing: 0;
         text-transform: none;
         color: var(--primary-text-color);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /*
+       * A day of the month, over its own card: which, and what it came to.
+       * Lighter than the month it belongs to, name and figure both, so the
+       * eye still finds the months first when the list is long.
+       */
+      .day-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 4px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--secondary-text-color);
+      }
+
+      .card + .day-head {
+        padding-top: 6px;
+      }
+
+      .day-head b {
+        font-weight: 500;
         font-variant-numeric: tabular-nums;
       }
     `,
@@ -1261,8 +1288,7 @@ export class SeGroupPage extends LitElement {
    *
    * The same entries as the list, the search included, so switching views
    * never makes anything appear or vanish, the reimbursements with their ring.
-   * The rows under it are the list's own, without the date each would repeat
-   * from the heading.
+   * The rows under it are the list's own.
    */
   private renderCalendar() {
     const today = localToday();
@@ -1273,14 +1299,7 @@ export class SeGroupPage extends LitElement {
     const earliest = months.reduce((first, at) => (at < first ? at : first), current);
     const latest = months.reduce((last, at) => (at > last ? at : last), current);
 
-    const byDay = new Map<string, Activity[]>();
-
-    for (const entry of entries) {
-      const day = isoToDateInput(entry.at);
-
-      byDay.set(day, [...(byDay.get(day) ?? []), entry]);
-    }
-
+    const byDay = this.byDay(entries);
     const marks = new Map<string, CalendarMark[]>();
 
     for (const [day, onDay] of byDay) {
@@ -1324,9 +1343,7 @@ export class SeGroupPage extends LitElement {
 
   /** What happened on one day, under a heading that says which. */
   private renderDay(day: string, entries: Activity[], today: string, searching: boolean) {
-    const spent = this.expenses
-      .filter((expense) => isoToDateInput(expense.expense_date) === day)
-      .reduce((sum, expense) => sum + expense.converted_amount, 0);
+    const spent = this.spentOn(day);
 
     return html`
       <section class="month">
@@ -1339,11 +1356,7 @@ export class SeGroupPage extends LitElement {
             ? html`<div class="empty">
                 ${searching ? this.localize("no_match") : this.localize("calendar_nothing")}
               </div>`
-            : entries.map((entry) =>
-                entry.kind === "expense"
-                  ? this.renderExpense(entry.expense, false)
-                  : this.renderPayment(entry.payment, false),
-              )}
+            : this.renderRows(entries)}
         </div>
       </section>
     `;
@@ -1620,10 +1633,11 @@ export class SeGroupPage extends LitElement {
       `;
     }
 
-    // While searching, a month says no total: what it cost is the month's,
+    // While searching, a month says no total, nor a day: what it cost is its own,
     // and a figure over a filtered list would be read as the sum of the rows
     // left — the balance's rule, for the same reason.
     const searching = this.query.trim() !== "";
+    const today = localToday();
 
     return html`${this.byMonth(entries).map(
       ({ month, entries: rows }) => html`
@@ -1632,16 +1646,29 @@ export class SeGroupPage extends LitElement {
             <span>${this.monthName(month)}</span>
             ${searching ? nothing : html`<b>${this.money(this.spentIn(month))}</b>`}
           </div>
-          <div class="card">
-            ${rows.map((entry) =>
-              entry.kind === "expense"
-                ? this.renderExpense(entry.expense)
-                : this.renderPayment(entry.payment),
-            )}
-          </div>
+          ${[...this.byDay(rows)].map(([day, onDay]) => {
+            const spent = this.spentOn(day);
+
+            return html`
+              <div class="day-head">
+                <span>${formatJournalDay(day, this.language, today)}</span>
+                ${searching || spent === 0 ? nothing : html`<b>${this.money(spent)}</b>`}
+              </div>
+              <div class="card">${this.renderRows(onDay)}</div>
+            `;
+          })}
         </section>
       `,
     )}`;
+  }
+
+  /** Rows under a heading that says their day, which is why none repeats it. */
+  private renderRows(entries: Activity[]) {
+    return entries.map((entry) =>
+      entry.kind === "expense"
+        ? this.renderExpense(entry.expense)
+        : this.renderPayment(entry.payment),
+    );
   }
 
   /**
@@ -1665,6 +1692,26 @@ export class SeGroupPage extends LitElement {
     }
 
     return months;
+  }
+
+  /** Entries by the day typed, `YYYY-MM-DD`, in the order they already run in. */
+  private byDay(entries: Activity[]): Map<string, Activity[]> {
+    const days = new Map<string, Activity[]>();
+
+    for (const entry of entries) {
+      const day = isoToDateInput(entry.at);
+
+      days.set(day, [...(days.get(day) ?? []), entry]);
+    }
+
+    return days;
+  }
+
+  /** What the group spent on one day, counted as `spentIn` counts a month. */
+  private spentOn(day: string): number {
+    return this.expenses
+      .filter((expense) => isoToDateInput(expense.expense_date) === day)
+      .reduce((sum, expense) => sum + expense.converted_amount, 0);
   }
 
   /**
@@ -1719,25 +1766,25 @@ export class SeGroupPage extends LitElement {
     );
   }
 
-  /** A row of the list; `dated` false under a heading that already says the day. */
-  private renderExpense(expense: Expense, dated = true) {
+  /** An expense's row, undated: the heading over it says the day. */
+  private renderExpense(expense: Expense) {
     return renderExpenseTile(
       expense,
       this.tileContext(),
       this.mayEdit(expense),
       () => this.openExpense(expense),
-      dated,
+      false,
     );
   }
 
   /** A payment's row, beside the expenses' in the same list. */
-  private renderPayment(payment: Payment, dated = true) {
+  private renderPayment(payment: Payment) {
     return renderPaymentTile(
       payment,
       this.tileContext(),
       this.mayEdit(payment),
       () => this.openPayment(undefined, payment),
-      dated,
+      false,
     );
   }
 

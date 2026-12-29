@@ -952,6 +952,11 @@ something false about people.
       than on a line of its own: on a computer the two share one line, on a
       phone it carries on to the next where the width runs out. The list,
       the check and the journal draw it the same way.
+- [x] **The list, a day at a time.** Under each month, a day has its heading
+      ("Today", "Yesterday", then the date), what it came to and a card of its
+      own, and the rows no longer write the date each. The total counts as the
+      month's does: refunds netted in, reimbursements left out, and none while
+      searching.
 
 ## Later
 
